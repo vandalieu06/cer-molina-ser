@@ -316,3 +316,13 @@ GLM-5.3-Flash sobre las capturas de la sección detecta lo mismo. Cambios:
   colonia».
 - Verificado: retícula coincidente en los tres anchos, 0 scroll, 1 h1, axe 0
   violaciones; capturas de `colonias` regeneradas. CSS `?v=11`, JS `?v=4`.
+
+Novena pasada (2026-11-26): modalidades de voluntariado sin números decorativos
+
+El dueño señala que los círculos numerados (01-05) de las modalidades eran ruido
+visual: un número no dice qué es cada punto. Cada tarjeta pasa a **icono relevante**
+en círculo dorado (cuenco, furgoneta, nodos de redes, calendario, documento), el
+patrón de «Qué hace CER», con la descripción completa verbatim del sitio debajo.
+Verificado a 390/768/1440: 5 tarjetas, 5 iconos, 0 números restantes, 0 scroll, 1 h1,
+axe 0 violaciones y 0 incomplete; capturas de `voluntariado` regeneradas. Pendiente de
+decisión del dueño: «En qué se usa» de donaciones sigue con numeración 01-05.
