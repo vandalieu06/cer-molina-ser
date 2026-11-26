@@ -28,6 +28,8 @@ dir-a/index.html?screen=nosotros
 dir-a/index.html?screen=donaciones
 dir-b/index.html?screen=colonias            ← solo en B (lote 1)
 dir-b/index.html?screen=voluntariado        ← solo en B (lote 1)
+dir-b/index.html?screen=socios              ← solo en B (lote 2)
+dir-b/index.html?screen=recursos            ← solo en B (lote 2)
 dir-a/index.html?screen=listado&shot=1     ← oculta la barra para capturas
 ```
 
@@ -38,9 +40,10 @@ dir-a/index.html?screen=listado&shot=1     ← oculta la barra para capturas
   (A y C quedan como histórico en el selector de entrada). No se interceptan teclas
   cuando el foco está en un campo o en el selector.
 - En A y C las secciones no prototipadas aparecen **desactivadas** en la navegación. En
-  B navegan sus ocho pantallas (las seis iniciales más colonias felinas y voluntariado);
-  Socios, Recursos, Noticias y Contacto llegarán en los próximos lotes. El formulario,
-  el email y las redes son enlaces externos explícitos y abren en una pestaña nueva.
+  B navegan sus diez pantallas (las seis iniciales, colonias felinas y voluntariado del
+  lote 1, y hazte socio/a y recursos del lote 2); Noticias y Contacto llegarán en el
+  próximo lote. El formulario, el email y las redes son enlaces externos explícitos y
+  abren en una pestaña nueva.
 
 Para comparar con el sitio actual, arranca `pnpm dev` en otra terminal
 (`http://localhost:4322/cer-molina-ser`); el prototipo no enlaza allí.
@@ -57,12 +60,12 @@ design-demos/
 │   ├── index.html          shell con las 6 pantallas (?screen=)
 │   ├── style.css
 │   └── app.js
-├── dir-b/                  B · Casa de acogida (elegida; 8 pantallas y creciendo)
+├── dir-b/                  B · Casa de acogida (elegida; 10 pantallas y creciendo)
 ├── dir-c/                  C · Cartel de colonia
 ├── assets/                 fotos, logo y Montserrat (runtime)
 ├── captures/               capturas 390 y 1440 sin marcos + refs
 ├── verification.md         checklist y resultados
-├── shoot.sh                capturas de las 18 vistas con &shot=1
+├── shoot.sh                capturas de las 22 vistas con &shot=1
 ├── verify.sh               scroll horizontal y h1 visible a 390/768/1440
 ├── make-netlify.sh         genera el ZIP de Netlify
 ├── LEEME.txt               instrucciones de despliegue y feedback
@@ -92,7 +95,8 @@ es el esqueleto y la personalidad del movimiento, no el carácter.
 
 **Elección (2026-11-26):** la B, con la frase «Ha ganado la B». Extender B por lotes está
 exento del gate de tres direcciones (iteración dentro de la dirección elegida, registrado
-en `direction-approved.md`). Lote 1: colonias felinas y voluntariado.
+en `direction-approved.md`). Lote 1: colonias felinas y voluntariado. Lote 2: hazte
+socio/a y recursos.
 
 ## Material real
 
@@ -112,7 +116,7 @@ médica/fecha de entrada, aportación económica y proceso de devolución.
 
 Ver `verification.md`. Se comprueba con `agent-browser`:
 
-- 0 scroll horizontal a 390, 768 y 1440 en las vistas (A y C × 6, B × 8 tras el lote 1).
+- 0 scroll horizontal a 390, 768 y 1440 en las vistas (A y C × 6, B × 10 tras el lote 2).
 - Un solo `h1` visible por pantalla.
 - Menú móvil accesible; filtros y estado vacío; ficha por `?c=`.
 - Selector de pantallas arriba a la derecha, `←/→`, URL estable y `&shot=1`.

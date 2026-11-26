@@ -8,8 +8,8 @@
 <link rel="icon" href="../assets/logo.webp">
 <link rel="preload" href="../assets/fonts/montserrat-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/montserrat-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261126-14">
-<script src="app.js?v=20261126-4" defer></script>
+<link rel="stylesheet" href="style.css?v=20261126-15">
+<script src="app.js?v=20261126-5" defer></script>
 <noscript><style>body.booting .screen{visibility:visible!important}[data-reveal]{opacity:1!important;transform:none!important}.screen[hidden]{display:none!important}</style></noscript>
 </head>
 <body class="booting">
@@ -41,9 +41,9 @@
         </li>
         <li class="nav-item"><a class="nav-link" href="?screen=colonias" data-screen-link="colonias" data-active-for="colonias" data-current-for="colonias">Colonias felinas</a></li>
         <li class="nav-item"><a class="nav-link" href="?screen=voluntariado" data-screen-link="voluntariado" data-active-for="voluntariado" data-current-for="voluntariado">Voluntariado</a></li>
-        <li class="nav-item"><span class="nav-link is-off" title="Sección no incluida en este prototipo" aria-disabled="true">Hazte socio/a</span></li>
+        <li class="nav-item"><a class="nav-link" href="?screen=socios" data-screen-link="socios" data-active-for="socios" data-current-for="socios">Hazte socio/a</a></li>
         <li class="nav-item"><a class="nav-link" href="?screen=donaciones" data-screen-link="donaciones" data-active-for="donaciones" data-current-for="donaciones">Donaciones</a></li>
-        <li class="nav-item"><span class="nav-link is-off" title="Sección no incluida en este prototipo" aria-disabled="true">Recursos</span></li>
+        <li class="nav-item"><a class="nav-link" href="?screen=recursos" data-screen-link="recursos" data-active-for="recursos" data-current-for="recursos">Recursos</a></li>
         <li class="nav-item"><span class="nav-link is-off" title="Sección no incluida en este prototipo" aria-disabled="true">Noticias</span></li>
         <li class="nav-item"><span class="nav-link is-off" title="Sección no incluida en este prototipo" aria-disabled="true">Contacto</span></li>
       </ul>
@@ -74,9 +74,9 @@
         </li>
         <li><a href="?screen=colonias" data-screen-link="colonias" data-active-for="colonias" data-current-for="colonias">Colonias felinas</a></li>
         <li><a href="?screen=voluntariado" data-screen-link="voluntariado" data-active-for="voluntariado" data-current-for="voluntariado">Voluntariado</a></li>
-        <li><span class="mobile-off" title="Sección no incluida en este prototipo" aria-disabled="true">Hazte socio/a <span class="soon">No incluida</span></span></li>
+        <li><a href="?screen=socios" data-screen-link="socios" data-active-for="socios" data-current-for="socios">Hazte socio/a</a></li>
         <li><a href="?screen=donaciones" data-screen-link="donaciones" data-active-for="donaciones" data-current-for="donaciones">Donaciones</a></li>
-        <li><span class="mobile-off" title="Sección no incluida en este prototipo" aria-disabled="true">Recursos <span class="soon">No incluida</span></span></li>
+        <li><a href="?screen=recursos" data-screen-link="recursos" data-active-for="recursos" data-current-for="recursos">Recursos</a></li>
         <li><span class="mobile-off" title="Sección no incluida en este prototipo" aria-disabled="true">Noticias <span class="soon">No incluida</span></span></li>
         <li><span class="mobile-off" title="Sección no incluida en este prototipo" aria-disabled="true">Contacto <span class="soon">No incluida</span></span></li>
       </ul>
@@ -212,11 +212,11 @@
         <div class="final-help" data-reveal style="--delay:70ms">
           <p class="final-help-title">También puedes ayudar</p>
           <p class="final-help-links">
-            <span title="Sección no incluida en este prototipo" aria-disabled="true">Hazte socio/a</span>
+            <a href="?screen=socios" data-screen-link="socios">Hazte socio/a</a>
             <a href="?screen=donaciones" data-screen-link="donaciones">Donaciones</a>
-            <span title="Sección no incluida en este prototipo" aria-disabled="true">Voluntariado</span>
+            <a href="?screen=voluntariado" data-screen-link="voluntariado">Voluntariado</a>
           </p>
-          <p class="final-help-note">La web real tiene más secciones; aquí solo están las de este prototipo.</p>
+          <p class="final-help-note">Noticias y Contacto llegarán con el próximo lote del prototipo.</p>
         </div>
       </div>
     </section>
@@ -998,7 +998,7 @@
             <li><span>Cuentas de la asociación</span><strong>Pendiente de CER</strong></li>
             <li><span>Calendario de eventos</span><strong>Pendiente de CER</strong></li>
           </ul>
-          <p class="small">Cuando existan, se publicarán aquí y en la sección de Recursos.</p>
+          <p class="small">Cuando existan, se publicarán aquí y en la sección de <a href="?screen=recursos" data-screen-link="recursos">Recursos</a>.</p>
         </div>
       </div>
     </section>
@@ -1172,7 +1172,7 @@
             <div class="actions">
               <a class="btn btn-primary" href="mailto:cermolinadesegura@gmail.com?subject=Modelo%20de%20registro%20de%20colonia" target="_blank" rel="noopener">Pedir el modelo de registro</a>
             </div>
-            <p class="pending-line"><span class="pending-tag">Pendiente de CER</span> El modelo descargable llegará con la sección de Recursos.</p>
+            <p class="pending-line"><span class="pending-tag">Pendiente de CER</span> El modelo descargable llegará con la sección de <a href="?screen=recursos" data-screen-link="recursos">Recursos</a>.</p>
             <a class="inline-link" href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">¿Dudas? Escríbenos <span aria-hidden="true">→</span></a>
           </aside>
         </div>
@@ -1321,7 +1321,7 @@
           <p class="eyebrow">Descargas</p>
           <h2>Sin archivos inventados.</h2>
           <p>Todavía no hay archivos publicados para estos documentos. Preferimos dejarlo marcado antes que enlazar algo vacío.</p>
-          <p class="small">Cuando CER confirme cada documento, se activará su descarga real.</p>
+          <p class="small">Cuando CER confirme cada documento, se activará su descarga en la sección de <a href="?screen=recursos" data-screen-link="recursos">Recursos</a>.</p>
         </div>
       </div>
     </section>
@@ -1342,6 +1342,283 @@
           <p class="final-help-title">Formación</p>
           <p class="final-help-note">La formación inicial es obligatoria y la imparte la asociación.</p>
           <p class="final-help-note">cermolinadesegura@gmail.com · Molina de Segura</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ══════════════════ HAZTE SOCIO/A ══════════════════ -->
+  <section class="screen" data-screen="socios" aria-labelledby="socios-title" hidden>
+
+    <div class="wrap page-head">
+      <nav class="crumb" aria-label="Migas de pan">
+        <a href="?screen=portada" data-screen-link="portada">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Hazte socio/a</span>
+      </nav>
+    </div>
+
+    <div class="wrap hero hero-socios">
+      <div class="hero-grid">
+        <figure class="hero-photo hero-photo-wide" data-reveal>
+          <img src="../assets/casa-photo/bella.webp" alt="Retrato de Bella, una gata que ya está en casa" width="480" height="480" fetchpriority="high" decoding="async">
+          <figcaption class="hero-tag"><span>Ya en casa</span><strong>Bella</strong></figcaption>
+        </figure>
+
+        <div class="hero-copy" data-reveal style="--delay:70ms">
+          <p class="eyebrow">Socios y socias</p>
+          <h1 id="socios-title">Hazte <span class="accent">socio/a</span>.</h1>
+          <p class="lead">Tu apoyo constante nos permite seguir salvando vidas.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfFOky4AW9BRVEC_NSYWCjLxVYj5qq0slXLZGSXK485q1FhIg/viewform?usp=header" target="_blank" rel="noopener">Quiero ser socio ahora</a>
+            <a class="btn btn-ghost" href="?screen=donaciones" data-screen-link="donaciones">Ver donaciones</a>
+          </div>
+          <p class="hero-note">Cuota anual única · 40 € al año · Formulario externo de CER</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="porque-title">
+      <div class="wrap story-grid">
+        <div class="story-copy" data-reveal>
+          <p class="eyebrow">Tu apoyo es vital</p>
+          <h2 id="porque-title">¿Por qué hacerte socio?</h2>
+          <p>Las cuotas de nuestros socios son la base que nos permite planificar capturas, pagar facturas veterinarias urgentes y mantener nuestras colonias alimentadas durante todo el año. Ser socio es ser el motor del cambio.</p>
+          <p class="story-note">El detalle de cada beneficio todavía no está publicado; está marcado como pendiente en la tarjeta de la cuota.</p>
+        </div>
+
+        <div class="fact-card" data-reveal style="--delay:70ms">
+          <h3 class="benefits-head">Lo que conlleva</h3>
+          <ul class="checklist">
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>Descuentos en clínicas veterinarias conveniadas.</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>Participación activa en las asambleas y toma de decisiones.</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>Carnet digital de socio/a de CER Molina Segura.</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>Información exclusiva sobre rescates y campañas antes que en redes.</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>Descuentos en merchandising y eventos de la protectora.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="cuota-title">
+      <div class="wrap">
+        <div class="cuota-card" data-reveal>
+          <div class="cuota-grid">
+            <div>
+              <p class="eyebrow">Compromiso con la vida</p>
+              <h2 id="cuota-title">Cuota Anual Única</h2>
+              <p class="cuota-price"><strong>40&nbsp;€</strong><span>/ año</span></p>
+              <p class="cuota-quote">«Menos de 4 euros al mes para asegurar que ninguna camada nazca en el desamparo.»</p>
+              <div class="actions">
+                <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSfFOky4AW9BRVEC_NSYWCjLxVYj5qq0slXLZGSXK485q1FhIg/viewform?usp=header" target="_blank" rel="noopener">Quiero ser socio ahora <span aria-hidden="true">→</span></a>
+              </div>
+              <p class="form-note form-note-dark">Se abre en Google Forms, en una pestaña nueva.</p>
+            </div>
+            <aside class="cuota-side" data-reveal style="--delay:70ms">
+              <h3>Por confirmar con CER</h3>
+              <p class="cuota-side-intro">Los beneficios anunciados tienen detalles que la asociación aún no ha publicado. Los dejamos marcados, no inventados.</p>
+              <ul class="side-pending">
+                <li><span>Listado de clínicas conveniadas</span><strong>Pendiente de CER</strong></li>
+                <li><span>Fechas de las asambleas</span><strong>Pendiente de CER</strong></li>
+                <li><span>Forma de pago de la cuota</span><strong>Pendiente de CER</strong></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="socios-close-title">
+      <span class="ghost-mark" aria-hidden="true"></span>
+      <div class="wrap final-inner">
+        <div class="final-copy" data-reveal>
+          <p class="eyebrow">El motor del cambio</p>
+          <h2 id="socios-close-title">Un formulario, un año de ayuda.</h2>
+          <p>Rellena el formulario y la asociación se pone en contacto contigo. La cuota se paga una vez al año; el trabajo en las colonias, todos los días.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfFOky4AW9BRVEC_NSYWCjLxVYj5qq0slXLZGSXK485q1FhIg/viewform?usp=header" target="_blank" rel="noopener">Quiero ser socio ahora</a>
+            <a class="btn btn-outline-dark" href="?screen=donaciones" data-screen-link="donaciones">Ver donaciones</a>
+          </div>
+        </div>
+        <div class="final-help" data-reveal style="--delay:70ms">
+          <p class="final-help-title">¿Dudas?</p>
+          <p class="final-help-note">El alta se hace en el formulario externo de CER (Google Forms).</p>
+          <p class="final-help-note">Si prefieres preguntar antes, <a href="mailto:cermolinadesegura@gmail.com?subject=Duda%20sobre%20hacerme%20socio" target="_blank" rel="noopener">escríbenos</a> y te contamos qué significa la cuota.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ══════════════════ RECURSOS ══════════════════ -->
+  <section class="screen" data-screen="recursos" aria-labelledby="recursos-title" hidden>
+
+    <div class="wrap page-head">
+      <nav class="crumb" aria-label="Migas de pan">
+        <a href="?screen=portada" data-screen-link="portada">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Recursos</span>
+      </nav>
+    </div>
+
+    <div class="wrap hero hero-recursos">
+      <div class="hero-grid">
+        <figure class="hero-photo hero-photo-wide" data-reveal>
+          <img src="../assets/casa-photo/cristal.webp" alt="Retrato de Cristal, una gata que ya está en casa" width="480" height="480" fetchpriority="high" decoding="async">
+          <figcaption class="hero-tag"><span>Recursos</span><strong>CER Molina Segura</strong></figcaption>
+        </figure>
+
+        <div class="hero-copy" data-reveal style="--delay:70ms">
+          <p class="eyebrow">Documentación</p>
+          <h1 id="recursos-title">Recursos y <span class="accent">documentos</span>.</h1>
+          <p class="lead">Ponemos a disposición de la ciudadanía y voluntarios toda la documentación necesaria para la protección y gestión felina.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#documentos">Ver los documentos</a>
+            <a class="btn btn-ghost" href="?screen=colonias" data-screen-link="colonias">Colonias felinas</a>
+          </div>
+          <p class="hero-note">Guía · Protocolo · Modelos · Acuerdo de voluntariado</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section donate-section" id="documentos" aria-labelledby="recursos-docs-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <div class="sec-head-copy">
+            <p class="eyebrow">Documentos de CER</p>
+            <h2 id="recursos-docs-title">Cinco documentos, un mismo cuidado.</h2>
+            <p>Los títulos y las descripciones son los publicados por la asociación. Los archivos aún no están colgados: mientras llega la descarga real, cada documento se pide por correo.</p>
+          </div>
+        </div>
+
+        <div class="uses-grid" data-stagger>
+          <article class="use-card" data-reveal>
+            <span class="does-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <div>
+              <h3>Guía de Buenas Prácticas</h3>
+              <p>Manual completo sobre la gestión ética de colonias felinas y convivencia urbana.</p>
+              <p class="pending-line"><span class="pending-tag">Pendiente de CER</span> El archivo no está publicado todavía</p>
+              <a class="inline-link" href="mailto:cermolinadesegura@gmail.com?subject=Solicitud%20de%20la%20Guía%20de%20Buenas%20Prácticas" target="_blank" rel="noopener">Pedirlo por correo <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="use-card" data-reveal>
+            <span class="does-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            </span>
+            <div>
+              <h3>Protocolo de Capturas CER</h3>
+              <p>Instrucciones técnicas paso a paso para realizar capturas seguras y éticas.</p>
+              <p class="pending-line"><span class="pending-tag">Pendiente de CER</span> El archivo no está publicado todavía</p>
+              <a class="inline-link" href="mailto:cermolinadesegura@gmail.com?subject=Solicitud%20del%20Protocolo%20de%20Capturas%20CER" target="_blank" rel="noopener">Pedirlo por correo <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="use-card" data-reveal>
+            <span class="does-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            </span>
+            <div>
+              <h3>Modelo de Denuncia Administrativa</h3>
+              <p>Plantilla para denunciar casos de abandono, maltrato o envenenamiento en la vía pública.</p>
+              <p class="pending-line"><span class="pending-tag">Pendiente de CER</span> El archivo no está publicado todavía</p>
+              <a class="inline-link" href="mailto:cermolinadesegura@gmail.com?subject=Solicitud%20del%20Modelo%20de%20Denuncia%20Administrativa" target="_blank" rel="noopener">Pedirlo por correo <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="use-card" data-reveal>
+            <span class="does-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <div>
+              <h3>Acuerdo de Voluntariado</h3>
+              <p>Documento oficial de compromiso y derechos del voluntario de CER Molina Segura.</p>
+              <p class="pending-line"><span class="pending-tag">Pendiente de CER</span> El archivo no está publicado todavía</p>
+              <a class="inline-link" href="mailto:cermolinadesegura@gmail.com?subject=Solicitud%20del%20Acuerdo%20de%20Voluntariado" target="_blank" rel="noopener">Pedirlo por correo <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="use-card doc-card-wide" data-reveal>
+            <span class="does-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div class="doc-wide-body">
+              <div>
+                <h3>Modelo de registro de colonia</h3>
+                <p>Modelo oficial para inscribir una colonia en el registro municipal de Molina de Segura. Es el documento al que remite el trámite de la pantalla de Colonias felinas.</p>
+              </div>
+              <div class="doc-wide-actions">
+                <p class="pending-line"><span class="pending-tag">Pendiente de CER</span> El archivo no está publicado todavía</p>
+                <a class="inline-link" href="mailto:cermolinadesegura@gmail.com?subject=Modelo%20de%20registro%20de%20colonia" target="_blank" rel="noopener">Pedirlo por correo <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="legal-band" aria-labelledby="legal-title">
+      <div class="wrap">
+        <div class="legal-grid">
+          <div class="legal-head" data-reveal>
+            <span class="legal-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <p class="eyebrow">Protección jurídica</p>
+            <h2 id="legal-title">Protección Jurídica Felina.</h2>
+            <p class="legal-lede">Si presencias un acto de maltrato o envenenamiento, tu testimonio es la herramienta más poderosa. Nuestros modelos están diseñados para cumplir con la normativa de Molina de Segura y facilitar tu labor ante las autoridades.</p>
+            <div class="actions">
+              <a class="btn btn-gold" href="mailto:cermolinadesegura@gmail.com?subject=Notificación%20de%20maltrato%20o%20envenenamiento" target="_blank" rel="noopener">Solicitar ayuda <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="legal-note">Respuesta en menos de 48 h, según la web actual</p>
+          </div>
+          <aside class="cuota-side legal-side" data-reveal style="--delay:70ms">
+            <h3>Casos que cubre el modelo</h3>
+            <p class="cuota-side-intro">La plantilla de denuncia publicada por la asociación sirve para actuar ante:</p>
+            <ul class="check-list">
+              <li>Abandono</li>
+              <li>Maltrato</li>
+              <li>Envenenamiento</li>
+            </ul>
+            <p class="legal-side-note">Los tres, en la vía pública.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="rec-trans-title">
+      <div class="wrap">
+        <div class="pending-panel rec-trust" data-reveal>
+          <p class="eyebrow">Transparencia</p>
+          <h2 id="rec-trans-title">Lo que todavía falta.</h2>
+          <p>La asociación irá publicando aquí sus documentos de gestión: la sección de Donaciones ya anuncia que memoria, cuentas y calendario llegarán a Recursos. Sin archivos inventados ni enlaces vacíos.</p>
+          <ul class="pending-list">
+            <li><span>Memoria de actividades</span><strong>Pendiente de CER</strong></li>
+            <li><span>Cuentas de la asociación</span><strong>Pendiente de CER</strong></li>
+            <li><span>Calendario de eventos</span><strong>Pendiente de CER</strong></li>
+          </ul>
+          <p class="small">Cuando CER confirme cada archivo, su descarga se activará en esta sección.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="recursos-close-title">
+      <span class="ghost-mark" aria-hidden="true"></span>
+      <div class="wrap final-inner">
+        <div class="final-copy" data-reveal>
+          <p class="eyebrow">Saber cuidar</p>
+          <h2 id="recursos-close-title">Los documentos también protegen.</h2>
+          <p>Guía, protocolo, modelos y acuerdo: lo que CER prepara para quien cuida gatos o ayuda a una colonia. Si algo no está claro, pregunta antes de actuar.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="?screen=colonias" data-screen-link="colonias">Colonias felinas</a>
+            <a class="btn btn-outline-dark" href="?screen=voluntariado" data-screen-link="voluntariado">Voluntariado</a>
+          </div>
+        </div>
+        <div class="final-help" data-reveal style="--delay:70ms">
+          <p class="final-help-title">Descargas</p>
+          <p class="final-help-note">Los archivos confirmados se activarán en esta sección.</p>
+          <p class="final-help-note">Hoy cada documento se pide por correo a <a href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">cermolinadesegura@gmail.com</a>.</p>
         </div>
       </div>
     </section>
@@ -1385,11 +1662,9 @@
     <div class="footer-col">
       <h2 class="footer-h">Cómo ayudar</h2>
       <ul class="footer-list">
-        <li><span title="Sección no incluida en este prototipo" aria-disabled="true">Hazte socio/a</span></li>
+        <li><a href="?screen=socios" data-screen-link="socios" data-active-for="socios">Hazte socio/a</a></li>
         <li><a href="?screen=donaciones" data-screen-link="donaciones" data-active-for="donaciones">Donaciones</a></li>
-        <li><span title="Sección no incluida en este prototipo" aria-disabled="true">Recursos</span></li>
-        <li><span title="Sección no incluida en este prototipo" aria-disabled="true">Noticias</span></li>
-        <li><span title="Sección no incluida en este prototipo" aria-disabled="true">Contacto</span></li>
+        <li><a href="?screen=recursos" data-screen-link="recursos" data-active-for="recursos">Recursos</a></li>
       </ul>
     </div>
 
@@ -1403,7 +1678,7 @@
   </div>
 
   <div class="wrap footer-bottom">
-    <p>© 2026 CER Molina Segura. Prototipo de rediseño, no es la web final. Las secciones no incluidas aparecen desactivadas.</p>
+    <p>© 2026 CER Molina Segura. Prototipo de rediseño, no es la web final. Noticias y Contacto llegarán con el próximo lote.</p>
     <p><a href="?screen=donaciones" data-screen-link="donaciones">Donaciones</a><span class="footer-sep" aria-hidden="true">·</span><a href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">Escríbenos</a></p>
   </div>
 </footer>
@@ -1427,6 +1702,8 @@
     <option value="donaciones">Donaciones</option>
     <option value="colonias">Colonias felinas</option>
     <option value="voluntariado">Voluntariado</option>
+    <option value="socios">Hazte socio/a</option>
+    <option value="recursos">Recursos</option>
   </select>
 </div>
 

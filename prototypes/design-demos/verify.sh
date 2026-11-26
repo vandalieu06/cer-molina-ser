@@ -8,7 +8,7 @@ BASE="${1:-http://localhost:4400/design-demos}"
 printf "%-6s %-9s %-6s %-10s %-10s\n" DIR PANTALLA ANCHO SCROLL_H H1_VISIBLE
 
 BASE_SCREENS="portada listado ficha adoptar nosotros donaciones"
-B_EXTRA="colonias voluntariado"
+B_EXTRA="colonias voluntariado socios recursos"
 
 for d in a b c; do
   SCREENS="$BASE_SCREENS"

@@ -12,7 +12,7 @@ OUT="$ROOT/captures"
 mkdir -p "$OUT"
 
 BASE_SCREENS="portada listado ficha adoptar nosotros donaciones"
-B_EXTRA="colonias voluntariado"
+B_EXTRA="colonias voluntariado socios recursos"
 
 for d in a b c; do
   mkdir -p "$OUT/dir-$d"

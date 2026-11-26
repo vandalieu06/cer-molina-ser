@@ -6,7 +6,8 @@
   "use strict";
 
   const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdki74okfXOeDqiX-YLepdKr16wm3xGk-8C0uN4wyFbni9ymQ/viewform";
-  const SCREENS = ["portada", "listado", "ficha", "adoptar", "nosotros", "donaciones", "colonias", "voluntariado"];
+  const SOCIO_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfFOky4AW9BRVEC_NSYWCjLxVYj5qq0slXLZGSXK485q1FhIg/viewform?usp=header";
+  const SCREENS = ["portada", "listado", "ficha", "adoptar", "nosotros", "donaciones", "colonias", "voluntariado", "socios", "recursos"];
 
   const CATS = [
     { slug: "blas", name: "Blas", sex: "m", age: "1 año", bucket: "joven", character: "Sociable y cariñoso", note: null },
@@ -369,6 +370,27 @@
       return;
     }
 
+    if (state.screen === "socios") {
+      adoptBarKicker.textContent = "Socios y socias";
+      adoptBarTitle.textContent = "Cuota anual · 40 €";
+      adoptBarBtn.textContent = "Hacerme socio/a";
+      adoptBarBtn.href = SOCIO_FORM_URL;
+      adoptBarBtn.target = "_blank";
+      adoptBarBtn.rel = "noopener";
+      adoptBarBtn.dataset.external = "1";
+      adoptBarBtn.removeAttribute("data-screen-link");
+      return;
+    }
+
+    if (state.screen === "recursos") {
+      adoptBarKicker.textContent = "Recursos";
+      adoptBarTitle.textContent = "Documentos de CER";
+      adoptBarBtn.textContent = "Ver documentos";
+      adoptBarBtn.href = "#documentos";
+      adoptBarBtn.removeAttribute("data-screen-link");
+      return;
+    }
+
     adoptBarKicker.textContent = "En adopción";
     adoptBarTitle.textContent = "14 gatos esperan";
     adoptBarBtn.textContent = "Ver los gatos";
@@ -492,7 +514,9 @@
       nosotros: "Sobre nosotros · CER Molina Segura",
       donaciones: "Donaciones · CER Molina Segura",
       colonias: "Colonias felinas · CER Molina Segura",
-      voluntariado: "Voluntariado · CER Molina Segura"
+      voluntariado: "Voluntariado · CER Molina Segura",
+      socios: "Hazte socio/a · CER Molina Segura",
+      recursos: "Recursos y documentos · CER Molina Segura"
     };
     document.title = titles[state.screen] || titles.portada;
 
