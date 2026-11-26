@@ -54,6 +54,23 @@ GitHub Pages subpath `/cer-molina-ser`.
   Pipeline y estándar de nombres: `pnpm images:optimize`, ver `docs/images.md`.
 - `docs/structure.md` is the site's content outline/spec. `.agents/` is gitignored.
 
+## Imágenes (delegación a modelo visor)
+
+El modelo principal de este repo (GLM-5.3) no soporta lectura de imágenes: `read`
+sobre PNG/WebP/JPG devuelve «this model does not support image input». Cuando una
+tarea implique VER una imagen, delega la vista en lugar de leerla en la sesión:
+
+1. **Localiza el archivo.** Capturas pegadas en el chat:
+   `/home/jhonnyc/.cache/dms/clipboard/` (nombre numérico largo). Capturas de
+   escritorio del dueño: `/home/jhonnyc/Imágenes/Screenshots/`. Si solo llega un
+   nombre parcial o una referencia tipo «[Image 1]», lista ambas carpetas y usa el
+   archivo más reciente por fecha de modificación.
+2. **Delega** con `subagent` (agente `general`) y `model: "opencode-go/glm-5.3-flash"`
+   (modelo visor), pasándole la ruta absoluta y qué debe mirar. Pide el informe en
+   español.
+3. **No inventes** el contenido de una imagen: trabaja con el informe del subagente y,
+   si la imagen es del prototipo, contrástalo con mediciones de `agent-browser`.
+
 ## Git workflow
 - `main` = producción: **solo aquí** se despliega (GitHub Pages en push a `main`).
 - `develop` = integración: las ramas de trabajo (`feat/…`, `fix/…`, `chore/…`, `docs/…`) se crean
