@@ -357,3 +357,107 @@ Undécima pasada (2026-11-26): cierre de la primera etapa
   en `direction-approved.md` al día, 14 iteraciones documentadas en este archivo y
   rama `feat/prototipo-dir-b` con la etapa completa. Siguiente: lote 2 (Hazte socio/a
   + Recursos). CSS `?v=14`.
+
+## 12 · Duodécima pasada (2026-11-26): lote 2, hazte socio/a y recursos
+
+Segundo lote de la cobertura total: dos pantallas nuevas solo en `dir-b`; A y C siguen
+congeladas con sus seis pantallas como histórico. Contenido minado del sitio real
+(`src/pages/socios.astro` y `src/pages/recursos.astro` con sus componentes): copy
+verbatim donde existe y nada inventado.
+
+- **Socios**: héroe con Bella (`casa-photo`, etiqueta «Ya en casa · Bella») y lead
+  verbatim «Tu apoyo constante nos permite seguir salvando vidas»; «¿Por qué
+  hacerte socio?» con el párrafo completo publicado y los 5 beneficios verbatim con
+  checks (el patrón de la ficha); tarjeta oscura «Cuota Anual Única» como ancla con
+  40 €/año y la cita publicada «Menos de 4 euros al mes para asegurar que ninguna
+  camada nazca en el desamparo», CTA al **formulario real de socios** (URL confirmada
+  con la asociación en la spec 05) y panel lateral «Por confirmar con CER»: listado
+  de clínicas conveniadas, fechas de asambleas y forma de pago de la cuota. Cierre
+  dorado «Un formulario, un año de ayuda.».
+- **Recursos**: héroe con Cristal y etiqueta de contexto «Recursos · CER Molina
+  Segura» (el patrón de donaciones/colonias), lead verbatim; **5 tarjetas de
+  documento** con iconos relevantes (libro abierto, hoja de protocolo, escudo en
+  alerta, pluma de firma, pin de registro): los 4 títulos y descripciones publicados
+  más el **modelo de registro de colonia**, al que el sitio real ya remitía desde su
+  página de colonias. Ahí los enlaces de descarga apuntan a `#`: los archivos no
+  existen, así que cada tarjeta marca «Pendiente de CER» y ofrece el `mailto:` real
+  **con asunto** para pedirlo. La tarjeta del modelo de registro es ancha (2 columnas
+  de la rejilla) por ser el documento al que llega el trámite de colonias. Banda
+  oscura «Protección Jurídica Felina» a dos columnas con el panel «Casos que cubre el
+  modelo» (abandono, maltrato, envenenamiento en la vía pública, verbatim de la
+  descripción publicada) y el aviso «Respuesta en menos de 48 h» **atribuido**
+  («según la web actual»), porque el compromiso no está confirmado por CER. Panel de
+  transparencia a ancho casi completo (memoria, cuentas, calendario) que cierra la
+  promesa que la sección de Donaciones ya hacía a Recursos.
+- **Conexiones que abre el lote**: colonias («el modelo descargable llegará con la
+  sección de Recursos» ahora enlaza `?screen=recursos`), voluntariado (las descargas
+  remiten a Recursos), donaciones (su nota de transparencia enlaza Recursos) y el
+  cierre de portada activa los tres enlaces; el span de Voluntariado tachado como
+  «no incluida» era un residuo del lote 1 y se corrige. Pie: «Hazte socio/a» y
+  «Recursos» ya navegan; «Noticias» y «Contacto» salen de la columna «Cómo ayudar»
+  (no son formas de ayudar) y quedan solo en el menú móvil como «No incluida» hasta
+  su lote.
+
+### Verificación del lote
+
+- `./verify.sh`: **66/66 vistas** (A y C × 6, B × 10) a 390/768/1440 con 0 scroll
+  horizontal y 1 h1 visible, incluidas `?screen=socios` y `?screen=recursos`.
+- Consola sin errores en las dos pantallas; los `<img>` de los héroes cargan con
+  `fetchpriority="high"` y sin `loading="lazy"`.
+- axe-core: **0 violaciones y 0 incomplete** en las dos pantallas a 390/768/1440. En
+  la primera tirada saltó un `duplicate-id-aria`: el `h2#docs-title` de recursos
+  colisionaba con el de voluntariado; renombrado a `recursos-docs-title`, y reparto
+  de ids verificado único en el documento.
+- Teclado: `←/→` recorren voluntariado → socios → recursos → portada (wrap) con foco
+  en el h1 tras cada salto; `←` desde portada vuelve a recursos. Menú móvil a 390:
+  abre, navega a socios y a recursos, se cierra al navegar y `Escape` devuelve el
+  foco al botón.
+- Clics: nav de escritorio, menú móvil, pie, cierre de portada, selector `.proto-top`
+  y las tres conexiones nuevas (colonias, voluntariado, donaciones) navegando a
+  `?screen=recursos`; `?screen=socios` en dir-a cae en portada (histórico congelado).
+- Externos: 3 × formulario real de socios con `target="_blank"` y **7 `mailto:` con
+  asunto** (duda de socios, los 5 documentos y la notificación de maltrato); el asunto
+  del modelo de registro coincide con el del CTA de colonias.
+- Ancla `#documentos`: héroe y barra móvil aterrizan a 96 px del borde superior
+  (despeja el header fijo). Barra de adopción móvil: «Cuota anual · 40 €» con
+  «Hacerme socio/a» al formulario, y «Documentos de CER» con «Ver documentos» al
+  ancla.
+- Sin em dash en el copy (R-02); `node --check` OK. CSS `?v=20261126-15`, JS
+  `?v=20261126-5`.
+- Capturas: `./shoot.sh` completo (B ya saca sus 10 pantallas) y fulls de las dos
+  nuevas: `socios-{390,1440}{,-full}.png` y `recursos-{390,1440}{,-full}.png` en
+  `captures/dir-b/`.
+
+### Auditoría visual y corrección (2026-11-26, misma rama)
+
+El visor GLM-5.3-Flash revisó las 4 capturas full y devolvió hallazgos priorizados.
+Aplicados los procedentes + un falso positivo:
+
+1. **Banda «Protección Jurídica Felina» medio vacía a 1440**: pasa a retícula de dos
+   columnas con el panel «Casos que cubre el modelo» (verbatim de la descripción
+   publicada), el patrón de la tarjeta de socios.
+2. **Hueco en la segunda fila de la rejilla de documentos**: la tarjeta del modelo de
+   registro pasa a ancha (2 columnas) con el pendiente y el CTA en columna derecha
+   desde 680 px; de paso rompe la repetición exacta de las 5 tarjetas. Comprobado a
+   1024 a petición del visor: pendiente en una línea, 0 scroll.
+3. **Columna izquierda vacía en «¿Por qué hacerte socio?»**: el párrafo pasa a ser el
+   completo publicado (incluida «Ser socio es ser el motor del cambio.») más una
+   nota con filete que remite a los pendientes de la cuota; el cierre estrena titular
+   «Un formulario, un año de ayuda.» para no duplicar la frase.
+4. **Panel de transparencia poco contrastado y flotante**: pasa a fondo papel, borde
+   fuerte y ancho casi completo.
+5. **«Respuesta en menos de 48 h» sin etiqueta**: se mantiene por ser copy publicado,
+   pero **atribuido** («según la web actual») y pegado al CTA, coherente con el
+   criterio de marcar lo no confirmado.
+6. **«Noticias» en la columna «Cómo ayudar» del pie**: fuera, junto a «Contacto»; la
+   línea legal del pie pasa a anunciar el próximo lote. El «pendientes de de CER»
+   que reportó el visor era una lectura errónea del texto de 11.5 px: el código dice
+   «pendientes de CER.» sin duplicado.
+7. Segunda pasada visual sobre las capturas corregidas: **A-F ✓ y sin defectos
+   nuevos**. Su observación final (etiqueta «Ya en casa · Cristal» rara en una página
+   de documentación) se resuelve con la etiqueta de contexto «Recursos · CER Molina
+  Segura», el patrón que ya usan donaciones, colonias y voluntariado; el `alt`
+  conserva la identidad de la gata.
+
+- `design_lint.py` sigue sin Playwright en este entorno: sustituido por las capturas
+  y las comprobaciones de agent-browser, como en las rondas anteriores.
