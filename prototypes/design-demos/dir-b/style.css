@@ -1139,6 +1139,7 @@ details[open] .plus::before,details[open] .plus::after{background:var(--gold-lig
 /* ── recursos (lote 2) ──────────────────────────────────────── */
 .hero-recursos{padding-top:0}
 @media(min-width:900px){.hero-recursos{padding-top:4px}}
+#documentos{scroll-margin-top:96px}
 .doc-card-wide{border-color:var(--line-strong)}
 @media(min-width:680px){
   .doc-card-wide{grid-column:span 2}

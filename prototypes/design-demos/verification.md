@@ -461,3 +461,29 @@ Aplicados los procedentes + un falso positivo:
 
 - `design_lint.py` sigue sin Playwright en este entorno: sustituido por las capturas
   y las comprobaciones de agent-browser, como en las rondas anteriores.
+
+Decimotercera pasada (2026-11-26): revisión del dueño del lote 2
+
+El dueño no ve bien la transición entre el héroe y los documentos de
+`?screen=recursos` («quitar el line separador, border top y hacer una mejor
+transición de colores»): la sección reutilizaba la banda `donate-section` de
+donaciones (fondo papel + border-top de 1 px a ancho completo) y, contra el crema
+del héroe, quedaba un hairline duro sobre un salto de color casi imperceptible. Su
+pegado de imagen no llegó a la sesión (este modelo no ve imágenes); el pantallazo
+de las 22:21 en `~/Imágenes/Screenshots` se pasó al visor, que confirma la zona: dos
+hairlines apiladas, el filete interno de la tarjeta del héroe y el border-top
+full-width de `#documentos`, con el límite visual marcado por la línea, no por el
+color.
+
+Corrección: `#documentos` deja de usar la banda y fluye sobre el mismo crema
+continuo que el héroe (el patrón de las modalidades de voluntariado); fuera el
+border-top y el border-bottom. El ancla conserva su margen con
+`#documentos{scroll-margin-top:96px}`. La vista del visor sobre las capturas nuevas
+confirma la transición limpia en 390 y 1440: sin líneas a ancho completo, las
+tarjetas delimitan la sección y el paso a la banda granate es directo, sin borde
+residual.
+
+- Verificado: 0 scroll y 1 h1 a 390/768/1440; el ancla «Ver los documentos» sigue
+  aterrizando a 96 px del borde; axe 0 violaciones con 1 incomplete revisado a mano
+  (flechas decorativas `aria-hidden` de los CTA, granate sobre papel ≈ 10.8:1).
+  Capturas de recursos regeneradas. CSS `?v=20261126-16`.
