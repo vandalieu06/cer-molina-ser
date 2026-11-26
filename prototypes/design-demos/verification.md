@@ -280,3 +280,16 @@ Quinta y sexta pasadas (2026-11-26, misma rama): tarjetas de equipo como persona
   (11 KB) y **etiquetada «Foto de ejemplo»**; las otras nueve mantienen
   «Pendiente de CER». El texto de la sección lo explica en una línea. Cuando CER
   envíe las fotos reales, cada hueco recibe a su persona con nombre.
+
+Séptima pasada (2026-11-26): la sección del equipo baja de altura
+
+El dueño la ve demasiado alta (confirmado con números: **2018 px a 390 y 1218 px a
+1440**) y el visor señala que la intro consumía ~370 px antes de llegar a la
+retícula. Compresión: intro en una frase más una línea pequeña con interlineado 1.5;
+descripciones fuera de las tarjetas (queda foto 1:1 + rol); rejilla 2/4/5 columnas;
+banda en `section-tight`; y en móvil (≤559 px) tarjeta compacta en horizontal con
+foto de 56 px y la etiqueta oculta (la intro ya explica el ejemplo). Resultado
+medido: **853 px a 390 (−58 %)** y **939 px a 1440 (−23 %)**, 0 scroll horizontal en
+los tres anchos (un desborde de 3 px por la palabra «voluntariado» corregido con
+`overflow-wrap` y foto de 56 px), axe 0 violaciones, capturas de `nosotros`
+regeneradas. CSS `?v=10`.
