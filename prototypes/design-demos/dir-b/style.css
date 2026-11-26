@@ -787,8 +787,8 @@ details[open] .plus::before,details[open] .plus::after{background:var(--gold-lig
 .faq-a{padding:0 34px 18px 0}
 .faq-a p{font:400 15px/1.65 var(--font);color:var(--muted);max-width:64ch}
 
-.form-cta{padding:0 0 64px}
-@media(min-width:900px){.form-cta{padding:0 0 88px}}
+.form-cta{padding:64px 0}
+@media(min-width:900px){.form-cta{padding:88px 0}}
 .form-card{
   position:relative;overflow:hidden;
   padding:32px 24px;

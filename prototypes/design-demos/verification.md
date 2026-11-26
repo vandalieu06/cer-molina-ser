@@ -196,3 +196,12 @@ de donaciones usa `casa-photo/anko.webp` para no repetir foto en dos pantallas.
   en `captures/dir-b/`; las `-full` son de página completa para la revisión del dueño.
 - `design_lint.py` sigue sin Playwright en este entorno: sustituido por capturas y
   comprobaciones de agent-browser, como en la ronda anterior.
+
+### Corrección tras revisión del dueño (2026-11-26, misma rama)
+
+La pantalla «Cómo adoptar» tenía `.form-cta{padding:0 0 64px}`: la tarjeta oscura del
+formulario empalmaba con la banda oscura «Ya en casa» (hueco medido de **0 px** a 390 y
+1440; las esquinas redondeadas desaparecían contra el granate). Corregido a
+`padding:64px 0` y `88px 0` desde 900 px, simétrico como el resto de bandas de cierre.
+Verificado: hueco de 64/64/88 px a 390/768/1440, 0 scroll horizontal, 1 h1, CSS
+`?v=20261126-2`. Capturas de `adoptar` regeneradas.
