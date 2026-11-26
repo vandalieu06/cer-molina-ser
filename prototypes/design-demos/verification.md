@@ -617,6 +617,8 @@ nuevas noticias».
   mejora pedida (más asomo de la 4ª tarjeta en escritorio) aplicada: tarjeta de 420
   a 400 px, asomo medido de 118 px. Su nota sobre una «franja roja» en el borde de
   algunas carátulas es contenido de las propias fotos al recortar 3:2, no CSS. La
-  columna derecha del artículo de la ficha queda aireada por diseño (columna de
-  lectura alineada con el origen del raíl); anotado por si el dueño prefiere
-  centrarla. CSS `?v=20261126-18`, JS `?v=20261126-7`.
+  columna derecha del artículo de la ficha quedaba aireada por diseño (columna de
+  lectura alineada con el origen del raíl); el dueño pide centrarla al no haber
+  aside (sitio público sin anuncios): `.noticia-stage` con `margin-inline:auto`,
+  artículo y raíl de «Otras entradas» centrados y medidos simétricos (330/330 px a
+  1440, 32/32 a 768, 20/20 a 390), 0 scroll y 1 h1. CSS `?v=20261126-19`.
