@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CER Molina Segura · Gatos en adopción en Molina de Segura</title>
+<meta name="description" content="Prototipo de rediseño de CER Molina Segura: los 14 gatos en adopción, cómo adoptar y los finales felices de la asociación en Molina de Segura (Murcia).">
+<meta name="theme-color" content="#f9f7f2">
+<link rel="icon" href="../assets/logo.webp">
+<link rel="preload" href="../assets/fonts/montserrat-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/montserrat-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="style.css?v=20261111-05">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.8 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" class="fill"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 21v-8h3l.6-3H14V8.3c0-.9.3-1.3 1.4-1.3H18V4.2c-.5-.1-1.5-.2-2.4-.2-2.7 0-4.4 1.6-4.4 4.5V10H8v3h3.2v8"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 4v10.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M14 4c.4 2.2 1.8 3.6 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="head-inner wrap">
+    <a class="brand" href="?screen=portada" aria-label="CER Molina Segura, inicio">
+      <img class="brand-logo" src="../assets/logo.webp" alt="" width="48" height="48">
+      <span class="brand-text">
+        <span class="brand-name">CER Molina Segura</span>
+        <span class="brand-sub">Colonias felinas · Murcia</span>
+      </span>
+    </a>
+
+    <nav class="desk-nav" aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="?screen=portada" data-nav="portada">Inicio</a></li>
+        <li><a class="nav-link" href="?screen=nosotros" data-nav="nosotros">Sobre nosotros</a></li>
+        <li class="has-sub" data-section="adopciones">
+          <a class="nav-link" href="?screen=adoptar">Adopciones <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+          <ul class="submenu" id="desk-submenu">
+            <li><a href="?screen=adoptar" data-nav="adoptar">Cómo adoptar</a></li>
+            <li><a href="?screen=listado" data-nav="listado ficha">Gatos en adopción</a></li>
+          </ul>
+        </li>
+        <li><span class="nav-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Colonias felinas</span></li>
+        <li><span class="nav-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Voluntariado</span></li>
+        <li><span class="nav-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Hazte socio/a</span></li>
+        <li><a class="nav-link" href="?screen=donaciones" data-nav="donaciones">Donaciones</a></li>
+        <li><span class="nav-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Recursos</span></li>
+        <li><span class="nav-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Noticias</span></li>
+        <li><span class="nav-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Contacto</span></li>
+      </ul>
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span>14 gatos en adopción</span><span>7 machos · 7 hembras</span><span>2 gatitos</span><span>10 finales felices</span><span>Molina de Segura, Murcia</span><span>Colonias felinas CER</span>
+    </div>
+    <div class="ticker-group">
+      <span>14 gatos en adopción</span><span>7 machos · 7 hembras</span><span>2 gatitos</span><span>10 finales felices</span><span>Molina de Segura, Murcia</span><span>Colonias felinas CER</span>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú del sitio">
+  <div class="mobile-inner">
+    <p class="mobile-kicker">CER Molina Segura · Molina de Segura</p>
+    <nav aria-label="Navegación móvil">
+      <ul class="mobile-nav">
+        <li><a href="?screen=portada" data-nav="portada">Inicio</a></li>
+        <li><a href="?screen=nosotros" data-nav="nosotros">Sobre nosotros</a></li>
+        <li>
+          <button class="mobile-sub-toggle" type="button" aria-expanded="false" aria-controls="m-adopciones">Adopciones <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+          <ul class="mobile-sub" id="m-adopciones" hidden>
+            <li><a href="?screen=adoptar" data-nav="adoptar">Cómo adoptar</a></li>
+            <li><a href="?screen=listado" data-nav="listado ficha">Gatos en adopción</a></li>
+          </ul>
+        </li>
+        <li><span class="mobile-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Colonias felinas</span></li>
+        <li><span class="mobile-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Voluntariado</span></li>
+        <li><span class="mobile-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Hazte socio/a</span></li>
+        <li><a href="?screen=donaciones" data-nav="donaciones">Donaciones</a></li>
+        <li><span class="mobile-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Recursos</span></li>
+        <li><span class="mobile-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Noticias</span></li>
+        <li><span class="mobile-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Contacto</span></li>
+      </ul>
+    </nav>
+    <p class="mobile-note">Las secciones en gris no están incluidas en este prototipo.</p>
+    <div class="mobile-foot">
+      <a class="btn btn-primary" href="?screen=listado">Ver los 14 gatos</a>
+      <a class="btn btn-ghost" href="?screen=adoptar">Cómo adoptar</a>
+      <a class="mobile-mail" href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">cermolinadesegura@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ PORTADA ============ -->
+<section class="screen" data-screen="portada" id="screen-portada" tabindex="-1" aria-labelledby="title-portada">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Tablón de adopciones · Molina de Segura</p>
+      <h1 id="title-portada">Catorce gatos esperan familia. <span class="drawn">Este es su tablón.</span></h1>
+      <p class="hero-lead">CER cuida las colonias felinas del municipio y acompaña a cada gato hasta una casa. Aquí están los catorce avisos, con su nombre, su edad y su carácter.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="?screen=listado">Ver los 14 avisos <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="?screen=adoptar">Cómo adoptar</a>
+      </div>
+      <p class="hero-note"><b>7 machos · 7 hembras · 2 gatitos.</b> Fotos y datos de las fichas de CER.</p>
+    </div>
+    <figure class="hero-media">
+      <a class="hero-media-link" href="?screen=ficha&amp;c=blas" aria-label="Ver la ficha de Blas">
+        <img src="../assets/cats-photo/blas.webp" alt="Retrato de Blas, gato en adopción" width="520" height="520" fetchpriority="high">
+      </a>
+      <figcaption class="hero-caption">
+        <span class="hero-caption-text"><b>Blas</b><span>Macho · 1 año · Sociable y cariñoso</span></span>
+        <span class="hero-caption-go">Ver ficha <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </figcaption>
+      <span class="seal hero-seal" aria-hidden="true"><b>14</b><span>avisos<br>en adopción</span></span>
+    </figure>
+  </div>
+
+  <div class="stats" role="group" aria-label="Cifras reales del tablón">
+    <div class="wrap stats-grid">
+      <div class="stat"><b class="count" data-count="14">14</b><span>gatos en adopción</span></div>
+      <div class="stat"><b class="count" data-count="7">7</b><span>machos</span></div>
+      <div class="stat"><b class="count" data-count="7">7</b><span>hembras</span></div>
+      <div class="stat"><b class="count" data-count="2">2</b><span>gatitos</span></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Avisos destacados</p>
+          <h2>Cuatro del tablón</h2>
+          <p>Una muestra de los catorce. En el listado están todos, con filtros por sexo y edad.</p>
+        </div>
+        <a class="link-more" href="?screen=listado">Ver los 14 avisos <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="notice-grid" data-stagger>
+        <a class="notice reveal" href="?screen=ficha&amp;c=blas" style="--rot:-.7deg">
+          <span class="notice-photo"><img src="../assets/cats-photo/blas.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><span class="notice-num" aria-hidden="true">01</span></span>
+          <span class="notice-body">
+            <span class="notice-meta">Macho · 1 año</span>
+            <span class="notice-name">Blas</span>
+            <span class="notice-char">Sociable y cariñoso</span>
+            <span class="notice-foot">Ver ficha <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
+        </a>
+        <a class="notice reveal" href="?screen=ficha&amp;c=wanda" style="--rot:.5deg">
+          <span class="notice-photo"><img src="../assets/cats-photo/wanda.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><span class="notice-num" aria-hidden="true">02</span></span>
+          <span class="notice-body">
+            <span class="notice-meta">Hembra · 2 meses · Gatita</span>
+            <span class="notice-name">Wanda</span>
+            <span class="notice-char">Cariñosa y juguetona</span>
+            <span class="notice-foot">Ver ficha <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
+        </a>
+        <a class="notice reveal" href="?screen=ficha&amp;c=lila" style="--rot:-.4deg">
+          <span class="notice-photo"><img src="../assets/cats-photo/lila.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><span class="notice-num" aria-hidden="true">03</span></span>
+          <span class="notice-body">
+            <span class="notice-meta">Hembra · 4 años</span>
+            <span class="notice-name">Lila</span>
+            <span class="notice-char">Extremadamente cariñosa</span>
+            <span class="notice-note"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg> Caso especial</span>
+            <span class="notice-foot">Ver ficha <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
+        </a>
+        <a class="notice reveal" href="?screen=ficha&amp;c=salem" style="--rot:.65deg">
+          <span class="notice-photo"><img src="../assets/cats-photo/salem.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><span class="notice-num" aria-hidden="true">04</span></span>
+          <span class="notice-body">
+            <span class="notice-meta">Macho · 2 años</span>
+            <span class="notice-name">Salem</span>
+            <span class="notice-char">Súper sociable</span>
+            <span class="notice-foot">Ver ficha <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-rule">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">El camino hacia una casa</p>
+          <h2>Cuatro pasos, un gato</h2>
+          <p>El mismo proceso para todos los avisos del tablón. Sin prisa y sin letra pequeña.</p>
+        </div>
+        <a class="link-more" href="?screen=adoptar">Leer cómo adoptar <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ol class="mini-steps" data-stagger>
+        <li class="mini-step reveal"><span class="mini-num">01</span><h3>Elige</h3><p>Mira el tablón y quédate con el gato que te llame.</p></li>
+        <li class="mini-step reveal"><span class="mini-num">02</span><h3>Solicita</h3><p>Rellena el formulario de CER con tus datos y los del gato.</p></li>
+        <li class="mini-step reveal"><span class="mini-num">03</span><h3>Charlamos</h3><p>CER revisa la solicitud y, si encaja y es posible, hace una visita de pre-adopción.</p></li>
+        <li class="mini-step reveal"><span class="mini-num">04</span><h3>Firmamos</h3><p>Contrato, microchip y compromiso de esterilización.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-inner">
+      <div>
+        <p class="kicker kicker-light">Colonias felinas</p>
+        <h2>La calle también está en el tablón.</h2>
+        <p>CER trabaja con las colonias felinas de Molina de Segura: cuidado diario, gestión y adopciones. Voluntariado y socios se cuentan fuera de este prototipo; las donaciones ya tienen su propia pantalla.</p>
+      </div>
+      <div class="band-tags" role="group" aria-label="Cómo ayudar">
+        <a class="tag-on" href="?screen=donaciones" data-nav="donaciones">Donaciones</a>
+        <span class="tag-off" title="Sección no incluida en este prototipo">Voluntariado</span>
+        <span class="tag-off" title="Sección no incluida en este prototipo">Hazte socio/a</span>
+        <span class="band-note">Voluntariado y socios siguen fuera de este prototipo.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec adopted">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Ya están en casa</p>
+          <h2>Diez finales felices</h2>
+          <p>Gatos que pasaron por CER y hoy duermen en una familia. Solo sus nombres y sus caras: nada más que contar.</p>
+        </div>
+      </div>
+      <div class="adopted-strip" data-stagger role="group" aria-label="Gatos ya adoptados" tabindex="0">
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/abigail.webp" alt="Retrato de Abigail" width="480" height="480" loading="lazy" decoding="async"><span>Abigail</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/akira.webp" alt="Retrato de Akira" width="480" height="480" loading="lazy" decoding="async"><span>Akira</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/anko.webp" alt="Retrato de Anko" width="480" height="480" loading="lazy" decoding="async"><span>Anko</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/apolo.webp" alt="Retrato de Apolo" width="480" height="480" loading="lazy" decoding="async"><span>Apolo</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/ariel.webp" alt="Retrato de Ariel" width="480" height="480" loading="lazy" decoding="async"><span>Ariel</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/bella.webp" alt="Retrato de Bella" width="480" height="480" loading="lazy" decoding="async"><span>Bella</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/betty.webp" alt="Retrato de Betty" width="480" height="480" loading="lazy" decoding="async"><span>Betty</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/bruma.webp" alt="Retrato de Bruma" width="480" height="480" loading="lazy" decoding="async"><span>Bruma</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/cosmo.webp" alt="Retrato de Cosmo" width="480" height="480" loading="lazy" decoding="async"><span>Cosmo</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/cristal.webp" alt="Retrato de Cristal" width="480" height="480" loading="lazy" decoding="async"><span>Cristal</span><small>Ya en casa</small></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ LISTADO ============ -->
+<section class="screen" data-screen="listado" id="screen-listado" tabindex="-1" aria-labelledby="title-listado" hidden>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="kicker">Adopciones · Avisos</p>
+      <div class="page-head-row">
+        <div>
+          <h1 id="title-listado">Los catorce del tablón</h1>
+          <p class="lead">Todos los gatos que CER tiene en adopción ahora mismo. Filtra por sexo o edad, o busca por nombre.</p>
+        </div>
+        <div class="stamp" aria-hidden="true"><b class="count" data-count="14">14</b><span>avisos<br>en el tablón</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="filters" role="search" aria-label="Filtrar los gatos en adopción">
+      <div class="filter-group">
+        <span class="filter-label" id="lbl-sex">Sexo</span>
+        <div class="chip-row" role="group" aria-labelledby="lbl-sex">
+          <button class="chip" type="button" data-filter="sex" data-value="" aria-pressed="true">Todos</button>
+          <button class="chip" type="button" data-filter="sex" data-value="m" aria-pressed="false">Machos</button>
+          <button class="chip" type="button" data-filter="sex" data-value="h" aria-pressed="false">Hembras</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label" id="lbl-age">Edad</span>
+        <div class="chip-row" role="group" aria-labelledby="lbl-age">
+          <button class="chip" type="button" data-filter="age" data-value="" aria-pressed="true">Todas</button>
+          <button class="chip" type="button" data-filter="age" data-value="gatito" aria-pressed="false">Gatitos</button>
+          <button class="chip" type="button" data-filter="age" data-value="joven" aria-pressed="false">Jóvenes</button>
+          <button class="chip" type="button" data-filter="age" data-value="adulto" aria-pressed="false">Adultos</button>
+        </div>
+      </div>
+      <div class="filter-group filter-search">
+        <label class="filter-label" for="q">Buscar por nombre</label>
+        <div class="search-box">
+          <input id="q" name="q" type="search" inputmode="search" autocomplete="off" placeholder="Blas, Lila, Wanda…">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        </div>
+      </div>
+      <div class="filter-group filter-clear">
+        <button class="clear-btn" type="button" id="clear-all" hidden>Quitar filtros</button>
+      </div>
+    </div>
+
+    <div class="results-line">
+      <p id="results-count" aria-live="polite">Mostrando <strong>14</strong> de 14 avisos</p>
+      <p class="results-note">Molina de Segura · Datos de las fichas de CER</p>
+    </div>
+
+    <div class="list-board" id="listado-grid"></div>
+
+    <div class="empty" id="empty-state" hidden>
+      <p class="empty-kicker">Sin resultados</p>
+      <h2>No hay ningún aviso con esos filtros</h2>
+      <p>Prueba con otro sexo, otra edad u otro nombre. También puedes volver al tablón completo.</p>
+      <div class="empty-actions">
+        <button class="btn btn-primary" type="button" id="empty-clear">Quitar filtros</button>
+        <a class="btn btn-ghost" href="?screen=listado">Ver los 14 avisos</a>
+      </div>
+    </div>
+
+    <div class="list-foot">
+      <p>Los catorce avisos son gatos de CER en Molina de Segura. Las fichas médicas, la fecha de entrada y la aportación están pendientes de CER.</p>
+      <a class="link-more" href="?screen=adoptar">Cómo adoptar <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FICHA ============ -->
+<section class="screen" data-screen="ficha" id="screen-ficha" tabindex="-1" aria-labelledby="ficha-name" hidden>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Miga de pan">
+      <ol>
+        <li><a href="?screen=portada">Inicio</a></li>
+        <li><a href="?screen=listado">Gatos en adopción</a></li>
+        <li><span aria-current="page" id="crumb-name">Blas</span></li>
+      </ol>
+    </nav>
+
+    <div class="flash" id="ficha-invalid" role="status" hidden>
+      <strong>Ese aviso no está en el tablón.</strong>
+      <span>Te mostramos la ficha de Blas. Puedes ver los catorce en el listado.</span>
+    </div>
+
+    <div class="ficha-grid">
+      <div class="ficha-media">
+        <figure class="poster">
+          <span class="poster-tape" aria-hidden="true"></span>
+          <img id="ficha-img" src="../assets/cats-photo/blas.webp" alt="Retrato de Blas" width="520" height="520">
+          <figcaption class="poster-cap">
+            <span id="ficha-cap-label">Ficha · En adopción</span>
+            <span id="ficha-cap-meta">Macho · 1 año</span>
+          </figcaption>
+          <span class="seal seal-ficha" aria-hidden="true">En<br>adopción</span>
+        </figure>
+      </div>
+
+      <div class="ficha-body">
+        <p class="kicker">Aviso de adopción</p>
+        <h1 id="ficha-name">Blas</h1>
+        <p class="ficha-meta" id="ficha-meta">Macho · 1 año · Joven</p>
+        <p class="ficha-quote" id="ficha-char">Sociable y cariñoso</p>
+        <div class="special" id="ficha-note" hidden>
+          <strong><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg> Caso especial</strong>
+          <p id="ficha-note-text"></p>
+        </div>
+        <div class="ficha-actions">
+          <a class="btn btn-primary" id="ficha-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdki74okfXOeDqiX-YLepdKr16wm3xGk-8C0uN4wyFbni9ymQ/viewform" target="_blank" rel="noopener">Solicitar adopción <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a class="btn btn-ghost" href="?screen=listado">Volver al tablón</a>
+        </div>
+        <p class="ficha-small">La solicitud se envía por el formulario de CER. La respuesta, la entrevista y la entrega las coordina la asociación.</p>
+
+        <dl class="data" id="ficha-data"></dl>
+        <p class="pending"><strong>Pendiente de CER:</strong> la ficha médica, la fecha de entrada y la aportación económica no están publicadas en las fichas originales.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap related">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Sigue mirando</p>
+        <h2>Otros avisos del tablón</h2>
+      </div>
+      <a class="link-more" href="?screen=listado">Ver los 14 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="notice-grid notice-grid-3" id="ficha-related"></div>
+  </div>
+</section>
+
+<!-- ============ ADOPTAR ============ -->
+<section class="screen" data-screen="adoptar" id="screen-adoptar" tabindex="-1" aria-labelledby="title-adoptar" hidden>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="kicker">Adopciones · El proceso</p>
+      <div class="page-head-row">
+        <div>
+          <h1 id="title-adoptar">Cómo adoptar</h1>
+          <p class="lead">Adoptar no es recoger un gato: es comprometerse con una vida. CER te acompaña para que el gato y la familia encajen de verdad.</p>
+        </div>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdki74okfXOeDqiX-YLepdKr16wm3xGk-8C0uN4wyFbni9ymQ/viewform" target="_blank" rel="noopener">Abrir el formulario <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="board" aria-labelledby="board-title">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Paso a paso</p>
+          <h2 id="board-title">Cuatro pasos y una casa</h2>
+          <p>El proceso completo, del primer vistazo al contrato.</p>
+        </div>
+        <span class="stamp stamp-sm" aria-hidden="true"><b>4</b><span>pasos<br>hasta casa</span></span>
+      </div>
+      <ol class="steps-board" data-stagger>
+        <li class="step-card reveal"><span class="step-num">01</span><h3>Elige el gato</h3><p>Recorre el tablón y fíjate en su carácter y su edad. Si dudas, escribe a CER.</p></li>
+        <li class="step-card reveal"><span class="step-num">02</span><h3>Rellena la solicitud</h3><p>Es el formulario de CER: tus datos y el gato que te interesa.</p></li>
+        <li class="step-card reveal"><span class="step-num">03</span><h3>Entrevista y visita</h3><p>CER revisa la solicitud, charla contigo y, si es posible, hace una visita de pre-adopción.</p></li>
+        <li class="step-card reveal"><span class="step-num">04</span><h3>Contrato y entrega</h3><p>Se firma la adopción y el gato se entrega con contrato, microchip y compromiso de esterilización.</p></li>
+      </ol>
+    </section>
+
+    <section class="sec-tight" aria-labelledby="req-title">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Antes de dar el paso</p>
+          <h2 id="req-title">Lo que incluye y lo que valoramos</h2>
+          <p>Tres compromisos forman parte de la adopción. Lo demás es la conversación que evita una devolución.</p>
+        </div>
+      </div>
+      <div class="req-grid">
+        <div class="req-card">
+          <h3>La adopción incluye</h3>
+          <ul class="req-list">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Contrato de adopción.</b> Un compromiso firmado, no una entrega informal.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Microchip.</b> El gato queda identificado a nombre de su familia.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Esterilización.</b> Compromiso incluido en la adopción.</span></li>
+          </ul>
+        </div>
+        <div class="req-card">
+          <h3>Lo que conviene hablar</h3>
+          <ul class="req-list">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Quince años o más.</b> Piensa en la vida que compartiréis, no solo en el primer mes.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Toda la familia.</b> La adopción es de la casa entera, también de quien no ha ido a la entrevista.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Ventanas y balcones.</b> La malla no es un lujo: es lo que evita una caída.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Vacaciones y rutina.</b> Ten claro quién cuidará al gato si cambia la vida.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="pending pending-wide"><strong>Pendiente de CER:</strong> la aportación económica y las condiciones exactas del contrato no están publicadas en esta web.</p>
+    </section>
+
+    <section class="sec-tight" aria-labelledby="after-title">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Después de enviarlo</p>
+          <h2 id="after-title">Qué pasa con tu solicitud</h2>
+        </div>
+      </div>
+      <ol class="after-list">
+        <li><span class="after-dot" aria-hidden="true">1</span><div><h3>CER la revisa</h3><p>La asociación lee tus datos y el gato que has elegido para valorar el encaje.</p></div></li>
+        <li><span class="after-dot" aria-hidden="true">2</span><div><h3>Te escriben</h3><p>Si encaja, te contactan para la entrevista y, si es posible, la visita de pre-adopción.</p></div></li>
+        <li><span class="after-dot" aria-hidden="true">3</span><div><h3>Firma y entrega</h3><p>Contrato, microchip y compromiso de esterilización. El gato empieza su vida en casa.</p></div></li>
+      </ol>
+      <p class="pending pending-wide"><strong>Pendiente de CER:</strong> el plazo de respuesta no está publicado. Si necesitas saberlo, escríbenos a <a href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">cermolinadesegura@gmail.com</a>.</p>
+    </section>
+
+    <section class="form-band" aria-labelledby="form-title">
+      <div>
+        <p class="kicker kicker-light">El formulario</p>
+        <h2 id="form-title">La solicitud se envía fuera de esta web</h2>
+        <p>El formulario de adopción de CER se abre en una pestaña nueva. Ahí cuentas cómo es tu casa y qué gato te ha llamado la atención.</p>
+      </div>
+      <div class="form-actions">
+        <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSdki74okfXOeDqiX-YLepdKr16wm3xGk-8C0uN4wyFbni9ymQ/viewform" target="_blank" rel="noopener">Solicitar adopción <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a class="form-mail" href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">cermolinadesegura@gmail.com</a>
+      </div>
+    </section>
+
+    <section class="sec-tight" aria-labelledby="faq-title">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2 id="faq-title">Lo que más nos preguntan</h2>
+          <p>Solo lo que CER tiene publicado. Lo que falta se marca como pendiente.</p>
+        </div>
+      </div>
+      <div class="faq">
+        <details><summary>¿Cuánto cuesta adoptar? <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-body"><p>La aportación económica y los detalles del contrato los confirma CER en la entrevista. La cantidad exacta está pendiente de publicar.</p></div></details>
+        <details><summary>¿Puedo adoptar si vivo en un piso? <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-body"><p>Sí. Lo importante es un hogar seguro, con ventanas y balcones protegidos. CER valorará tu entorno en la entrevista.</p></div></details>
+        <details><summary>¿Qué incluye la adopción? <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-body"><p>Contrato de adopción, microchip y compromiso de esterilización. La ficha médica completa de cada gato está pendiente de publicar.</p></div></details>
+        <details><summary>¿Puedo adoptar si ya tengo otro gato? <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-body"><p>Cuéntalo en la solicitud. CER valorará la convivencia y te orientará sobre la presentación entre los dos gatos.</p></div></details>
+        <details><summary>¿Y si el gato no se adapta? <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-body"><p>Habla con CER antes de tomar una decisión. El proceso de devolución está pendiente de detallar en esta web.</p></div></details>
+        <details><summary>¿Dónde están los gatos? <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-body"><p>En Molina de Segura, Murcia. La dirección y el teléfono están pendientes de publicar; mientras tanto, escribe a <a href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">cermolinadesegura@gmail.com</a>.</p></div></details>
+      </div>
+    </section>
+
+    <section class="adopted adopted-inline" aria-labelledby="adopted-title">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Ya están en casa</p>
+          <h2 id="adopted-title">Diez finales felices</h2>
+          <p>Funciona. Estos diez gatos pasaron por CER y hoy tienen familia.</p>
+        </div>
+      </div>
+      <div class="adopted-strip" data-stagger role="group" aria-label="Gatos ya adoptados" tabindex="0">
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/abigail.webp" alt="Retrato de Abigail" width="480" height="480" loading="lazy" decoding="async"><span>Abigail</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/akira.webp" alt="Retrato de Akira" width="480" height="480" loading="lazy" decoding="async"><span>Akira</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/anko.webp" alt="Retrato de Anko" width="480" height="480" loading="lazy" decoding="async"><span>Anko</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/apolo.webp" alt="Retrato de Apolo" width="480" height="480" loading="lazy" decoding="async"><span>Apolo</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/ariel.webp" alt="Retrato de Ariel" width="480" height="480" loading="lazy" decoding="async"><span>Ariel</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/bella.webp" alt="Retrato de Bella" width="480" height="480" loading="lazy" decoding="async"><span>Bella</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/betty.webp" alt="Retrato de Betty" width="480" height="480" loading="lazy" decoding="async"><span>Betty</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/bruma.webp" alt="Retrato de Bruma" width="480" height="480" loading="lazy" decoding="async"><span>Bruma</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/cosmo.webp" alt="Retrato de Cosmo" width="480" height="480" loading="lazy" decoding="async"><span>Cosmo</span><small>Ya en casa</small></div>
+        <div class="adopted-item reveal"><img src="../assets/casa-photo/cristal.webp" alt="Retrato de Cristal" width="480" height="480" loading="lazy" decoding="async"><span>Cristal</span><small>Ya en casa</small></div>
+      </div>
+    </section>
+
+    <div class="closing">
+      <p class="closing-line">El tablón se lee de arriba abajo. La adopción, también.</p>
+      <a class="btn btn-primary" href="?screen=listado">Ver los 14 avisos <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE NOSOTROS ============ -->
+<section class="screen" data-screen="nosotros" id="screen-nosotros" tabindex="-1" aria-labelledby="title-nosotros" hidden>
+  <div class="about-hero">
+    <div class="wrap about-hero-grid">
+      <div class="about-copy">
+        <p class="kicker">Quiénes somos</p>
+        <h1 id="title-nosotros">Sobre <span class="drawn">nosotros</span></h1>
+        <p class="about-lead">CER Molina Segura es una asociación de Molina de Segura (Murcia) dedicada al cuidado y la gestión ética de las colonias felinas. Rescatamos, esterilizamos, acompañamos y buscamos familia a los gatos que lo necesitan.</p>
+        <ul class="about-facts" aria-label="Datos de la asociación">
+          <li class="about-fact">Desde 2015</li>
+          <li class="about-fact">Molina de Segura</li>
+          <li class="about-fact">Colonias felinas</li>
+        </ul>
+      </div>
+      <figure class="about-media">
+        <span class="poster-tape" aria-hidden="true"></span>
+        <img src="../assets/web/historia.webp" alt="Gato atigrado sentado al aire libre, junto a dos cuencos rojos" width="1600" height="1067" fetchpriority="high">
+        <figcaption class="about-cap">
+          <span><b>Historia</b> · Molina de Segura</span>
+          <span>Foto de CER</span>
+        </figcaption>
+        <span class="seal about-seal" aria-hidden="true"><b>2015</b><span>empieza<br>el grupo</span></span>
+      </figure>
+    </div>
+  </div>
+
+  <section class="sec" aria-labelledby="story-title">
+    <div class="wrap story-grid">
+      <div class="story-copy">
+        <p class="kicker">Desde 2015</p>
+        <h2 id="story-title">Nació para dar voz a quien no la tiene</h2>
+        <p class="story-lead">CER Molina Segura nació de la necesidad de dar voz a quienes no la tienen en nuestras calles.</p>
+        <p class="story-text">Lo que comenzó como un pequeño grupo de voluntarios hoy es una organización dedicada a la gestión ética felina. Nuestra trayectoria está marcada por la resiliencia y el amor incondicional, trabajando día a día para que Molina de Segura sea un lugar de convivencia entre ciudadanos y colonias felinas.</p>
+        <ol class="timeline" aria-label="Línea de tiempo">
+          <li><b>2015</b><span>Empieza el grupo de voluntarios.</span></li>
+          <li><b>Hoy</b><span>Asociación y colonias felinas del municipio.</span></li>
+        </ol>
+        <p class="pending"><strong>Pendiente de CER:</strong> los hitos concretos de la trayectoria. No añadimos fechas ni premios que no estén publicados.</p>
+      </div>
+      <figure class="story-figure">
+        <span class="poster-tape" aria-hidden="true"></span>
+        <img src="../assets/web/refugio.webp" alt="Gato blanco tumbado en el campo" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption class="story-cap"><b>La calle, el campo y la casa.</b> El trabajo de CER empieza en la colonia y termina en una familia.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec sec-rule" aria-labelledby="values-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Lo que nos guía</p>
+          <h2 id="values-title">Tres avisos que no caducan</h2>
+          <p>Los valores que CER tiene publicados, tal cual. Sin añadidos.</p>
+        </div>
+      </div>
+      <div class="value-grid" data-stagger>
+        <article class="value-card reveal" style="--vr:-.5deg">
+          <span class="value-num" aria-hidden="true">01</span>
+          <h3>Bienestar animal</h3>
+          <p>Priorizamos la salud física y emocional de cada gato que rescatamos o gestionamos.</p>
+        </article>
+        <article class="value-card reveal" style="--vr:.4deg">
+          <span class="value-num" aria-hidden="true">02</span>
+          <h3>Compromiso ético</h3>
+          <p>Nuestras acciones se rigen por el respeto absoluto a la vida y la dignidad animal.</p>
+        </article>
+        <article class="value-card reveal" style="--vr:-.35deg">
+          <span class="value-num" aria-hidden="true">03</span>
+          <h3>Transparencia</h3>
+          <p>Informamos puntualmente de cada campaña, donación y resultado de nuestro trabajo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="cer-title">
+    <div class="wrap cer-layout">
+      <figure class="cer-media">
+        <span class="poster-tape" aria-hidden="true"></span>
+        <img src="../assets/web/colonias.webp" alt="Varios gatos comiendo en unas escaleras" width="1600" height="2240" loading="lazy" decoding="async">
+        <figcaption class="cer-cap"><b>Colonias felinas</b><span>Molina de Segura · Foto de CER</span></figcaption>
+      </figure>
+      <div class="cer-copy">
+        <p class="kicker">Gestión ética</p>
+        <h2 id="cer-title">¿Por qué el Método CER?</h2>
+        <p class="cer-lead">El método Captura, Esterilización y Retorno es la herramienta para controlar la población felina garantizando su bienestar.</p>
+        <ol class="cer-steps" data-stagger>
+          <li class="cer-step reveal">
+            <span class="cer-letter" aria-hidden="true">C</span>
+            <div><h3>Captura</h3><p>Trampas selectivas que no causan estrés ni dolor.</p></div>
+          </li>
+          <li class="cer-step reveal">
+            <span class="cer-letter" aria-hidden="true">E</span>
+            <div><h3>Esterilización</h3><p>Control veterinario y marcado de oreja identificativo.</p></div>
+          </li>
+          <li class="cer-step reveal">
+            <span class="cer-letter" aria-hidden="true">R</span>
+            <div><h3>Retorno</h3><p>Vuelta a su colonia de origen con alimentación controlada.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-rule" aria-labelledby="does-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">El día a día</p>
+          <h2 id="does-title">Qué hace CER</h2>
+          <p>Cuatro frentes de trabajo. Los que se cuentan con datos, con sus cifras reales.</p>
+        </div>
+        <a class="link-more" href="?screen=listado">Ver los 14 avisos <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="does-grid" data-stagger>
+        <article class="does-row reveal">
+          <span class="does-num" aria-hidden="true">01</span>
+          <h3>Colonias felinas</h3>
+          <p>Alimentación controlada, seguimiento y gestión ética de las colonias del municipio.</p>
+        </article>
+        <article class="does-row reveal">
+          <span class="does-num" aria-hidden="true">02</span>
+          <h3>Adopciones</h3>
+          <p><b>14 gatos en adopción</b> y <b>10 finales felices</b>. Cada adopción pasa por solicitud, entrevista y contrato.</p>
+        </article>
+        <article class="does-row reveal">
+          <span class="does-num" aria-hidden="true">03</span>
+          <h3>Casas de acogida</h3>
+          <p>Hogares temporales mientras llega la adopción definitiva.</p>
+        </article>
+        <article class="does-row reveal">
+          <span class="does-num" aria-hidden="true">04</span>
+          <h3>Voluntariado</h3>
+          <p>Se cuenta fuera de este prototipo. El formulario y las condiciones están pendientes de CER.</p>
+        </article>
+      </div>
+      <div class="figures" role="group" aria-label="Cifras reales de CER">
+        <div class="figure-cell"><b class="count" data-count="14">14</b><span>gatos en adopción</span></div>
+        <div class="figure-cell"><b class="count" data-count="10">10</b><span>finales felices</span></div>
+        <div class="figure-cell"><b class="count" data-count="7">7</b><span>machos</span></div>
+        <div class="figure-cell"><b class="count" data-count="7">7</b><span>hembras</span></div>
+        <div class="figure-cell"><b class="count" data-count="2">2</b><span>gatitos</span></div>
+      </div>
+      <p class="figures-note">Cifras de las fichas de CER. Sin estimaciones ni porcentajes.</p>
+    </div>
+  </section>
+
+  <section class="sec-tight" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Quién está detrás</p>
+          <h2 id="team-title">El equipo</h2>
+          <p>Tres áreas de trabajo. Los nombres, los cargos y las fotos los tiene que facilitar CER.</p>
+        </div>
+      </div>
+      <div class="team-grid" data-stagger>
+        <article class="team-card reveal"><span class="team-role">Coordinación</span><span class="team-pending">Pendiente de CER</span></article>
+        <article class="team-card reveal"><span class="team-role">Colonias</span><span class="team-pending">Pendiente de CER</span></article>
+        <article class="team-card reveal"><span class="team-role">Adopciones</span><span class="team-pending">Pendiente de CER</span></article>
+      </div>
+      <p class="pending pending-wide"><strong>Pendiente de CER:</strong> nombres, cargos y fotos del equipo. No inventamos personas ni testimonios.</p>
+    </div>
+  </section>
+
+  <section class="sec-tight" aria-labelledby="about-close-title">
+    <div class="wrap">
+      <div class="board-foot">
+        <p class="kicker">Pie de tablón</p>
+        <h2 id="about-close-title">Transparencia</h2>
+        <p>Aviso legal, estatutos y memoria de actividades: pendiente de CER.</p>
+        <p class="pending"><strong>Pendiente de CER:</strong> la documentación legal y la memoria. Cuando estén, se enlazan aquí.</p>
+      </div>
+      <div class="closing">
+        <p class="closing-line">Conocer a CER es el primer paso. Adoptar, el segundo.</p>
+        <div class="closing-actions">
+          <a class="btn btn-primary" href="?screen=adoptar">Adoptar <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-gold" href="?screen=donaciones">Donar</a>
+          <a class="btn btn-ghost" href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">Escríbenos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ DONACIONES ============ -->
+<section class="screen" data-screen="donaciones" id="screen-donaciones" tabindex="-1" aria-labelledby="title-donaciones" hidden>
+  <div class="don-hero">
+    <div class="wrap don-hero-grid">
+      <div class="don-copy">
+        <p class="kicker">Donaciones</p>
+        <h1 id="title-donaciones">Tu ayuda <span class="drawn">salva vidas</span></h1>
+        <p class="don-lead">Hay muchas formas de colaborar: transferencia, Teaming, material o apadrinamiento. Elige la que mejor se adapte a ti.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#formas-de-donar">Ver formas de donar <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://www.teaming.net/cermolinadesegura" target="_blank" rel="noopener">Unirme a Teaming <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+        <p class="hero-note"><b>Transferencia, Teaming, material y apadrinamiento.</b> Sin pago online en este prototipo.</p>
+      </div>
+      <figure class="don-media">
+        <span class="poster-tape" aria-hidden="true"></span>
+        <img src="../assets/web/metodo.webp" alt="Gato gris refugiado bajo una mesa verde, con otro gato al fondo" width="1600" height="1067" fetchpriority="high">
+        <figcaption class="about-cap">
+          <span><b>Refugio y colonias</b> · Molina de Segura</span>
+          <span>Foto de CER</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="sec" aria-labelledby="uses-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">En qué se usa</p>
+          <h2 id="uses-title">En qué se usa tu ayuda</h2>
+          <p>Sin porcentajes ni metas: estos son los gastos que cubre CER.</p>
+        </div>
+        <span class="stamp stamp-sm" aria-hidden="true"><b>1 €</b><span>al mes<br>también cuenta</span></span>
+      </div>
+      <ul class="uses-list" data-stagger>
+        <li class="use-row reveal"><span class="use-num" aria-hidden="true">01</span><div><h3>Esterilizaciones y control veterinario</h3><p>La base del método CER: cortar la reproducción con garantías veterinarias.</p></div></li>
+        <li class="use-row reveal"><span class="use-num" aria-hidden="true">02</span><div><h3>Alimentación de las colonias</h3><p>Pienso y comida húmeda para las colonias que CER atiende.</p></div></li>
+        <li class="use-row reveal"><span class="use-num" aria-hidden="true">03</span><div><h3>Medicación y cuidados</h3><p>Tratamientos, curas y recuperación de los gatos que lo necesitan.</p></div></li>
+        <li class="use-row reveal"><span class="use-num" aria-hidden="true">04</span><div><h3>Material para casas de acogida</h3><p>Mantas, transportines y arena para los hogares temporales.</p></div></li>
+        <li class="use-row reveal"><span class="use-num" aria-hidden="true">05</span><div><h3>Difusión y concienciación</h3><p>Dar a conocer las colonias y las adopciones del municipio.</p></div></li>
+      </ul>
+      <p class="pending pending-wide"><strong>Pendiente de CER:</strong> los importes, las metas y el desglose de gastos. No publicamos cifras que CER no haya confirmado.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-rule" id="formas-de-donar" aria-labelledby="ways-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Formas de donar</p>
+          <h2 id="ways-title">Elige cómo ayudar</h2>
+          <p>Cinco vías reales. Las que dependen de CER están marcadas como pendientes.</p>
+        </div>
+      </div>
+      <div class="ways-grid" data-stagger>
+        <article class="way-card way-iban reveal">
+          <span class="way-tape" aria-hidden="true"></span>
+          <div class="way-iban-copy">
+            <p class="way-kicker">01 · Transferencia</p>
+            <h3>Transferencia bancaria</h3>
+            <p class="way-text">Ideal para donaciones recurrentes o importes mayores.</p>
+            <button class="btn btn-primary btn-copy js-copy-iban" type="button" data-copy="ES27 0049 4677 2128 1617 3399" data-status="copy-status-iban" aria-describedby="copy-status-iban">Copiar IBAN <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></button>
+            <p class="copy-status" id="copy-status-iban" role="status" aria-live="polite"></p>
+          </div>
+          <div class="iban-box">
+            <span class="iban-label">IBAN</span>
+            <span class="iban-value">ES27 0049 4677 2128 1617 3399</span>
+            <span class="iban-label">Beneficiario</span>
+            <span class="iban-holder">ASOCIACION COLONIAS FELINAS CER MOLINA DE SEGURA</span>
+          </div>
+        </article>
+
+        <article class="way-card way-team reveal">
+          <div class="way-head">
+            <div>
+              <p class="way-kicker">02 · Teaming</p>
+              <h3>Teaming</h3>
+            </div>
+            <span class="seal way-seal" aria-hidden="true"><b>1 €</b><span>al mes</span></span>
+          </div>
+          <p class="way-text">Solo 1 € al mes. Pequeños gestos que hacen grandes cambios.</p>
+          <a class="btn btn-ghost" href="https://www.teaming.net/cermolinadesegura" target="_blank" rel="noopener">Unirme a Teaming <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </article>
+
+        <article class="way-card reveal">
+          <p class="way-kicker">03 · Material</p>
+          <h3>Donar material</h3>
+          <ul class="mat-list">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Pienso seco y latas</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Medicación básica</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Mantas</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Transportines</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Arena</span></li>
+          </ul>
+          <p class="chip-pending">Puntos de recogida: pendiente de CER</p>
+        </article>
+
+        <article class="way-card reveal">
+          <p class="way-kicker">04 · Apadrinamiento</p>
+          <h3>Apadrinar</h3>
+          <p class="way-text">Si no puedes adoptar, puedes apadrinar a un gato o una colonia. Escríbenos y CER te cuenta cómo funciona.</p>
+          <a class="btn btn-ghost" href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">Escribir a CER <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </article>
+
+        <article class="way-card reveal">
+          <p class="way-kicker">05 · Empresas</p>
+          <h3>Empresas y colaboraciones</h3>
+          <p class="way-text">¿Eres una empresa? Escríbenos para colaborar.</p>
+          <a class="btn btn-ghost" href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">Escríbenos <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight" aria-labelledby="don-transp-title">
+    <div class="wrap don-two">
+      <div>
+        <p class="kicker">Transparencia</p>
+        <h2 id="don-transp-title">Cada campaña se informa</h2>
+        <p class="don-note-text">Cada campaña y cada donación se informan. La memoria de actividades y las cuentas están pendientes de CER.</p>
+        <p class="pending"><strong>Pendiente de CER:</strong> la memoria de actividades, las cuentas y cualquier desgravación fiscal. Consúltanos antes de contar con ello.</p>
+      </div>
+      <div class="cal-card">
+        <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <p class="cal-kicker">Eventos</p>
+        <h3>Calendario de eventos: pendiente de CER</h3>
+        <p>No hay fechas publicadas en este prototipo. Cuando CER las confirme, aparecerán aquí.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight" aria-labelledby="don-faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2 id="don-faq-title">Dudas antes de donar</h2>
+          <p>Respuestas honestas: lo que CER tiene confirmado y lo que todavía falta.</p>
+        </div>
+      </div>
+      <div class="faq">
+        <details><summary>¿Puedo donar material? <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-body"><p>Sí: pienso, latas, medicación básica, mantas, transportines y arena. Los puntos de recogida están pendientes de CER.</p></div></details>
+        <details><summary>¿Puedo apadrinar? <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-body"><p>Escríbenos y CER te cuenta el proceso. El apadrinamiento puede ser de un gato o de una colonia.</p></div></details>
+        <details><summary>¿Desgrava? <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-body"><p>Pendiente de CER; consúltanos antes de contar con una desgravación.</p></div></details>
+        <details><summary>¿Cómo sé que la donación llega? <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-body"><p>CER informa de campañas y resultados. La memoria de actividades está pendiente de publicar.</p></div></details>
+        <details><summary>¿Hay pago online? <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-body"><p>En este prototipo no. Las vías disponibles son la transferencia y Teaming.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="don-cta" aria-labelledby="don-cta-title">
+    <div class="wrap don-cta-grid">
+      <div>
+        <p class="kicker kicker-light">Colabora</p>
+        <h2 id="don-cta-title">Tu decisión, en un minuto</h2>
+        <p class="don-cta-lead">Transfiere, únete a Teaming o escribe a CER. En este prototipo no hay pago online.</p>
+        <div class="don-cta-actions">
+          <a class="btn btn-gold" href="https://www.teaming.net/cermolinadesegura" target="_blank" rel="noopener">Unirme a Teaming <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a class="btn btn-ghost" href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">Escribir a CER</a>
+        </div>
+      </div>
+      <div class="don-cta-iban">
+        <p class="don-cta-label">Transferencia · IBAN</p>
+        <p class="don-cta-value">ES27 0049 4677 2128 1617 3399</p>
+        <p class="don-cta-holder">ASOCIACION COLONIAS FELINAS CER MOLINA DE SEGURA</p>
+        <button class="btn btn-gold btn-sm js-copy-iban" type="button" data-copy="ES27 0049 4677 2128 1617 3399" data-status="copy-status-cta" aria-describedby="copy-status-cta">Copiar IBAN <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        <p class="copy-status" id="copy-status-cta" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img class="footer-logo" src="../assets/logo.webp" alt="" width="52" height="52">
+      <strong>CER Molina Segura</strong>
+      <p>Cuidamos las colonias felinas de Molina de Segura y acompañamos a cada gato hasta una familia.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/cermolinadesegura/" target="_blank" rel="noopener" aria-label="Instagram de CER Molina Segura"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <a href="https://www.facebook.com/CERMolinadeSegura/" target="_blank" rel="noopener" aria-label="Facebook de CER Molina Segura"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+        <a href="https://www.tiktok.com/@cermolinadesegura" target="_blank" rel="noopener" aria-label="TikTok de CER Molina Segura"><svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h2 class="footer-h">El sitio</h2>
+      <ul class="footer-list">
+        <li><a href="?screen=portada" data-nav="portada">Inicio</a></li>
+        <li><a href="?screen=nosotros" data-nav="nosotros">Sobre nosotros</a></li>
+        <li><a href="?screen=adoptar" data-nav="adoptar">Adopciones</a></li>
+        <li><span class="footer-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Colonias felinas</span></li>
+        <li><span class="footer-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Voluntariado</span></li>
+        <li class="footer-sub"><a href="?screen=adoptar">Cómo adoptar</a></li>
+        <li class="footer-sub"><a href="?screen=listado">Gatos en adopción</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Cómo ayudar</h2>
+      <ul class="footer-list">
+        <li><span class="footer-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Hazte socio/a</span></li>
+        <li><a href="?screen=donaciones" data-nav="donaciones">Donaciones</a></li>
+        <li><span class="footer-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Recursos</span></li>
+        <li><span class="footer-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Noticias</span></li>
+        <li><span class="footer-link is-off" aria-disabled="true" title="Sección no incluida en este prototipo">Contacto</span></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h2 class="footer-h">Contacto</h2>
+      <p>Molina de Segura, Murcia<br>Asociación Colonias Felinas CER</p>
+      <p><a href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">cermolinadesegura@gmail.com</a></p>
+      <p class="footer-pending">Dirección y teléfono: pendientes de CER.<br>Aviso legal: pendiente de redactar.</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 CER Molina Segura · Prototipo de rediseño, no es la web final.</p>
+    <p><a href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">Escríbenos</a></p>
+  </div>
+</footer>
+
+<nav class="proto" id="proto-bar" aria-label="Barra del prototipo" title="Usa ← → para cambiar de pantalla y 1 / 2 / 3 para cambiar de dirección">
+  <div class="proto-group" role="group" aria-label="Direcciones del prototipo">
+    <a class="proto-link" href="../dir-a/index.html?screen=portada" data-dir="a" aria-label="Dirección A, Tablón vivo"><span>A</span><span class="proto-name"> · Tablón vivo</span></a>
+    <a class="proto-link" href="../dir-b/index.html?screen=portada" data-dir="b" aria-label="Dirección B, Casa de acogida"><span>B</span><span class="proto-name"> · Casa de acogida</span></a>
+    <a class="proto-link" href="../dir-c/index.html?screen=portada" data-dir="c" aria-label="Dirección C, Cartel de colonia"><span>C</span><span class="proto-name"> · Cartel de colonia</span></a>
+  </div>
+  <span class="proto-sep" aria-hidden="true"></span>
+  <div class="proto-group proto-screens" role="group" aria-label="Pantallas del prototipo">
+    <select class="proto-select" id="proto-screen-select" aria-label="Cambiar de pantalla">
+      <option value="portada">Portada</option>
+      <option value="listado">Listado</option>
+      <option value="ficha">Ficha</option>
+      <option value="adoptar">Cómo adoptar</option>
+      <option value="nosotros">Sobre nosotros</option>
+      <option value="donaciones">Donaciones</option>
+    </select>
+    <a class="proto-link" href="?screen=portada" data-proto-screen="portada" aria-current="true" hidden><span class="proto-screen-full">Portada</span><span class="proto-screen-short">Inicio</span></a>
+    <a class="proto-link" href="?screen=listado" data-proto-screen="listado" hidden><span class="proto-screen-full">Listado</span><span class="proto-screen-short">Listado</span></a>
+    <a class="proto-link" href="?screen=ficha" data-proto-screen="ficha" hidden><span class="proto-screen-full">Ficha</span><span class="proto-screen-short">Ficha</span></a>
+    <a class="proto-link" href="?screen=adoptar" data-proto-screen="adoptar" hidden><span class="proto-screen-full">Cómo adoptar</span><span class="proto-screen-short">Adoptar</span></a>
+    <a class="proto-link" href="?screen=nosotros" data-proto-screen="nosotros" aria-label="Sobre nosotros" hidden><span class="proto-screen-full">Nosotros</span><span class="proto-screen-short">Nosotros</span></a>
+    <a class="proto-link" href="?screen=donaciones" data-proto-screen="donaciones" hidden><span class="proto-screen-full">Donaciones</span><span class="proto-screen-short">Donar</span></a>
+  </div>
+</nav>
+
+<script src="app.js?v=20261111-01"></script>
+</body>
+</html>

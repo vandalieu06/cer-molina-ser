@@ -1,0 +1,198 @@
+# Verificación del prototipo
+
+Fecha: 2026-11-11 · Navegador: Chromium headless vía `agent-browser` 0.36.0.
+Servidor: `python3 -m http.server 4400 --directory prototypes`.
+Sitio actual de referencia: `pnpm dev` en `http://localhost:4322/cer-molina-ser`.
+
+`design_lint.py` de la skill pide Playwright para su comprobación y no está instalado en este
+entorno; se sustituyó por las capturas y las comprobaciones de `agent-browser`, tal como
+permite la skill. No se instaló nada.
+
+## 1 · Scroll horizontal y h1
+
+Se abrieron las **18 vistas** (A/B/C × portada/listado/ficha/cómo adoptar/sobre
+nosotros/donaciones) a **390, 768 y 1440 px** con `./verify.sh`. En las **54 vistas**:
+
+```
+Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth === 0
+document.querySelectorAll('h1') visibles === 1
+```
+
+Resultado: **54/54 con 0 scroll horizontal y 1 h1 visible**.
+
+La ficha se abrió con `?screen=ficha&c=lila` (caso especial) y también con el resto de slugs.
+
+## 2 · Menú móvil
+
+En A, B y C, a 390 px:
+
+- el botón abre el menú (`aria-expanded="true"`, `aria-hidden="false"`);
+- `Escape` lo cierra y devuelve el foco al botón (`aria-expanded="false"`);
+- el submenú de Adopciones abre y muestra sus dos enlaces;
+- al cambiar de pantalla el menú se cierra;
+- A y B ponen `inert` al menú cerrado; C lo oculta con `visibility:hidden` y también devuelve
+  el foco al botón.
+
+Resultado: **A/B/C correctos**.
+
+## 3 · Filtros del listado
+
+En A, B y C, desde 14 gatos:
+
+| Acción | A | B | C |
+| --- | --- | --- | --- |
+| Inicio | 14 | 14 | 14 |
+| Hembras | 7 | 7 | 7 |
+| Hembras + Gatitos | 2 | 2 | 2 |
+| Buscar `zzz` | 0 + estado vacío | 0 + estado vacío | 0 + estado vacío |
+| Quitar filtros | 14 | 14 | 14 |
+
+A y B sincronizan `sex`, `age` y `q` en la URL; C usa radios con el mismo resultado. El
+buscador de B y C ignora acentos. Los chips/radios quedan activos al cargar un deep link.
+
+## 4 · Ficha por `?c=slug`
+
+Se recorrieron los **14 slugs** en las tres direcciones (42 fichas). En todas, el nombre
+visible coincide con el gato del JSON:
+
+```
+blas, carlitos, lila, lorna, noa, principe, romeo, rosita,
+salem, saly, tarzan, teo, wanda, zoe
+```
+
+Un slug inválido (`?c=no-existe`) muestra a **Blas** y un aviso visible en las tres:
+«Ese aviso no está en el tablón», «No encontramos esa ficha» y «Ese gato no está en el
+directorio», respectivamente. Los casos especiales de Lila, Noa y Tarzán aparecen solo
+cuando corresponde. Los enlaces de solicitud apuntan al Google Form real de CER.
+
+## 4b · Contenido nuevo: Sobre nosotros y Donaciones
+
+- Nav desktop, menú móvil y pie: «Sobre nosotros» y «Donaciones» ya navegan a
+  `?screen=nosotros` y `?screen=donaciones`; las otras seis secciones no prototipadas
+  siguen desactivadas.
+- **Sobre nosotros**: historia desde 2015, tres valores, método CER (C/E/R), qué hace
+  CER con las cifras reales (14/10/7/7/2), equipo sin nombres ni fotos falsas con
+  «Pendiente de CER», transparencia y CTA a adoptar/donaciones/email.
+- **Donaciones**: en qué se usa, IBAN real `ES27 0049 4677 2128 1617 3399` con
+  beneficiario, Teaming real, material, apadrinamiento, empresas, transparencia,
+  calendario pendiente sin eventos inventados y FAQ honesta.
+- Marcados como pendientes: equipo, puntos de recogida, calendario, memoria/cuentas,
+  desgravación y aviso legal.
+- No se usan los nombres falsos del sitio actual (María López, Juan Pérez, Ana Belén),
+  ni los eventos inventados (Mercadillo 15 Ene, Charla 22 Ene), ni los puntos
+  «Clínica Veterinaria X, Tienda Y».
+
+## 5 · Barra de prototipo
+
+- Dos grupos: dirección (A/B/C) y **selector de pantalla** (`<select>` con las 6).
+- En las tres, al cambiar de pantalla los enlaces de dirección conservan `?screen=` (y `c=`
+  en la ficha): A/B/C → `?screen=listado`, etc.
+- El selector cambia de pantalla sin recargar y mantiene el valor sincronizado cuando se
+  navega con `←/→`, con la nav o con el pie.
+- `←/→` cambia de pantalla con wrap; `1/2/3` cambia de dirección conservando la pantalla.
+- No intercepta teclas cuando el foco está en un input o en el propio selector.
+- `&shot=1` oculta la barra en las tres (`display:none`).
+- La barra mide **una sola línea** (~58 px) y queda a **10–12 px** del borde inferior.
+  El badge de Netlify se oculta desde el dashboard, así que no se reserva hueco para él.
+- En móvil sigue en una línea: A muestra A/B/C y el selector; B y C abrevian las
+  direcciones. No hay scroll horizontal.
+
+## 6 · Movimiento y reduced-motion
+
+- Reveals con `IntersectionObserver`, stagger, contadores reales, marquesina/cinta, hover y
+  transición de pantalla.
+- Con `prefers-reduced-motion: reduce`, las tres direcciones dejan el contenido visible y
+  desactivan transiciones/animaciones (`opacity:1`, `transition-duration` ≈ 0, `animation:none`).
+- Solo se animan `transform` y `opacity`; no hay parallax ni bucles decorativos.
+
+## 7 · Imágenes y recursos
+
+Se recorrieron las 18 vistas con las imágenes en `eager` y la página scrolleada:
+
+| Dirección | Imágenes por pantalla | Rotas | Pendientes |
+| --- | --- | --- | --- |
+| A | 32–46 | 0 | 0 |
+| B | 47–51 | 0 | 0 |
+| C | 34–48 | 0 | 0 |
+
+Además, se auditó cada `<img>` visible: **ninguna** se pinta con una proporción distinta a
+la nativa ni con `object-fit: fill`. Todas las fotos de contenido usan `object-fit: cover`
+(los logos, `contain`) dentro de cajas con `aspect-ratio`; la regla global
+`img:not(.brand-logo):not(.footer-logo){object-fit:cover}` evita que una caja con altura fija
+vuelva a estirar una foto.
+
+Los recortes `cats-photo`/`casa-photo` se generaron desde los carteles originales
+(`cats`/`casa`), centrados en el gato (42 % × 48 % del cartel) y ajustados a 520/480 px:
+así desaparecen el texto del cartel y casi todas las flechas decorativas, y el gato se ve
+completo en las tarjetas.
+
+Los 18 deep links y los archivos `index.html`, `thumbs.html`, `directions.md`, `README.md`,
+`direction-approved.md` y `verification.md` devuelven **200**. Sin errores de consola.
+
+## 8 · Contraste y accesibilidad
+
+Cada implementación auditó con **axe-core** las seis pantallas a 390, 768 y 1440:
+**0 violaciones WCAG 2.0/2.1 A y AA**. La auditoría manual de contraste compuesto no encontró
+fallos; el dorado `#d4af37` no se usa como texto sobre crema/blanco, solo como superficie con
+texto granate. Etiquetas ≥12 px, cuerpo 16–17 px y objetivos ≥44 px (salvo enlaces de correo
+incrustados en párrafos, excepción de enlace en línea).
+
+## 9 · Capturas
+
+`captures/dir-a|b|c/` contiene las 6 pantallas a 390 × 844 y 1440 × 900 (36 capturas) más la
+portada completa a 390 y 1440 (6 capturas). Todas se generaron con `&shot=1`, sin barra de
+prototipo, sin marcos de dispositivo y con las imágenes ya decodificadas.
+
+Las referencias visuales siguen en `captures/refs/` (Dogs Trust, Woodgreen, Apartamento y
+capturas del sitio actual).
+
+## 10 · Cómo reproducir
+
+```bash
+# desde la raíz del repo
+python3 -m http.server 4400 --directory prototypes
+cd prototypes/design-demos
+./verify.sh     # scroll horizontal y h1 visible en todas las vistas
+./shoot.sh      # capturas de todas las vistas con &shot=1
+```
+
+## 11 · Lote 1 (2026-11-26): colonias felinas y voluntariado en B
+
+Dirección B elegida el 2026-11-26 («Ha ganado la B», ver `direction-approved.md`).
+Primer lote de la cobertura total: dos pantallas nuevas solo en `dir-b`; A y C quedan
+congeladas con sus seis pantallas como histórico.
+
+Contenido minado del sitio real (`src/pages/colonias-felinas.astro`,
+`src/pages/voluntariado.astro` y sus componentes): copy verbatim donde existe y nada
+inventado. El CTA de voluntariado es el `mailto:` real (el sitio ya no usa Google Form).
+Los tres documentos de descarga van marcados «Pendiente de CER» porque en el sitio real
+apuntan a `#`. El «modelo de registro» también queda pendiente: en el sitio enlaza
+`/recursos` (pantalla del lote 2) y de momento se pide por correo. Fotos: se copia
+`colonia-felina.webp` (la de la página real de colonias) a `assets/web/` para el héroe
+de colonias; `colonias.webp` (gatos comiendo) pasa al héroe de voluntariado y el cierre
+de donaciones usa `casa-photo/anko.webp` para no repetir foto en dos pantallas.
+
+### Verificación del lote
+
+- `./verify.sh`: **60/60 vistas** (A y C × 6, B × 8) a 390/768/1440 con 0 scroll
+  horizontal y 1 h1 visible, incluidas `?screen=colonias` y `?screen=voluntariado`.
+- Consola sin errores en las dos pantallas; el `<img>` del héroe carga con
+  `fetchpriority="high"` y sin `loading="lazy"`.
+- axe-core (embebido en `agent-browser a11y --selector "[data-screen=…]"`): **0
+  violaciones** A/AA en las dos pantallas a 390 y 1440. Dos «incomplete» en colonias
+  pasan la revisión manual: la flecha de `.link-more` hereda granate sobre crema
+  (≈ 10:1) y `.final-help-note` con rgba(74,4,4,.66) sobre dorado claro queda en
+  ≈ 5.1:1, el mismo estilo base que ya pasó la ronda de las 18 vistas.
+- Teclado: `←/→` recorren donaciones → colonias → voluntariado → portada (wrap); tras
+  cambiar de pantalla el foco cae en el `h1` (`#colonias-title`).
+- Menú móvil a 390: abre, navega a colonias, se cierra al navegar y `Escape` lo cierra.
+- Barra de prototipo: el selector incluye las dos pantallas; los enlaces de dirección
+  conservan `?screen=` al saltar a A/C, donde una pantalla inexistente cae en portada
+  (verificado en A y C con `?screen=colonias`).
+- Barra de adopción móvil: «Informar» en colonias y «Escríbenos» en voluntariado, ambas
+  al `mailto:` real de CER.
+- Ancla interna `#registro`: el CTA del héroe desplaza hasta la sección (scrollY ≈ 1703).
+- Capturas: `colonias-{390,1440}{,-full}.png` y `voluntariado-{390,1440}{,-full}.png`
+  en `captures/dir-b/`; las `-full` son de página completa para la revisión del dueño.
+- `design_lint.py` sigue sin Playwright en este entorno: sustituido por capturas y
+  comprobaciones de agent-browser, como en la ronda anterior.

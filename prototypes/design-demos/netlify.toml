@@ -1,0 +1,5 @@
+# Netlify: sitio estático, sin build.
+# Si arrastras la carpeta en Netlify Drop, este archivo se ignora.
+# Si conectas un repositorio, publica la raíz de esta carpeta.
+[build]
+  publish = "."
