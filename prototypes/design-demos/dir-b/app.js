@@ -348,7 +348,7 @@
     if (state.screen === "colonias") {
       adoptBarKicker.textContent = "Colonias felinas";
       adoptBarTitle.textContent = "¿Conoces una colonia?";
-      adoptBarBtn.textContent = "Informar";
+      adoptBarBtn.textContent = "Avisar de una colonia";
       adoptBarBtn.href = "mailto:cermolinadesegura@gmail.com";
       adoptBarBtn.target = "_blank";
       adoptBarBtn.rel = "noopener";

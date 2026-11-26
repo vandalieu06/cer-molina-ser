@@ -1071,11 +1071,17 @@ details[open] .plus::before,details[open] .plus::after{background:var(--gold-lig
 .fact-item h3{margin-bottom:6px}
 .fact-item p{font:500 14px/1.6 var(--font);color:var(--muted);max-width:38ch}
 .fact-card .link-more{margin-top:20px}
-.register-section{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:96px}
+.register-section{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:104px}
+.register-grid{display:grid;gap:32px}
+@media(min-width:960px){.register-grid{grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:56px;align-items:start}}
 .register-section .method-steps{margin-top:0}
-.register-note{margin-top:26px;padding:24px 22px;background:var(--cream);border:1px solid var(--line);border-radius:26px}
-.register-note > p:first-child{font:500 15px/1.65 var(--font);color:var(--muted);max-width:56ch}
-.register-note .actions{margin-top:16px}
+.register-aside{padding:26px 22px;background:var(--cream);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-soft)}
+@media(min-width:960px){.register-aside{position:sticky;top:112px}}
+.register-aside h3{font-size:1.45rem;margin-bottom:10px}
+.register-aside > p:not(.eyebrow):not(.pending-line){font:500 14.5px/1.6 var(--font);color:var(--muted)}
+.register-aside .actions{margin-top:18px}
+.register-aside .pending-line{margin-top:16px}
+.register-aside .inline-link{margin-top:18px}
 
 /* ── voluntariado ────────────────────────────────────────────── */
 .hero-vol{padding-top:0}

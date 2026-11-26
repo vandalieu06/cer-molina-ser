@@ -293,3 +293,26 @@ medido: **853 px a 390 (−58 %)** y **939 px a 1440 (−23 %)**, 0 scroll horiz
 los tres anchos (un desborde de 3 px por la palabra «voluntariado» corregido con
 `overflow-wrap` y foto de 56 px), axe 0 violaciones, capturas de `nosotros`
 regeneradas. CSS `?v=10`.
+
+Octava pasada (2026-11-26): revisión del dueño del trámite de registro (#registro)
+
+El dueño pide corregir la sección y mejorar su naming y su UX; la crítica del visor
+GLM-5.3-Flash sobre las capturas de la sección detecta lo mismo. Cambios:
+
+- **Naming**: la pregunta «¿Conoces una colonia sin registrar?» pasa a titular (el
+  patrón de «¿Qué son las colonias felinas?»), la etiqueta pasa a categoría
+  («Registro municipal») y el párrafo abre con el beneficio real (carnet oficial y
+  gestión de los gatos), no con el trámite.
+- **Recorrido coherente**: el paso 3 pasa a «Solicitud y autorización» y cuenta la
+  secuencia real de hoy (pedir el modelo, completarlo con lo de los pasos 1-2,
+  presentarlo); se unifica el objeto como «modelo de registro» (antes alternaba con
+  «formulario», que no existe). El botón abre el correo con el asunto ya escrito.
+- **Composición en escritorio**: la sección pasa a retícula de dos columnas; los
+  pasos viven en la columna izquierda (las líneas ya no sobresalen del texto) y la
+  tarjeta del trámite es contrapeso derecho fijo (sticky) junto a los pasos, con el
+  CTA, el pendiente y un enlace «¿Dudas? Escríbenos». En móvil se apila.
+- **Ancla**: `#registro` con `tabindex="-1"`; tras el salto el foco cae en la sección
+  (31 px bajo el header). Barra inferior móvil: «Informar» pasa a «Avisar de una
+  colonia».
+- Verificado: retícula coincidente en los tres anchos, 0 scroll, 1 h1, axe 0
+  violaciones; capturas de `colonias` regeneradas. CSS `?v=11`, JS `?v=4`.

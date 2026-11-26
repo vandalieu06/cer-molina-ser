@@ -8,8 +8,8 @@
 <link rel="icon" href="../assets/logo.webp">
 <link rel="preload" href="../assets/fonts/montserrat-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/montserrat-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261126-10">
-<script src="app.js?v=20261126-3" defer></script>
+<link rel="stylesheet" href="style.css?v=20261126-11">
+<script src="app.js?v=20261126-4" defer></script>
 <noscript><style>body.booting .screen{visibility:visible!important}[data-reveal]{opacity:1!important;transform:none!important}.screen[hidden]{display:none!important}</style></noscript>
 </head>
 <body class="booting">
@@ -1127,46 +1127,53 @@
       </div>
     </section>
 
-    <section class="section register-section" id="registro" aria-labelledby="registro-title">
+    <section class="section register-section" id="registro" tabindex="-1" aria-labelledby="registro-title">
       <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <div class="sec-head-copy">
-            <p class="eyebrow">¿Conoces una colonia sin registrar?</p>
-            <h2 id="registro-title">Cómo registrar una colonia.</h2>
-            <p>El registro es el primer paso para proteger a los gatos y obtener el carnet oficial de alimentador/a.</p>
-          </div>
-        </div>
+        <div class="register-grid">
+          <div>
+            <div class="sec-head" data-reveal>
+              <div class="sec-head-copy">
+                <p class="eyebrow">Registro municipal</p>
+                <h2 id="registro-title">¿Conoces una colonia sin registrar?</h2>
+                <p>Registrar una colonia es el primer paso para protegerla: habilita el carnet oficial de alimentador/a y la gestión de sus gatos.</p>
+              </div>
+            </div>
 
-        <ol class="method-steps" data-stagger>
-          <li class="method-step" data-reveal>
-            <span class="method-letter" aria-hidden="true">1</span>
-            <div>
-              <h3>Localización</h3>
-              <p>Identifica el punto exacto de la colonia y el número aproximado de ejemplares.</p>
-            </div>
-          </li>
-          <li class="method-step" data-reveal>
-            <span class="method-letter" aria-hidden="true">2</span>
-            <div>
-              <h3>Documentación</h3>
-              <p>Prepara fotos del lugar y una breve descripción del estado de los gatos.</p>
-            </div>
-          </li>
-          <li class="method-step" data-reveal>
-            <span class="method-letter" aria-hidden="true">3</span>
-            <div>
-              <h3>Solicitud oficial</h3>
-              <p>Envía el formulario de registro para que el Ayuntamiento y CER Molina autoricen la gestión.</p>
-            </div>
-          </li>
-        </ol>
-
-        <div class="register-note" data-reveal>
-          <p>La gestión de cada colonia la autorizan conjuntamente el Ayuntamiento de Molina de Segura y CER Molina Segura.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">Pedir el modelo de registro</a>
+            <ol class="method-steps" data-stagger>
+              <li class="method-step" data-reveal>
+                <span class="method-letter" aria-hidden="true">1</span>
+                <div>
+                  <h3>Localización</h3>
+                  <p>Identifica el punto exacto de la colonia y el número aproximado de ejemplares.</p>
+                </div>
+              </li>
+              <li class="method-step" data-reveal>
+                <span class="method-letter" aria-hidden="true">2</span>
+                <div>
+                  <h3>Documentación</h3>
+                  <p>Prepara fotos del lugar y una breve descripción del estado de los gatos.</p>
+                </div>
+              </li>
+              <li class="method-step" data-reveal>
+                <span class="method-letter" aria-hidden="true">3</span>
+                <div>
+                  <h3>Solicitud y autorización</h3>
+                  <p>Pide el modelo de registro, complétalo con la localización y las fotos, y preséntalo para que el Ayuntamiento y CER Molina autoricen la gestión.</p>
+                </div>
+              </li>
+            </ol>
           </div>
-          <p class="pending-line"><span class="pending-tag">Pendiente de CER</span> El modelo descargable se publicará en Recursos.</p>
+
+          <aside class="register-aside" data-reveal style="--delay:70ms">
+            <p class="eyebrow">El trámite</p>
+            <h3>Tres pasos y un carnet.</h3>
+            <p>La gestión la autorizan conjuntamente el Ayuntamiento de Molina de Segura y CER Molina Segura.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="mailto:cermolinadesegura@gmail.com?subject=Modelo%20de%20registro%20de%20colonia" target="_blank" rel="noopener">Pedir el modelo de registro</a>
+            </div>
+            <p class="pending-line"><span class="pending-tag">Pendiente de CER</span> El modelo descargable llegará con la sección de Recursos.</p>
+            <a class="inline-link" href="mailto:cermolinadesegura@gmail.com" target="_blank" rel="noopener">¿Dudas? Escríbenos <span aria-hidden="true">→</span></a>
+          </aside>
         </div>
       </div>
     </section>
