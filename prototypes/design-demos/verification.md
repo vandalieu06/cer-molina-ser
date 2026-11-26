@@ -226,3 +226,22 @@ captura del portapapeles):
   («Visitas»); la del portapapeles sí era del prototipo y sus tres hallazgos ya están
   cubiertos por esta misma pasada.
 - La instrucción de delegar imágenes a un modelo visor queda en `AGENTS.md`.
+
+Tercera pasada (2026-11-26, misma rama):
+
+- El dueño pide 10 tarjetas de equipo y pasa como avatar de ejemplo una foto de banco
+  de imágenes. El visor confirma que es el retrato corporativo de una persona concreta
+  (blazer azul, fondo de estudio), no un avatar genérico: se descarta para no fabricar
+  equipo, que fue el peor hallazgo de la auditoría del sitio real. La banda pasa a
+  **10 tarjetas de áreas reales** (coordinación, alimentación de colonias, capturas y
+  traslados, adopciones, casas de acogida, carnets de alimentador, redes sociales,
+  eventos y mercadillos, documentación y censos, formación de voluntariado) con avatar
+  neutral y nombres/fotos pendientes de CER. Rejilla de 2/3/5 columnas a 390/768/1440,
+  0 scroll horizontal, axe 0 violaciones.
+- La barra flotante inferior desaparece (la B ya es la elegida): el listado de pantallas
+  pasa a un selector píldora en la esquina superior derecha del header, visible en móvil
+  y escritorio y oculto con `&shot=1`. Fuera el cambio de dirección (enlaces A/C y
+  teclas 1/2/3) y la maquinaria `--proto-h`/`syncProtoHeight`. Verificado: el select y
+  `←/→` navegan, la tecla `1` ya no hace nada, consola limpia, `node --check` OK y
+  `./verify.sh` sin scroll horizontal. Capturas de dir-b regeneradas con el chrome
+  nuevo.

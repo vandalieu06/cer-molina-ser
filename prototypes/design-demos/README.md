@@ -4,7 +4,7 @@ Tres direcciones de interfaz para las pantallas del sitio. La **dirección B · 
 acogida** fue la elegida (2026-11-26, «Ha ganado la B») y se está completando por lotes
 hasta cubrir todo el menú; A y C quedan congeladas con sus seis pantallas como histórico
 de la elección. Cada dirección es **un shell** con sus pantallas, su `style.css` y su
-`app.js`, y una barra flotante para cambiar de pantalla o de dirección.
+`app.js`. En B, las pantallas se cambian con un selector en la esquina superior derecha.
 
 **No es una landing** y no son páginas sueltas: es un selector multipantalla.
 
@@ -32,8 +32,9 @@ dir-a/index.html?screen=listado&shot=1     ← oculta la barra para capturas
 
 - `screen` por defecto: `portada`; un valor inválido cae en `portada`.
 - `c` por defecto: `blas`; un slug inválido muestra a Blas con aviso.
-- La barra flotante abajo-centro tiene las direcciones A/B/C y un **selector** de
-  pantalla; `←/→` cambia pantalla y `1/2/3` cambia dirección. No intercepta teclas
+- En B, el **selector de pantallas** vive en la esquina superior derecha del header y
+  `←/→` también cambia de pantalla. Ya no hay cambio de dirección: la elegida es la B
+  (A y C quedan como histórico en el selector de entrada). No se interceptan teclas
   cuando el foco está en un campo o en el selector.
 - En A y C las secciones no prototipadas aparecen **desactivadas** en la navegación. En
   B navegan sus ocho pantallas (las seis iniciales más colonias felinas y voluntariado);
@@ -113,7 +114,7 @@ Ver `verification.md`. Se comprueba con `agent-browser`:
 - 0 scroll horizontal a 390, 768 y 1440 en las vistas (A y C × 6, B × 8 tras el lote 1).
 - Un solo `h1` visible por pantalla.
 - Menú móvil accesible; filtros y estado vacío; ficha por `?c=`.
-- Barra de prototipo, `←/→`, `1/2/3`, URL estable y `&shot=1`.
+- Selector de pantallas arriba a la derecha, `←/→`, URL estable y `&shot=1`.
 - Contraste AA, etiquetas ≥12px, cuerpo ≥16px y objetivos ≥44px.
 - `prefers-reduced-motion` desactiva el movimiento.
 

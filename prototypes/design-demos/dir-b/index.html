@@ -8,8 +8,8 @@
 <link rel="icon" href="../assets/logo.webp">
 <link rel="preload" href="../assets/fonts/montserrat-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/montserrat-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261126-4">
-<script src="app.js?v=20261126-2" defer></script>
+<link rel="stylesheet" href="style.css?v=20261126-5">
+<script src="app.js?v=20261126-3" defer></script>
 <noscript><style>body.booting .screen{visibility:visible!important}[data-reveal]{opacity:1!important;transform:none!important}.screen[hidden]{display:none!important}</style></noscript>
 </head>
 <body class="booting">
@@ -48,6 +48,20 @@
         <li class="nav-item"><span class="nav-link is-off" title="Sección no incluida en este prototipo" aria-disabled="true">Contacto</span></li>
       </ul>
     </nav>
+
+    <div class="proto-top">
+      <label class="proto-top-label" for="proto-screen-select">Pantalla</label>
+      <select class="proto-select-top" id="proto-screen-select" aria-label="Cambiar de pantalla del prototipo">
+        <option value="portada">Portada</option>
+        <option value="listado">Listado</option>
+        <option value="ficha">Ficha</option>
+        <option value="adoptar">Cómo adoptar</option>
+        <option value="nosotros">Sobre nosotros</option>
+        <option value="donaciones">Donaciones</option>
+        <option value="colonias">Colonias felinas</option>
+        <option value="voluntariado">Voluntariado</option>
+      </select>
+    </div>
 
     <button class="menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
       <span class="menu-btn-label">Menú</span>
@@ -744,9 +758,9 @@
       <div class="wrap team-grid">
         <div class="team-copy" data-reveal>
           <p class="eyebrow">Las personas</p>
-          <h2 id="equipo-title">El equipo.</h2>
-          <p>Nombres, cargos y fotos del equipo: pendiente de CER. Preferimos dejar el hueco marcado antes que inventar personas.</p>
-          <p class="small">Mientras CER no lo publique, aquí solo aparecen las áreas de trabajo.</p>
+          <h2 id="equipo-title">El equipo, área por área.</h2>
+          <p>CER Molina Segura lo llevan muchas manos. Estos son los diez frentes de trabajo reales de la asociación; los nombres y las fotos de quienes los llevan están pendientes de CER.</p>
+          <p class="small">Preferimos dejar el hueco marcado antes que poner caras que no son del equipo.</p>
         </div>
 
         <div class="team-cards" data-stagger>
@@ -761,7 +775,14 @@
             <span class="team-avatar" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
             </span>
-            <h3>Colonias</h3>
+            <h3>Alimentación de colonias</h3>
+            <span class="pending-tag">Pendiente de CER</span>
+          </article>
+          <article class="team-card" data-reveal>
+            <span class="team-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            </span>
+            <h3>Capturas y traslados</h3>
             <span class="pending-tag">Pendiente de CER</span>
           </article>
           <article class="team-card" data-reveal>
@@ -769,6 +790,48 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
             </span>
             <h3>Adopciones</h3>
+            <span class="pending-tag">Pendiente de CER</span>
+          </article>
+          <article class="team-card" data-reveal>
+            <span class="team-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            </span>
+            <h3>Casas de acogida</h3>
+            <span class="pending-tag">Pendiente de CER</span>
+          </article>
+          <article class="team-card" data-reveal>
+            <span class="team-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            </span>
+            <h3>Carnets de alimentador</h3>
+            <span class="pending-tag">Pendiente de CER</span>
+          </article>
+          <article class="team-card" data-reveal>
+            <span class="team-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            </span>
+            <h3>Redes sociales</h3>
+            <span class="pending-tag">Pendiente de CER</span>
+          </article>
+          <article class="team-card" data-reveal>
+            <span class="team-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            </span>
+            <h3>Eventos y mercadillos</h3>
+            <span class="pending-tag">Pendiente de CER</span>
+          </article>
+          <article class="team-card" data-reveal>
+            <span class="team-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            </span>
+            <h3>Documentación y censos</h3>
+            <span class="pending-tag">Pendiente de CER</span>
+          </article>
+          <article class="team-card" data-reveal>
+            <span class="team-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            </span>
+            <h3>Formación de voluntariado</h3>
             <span class="pending-tag">Pendiente de CER</span>
           </article>
         </div>
@@ -1347,36 +1410,6 @@
     <span class="adopt-bar-title" id="adopt-bar-title">14 gatos esperan</span>
   </div>
   <a class="btn btn-primary adopt-bar-btn" id="adopt-bar-btn" href="?screen=listado" data-screen-link="listado">Ver los gatos</a>
-</div>
-
-<div class="proto" id="proto" role="navigation" aria-label="Barra de prototipo">
-  <div class="proto-group">
-    <span class="proto-label">Dirección</span>
-    <a href="../dir-a/index.html?screen=portada" data-dir="a" title="A · Tablón vivo"><span class="proto-full">A · Tablón vivo</span><span class="proto-short">A · Tablón</span></a>
-    <a href="../dir-b/index.html?screen=portada" data-dir="b" title="B · Casa de acogida" aria-current="true"><span class="proto-full">B · Casa de acogida</span><span class="proto-short">B · Casa</span></a>
-    <a href="../dir-c/index.html?screen=portada" data-dir="c" title="C · Cartel de colonia"><span class="proto-full">C · Cartel de colonia</span><span class="proto-short">C · Cartel</span></a>
-  </div>
-  <div class="proto-group">
-    <span class="proto-label">Pantalla</span>
-    <select class="proto-select" id="proto-screen-select" aria-label="Cambiar de pantalla">
-      <option value="portada">Portada</option>
-      <option value="listado">Listado</option>
-      <option value="ficha">Ficha</option>
-      <option value="adoptar">Cómo adoptar</option>
-      <option value="nosotros">Sobre nosotros</option>
-      <option value="donaciones">Donaciones</option>
-      <option value="colonias">Colonias felinas</option>
-      <option value="voluntariado">Voluntariado</option>
-    </select>
-    <a href="?screen=portada" data-proto-screen="portada" hidden><span class="proto-full">Portada</span><span class="proto-short">Portada</span></a>
-    <a href="?screen=listado" data-proto-screen="listado" hidden><span class="proto-full">Listado</span><span class="proto-short">Listado</span></a>
-    <a href="?screen=ficha" data-proto-screen="ficha" hidden><span class="proto-full">Ficha</span><span class="proto-short">Ficha</span></a>
-    <a href="?screen=adoptar" data-proto-screen="adoptar" hidden><span class="proto-full">Cómo adoptar</span><span class="proto-short">Adoptar</span></a>
-    <a href="?screen=nosotros" data-proto-screen="nosotros" hidden><span class="proto-full">Sobre nosotros</span><span class="proto-short">Nosotros</span></a>
-    <a href="?screen=donaciones" data-proto-screen="donaciones" hidden><span class="proto-full">Donaciones</span><span class="proto-short">Donar</span></a>
-    <a href="?screen=colonias" data-proto-screen="colonias" hidden><span class="proto-full">Colonias felinas</span><span class="proto-short">Colonias</span></a>
-    <a href="?screen=voluntariado" data-proto-screen="voluntariado" hidden><span class="proto-full">Voluntariado</span><span class="proto-short">Voluntariado</span></a>
-  </div>
 </div>
 
 </body>

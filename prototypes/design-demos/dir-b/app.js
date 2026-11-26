@@ -55,7 +55,7 @@
   const mainEl = $("#main");
   const subToggle = $("#m-sub-toggle");
   const submenu = $("#m-adopciones");
-  const proto = $("#proto");
+  const protoTop = $(".proto-top");
   const adoptBar = $("#adopt-bar");
   const adoptBarKicker = $("#adopt-bar-kicker");
   const adoptBarTitle = $("#adopt-bar-title");
@@ -115,19 +115,10 @@
   function writeUrl() {
     const path = window.location.pathname;
     window.history.replaceState(null, "", `${path}?${queryStringFor(state.screen)}`);
-    updateProtoLinks();
+    syncProtoSelect();
   }
 
-  function updateProtoLinks() {
-    $$("#proto a[data-dir]").forEach((link) => {
-      const dir = link.dataset.dir;
-      link.href = `../dir-${dir}/index.html?${queryStringFor(state.screen)}`;
-    });
-    $$("[data-proto-screen]").forEach((link) => {
-      const target = link.dataset.protoScreen;
-      link.href = `?${queryStringFor(target)}`;
-      link.setAttribute("aria-current", String(target === state.screen));
-    });
+  function syncProtoSelect() {
     const protoSelect = document.querySelector("#proto-screen-select");
     if (protoSelect) protoSelect.value = state.screen;
   }
@@ -505,7 +496,7 @@
     };
     document.title = titles[state.screen] || titles.portada;
 
-    updateProtoLinks();
+    syncProtoSelect();
     updateAdoptBar();
   }
 
@@ -730,30 +721,7 @@
       setScreen(SCREENS[(index - 1 + SCREENS.length) % SCREENS.length]);
       return;
     }
-    if (event.key === "1" || event.key === "2" || event.key === "3") {
-      event.preventDefault();
-      const dir = ["a", "b", "c"][Number(event.key) - 1];
-      const query = new URLSearchParams(queryStringFor(state.screen));
-      window.location.href = `../dir-${dir}/index.html?${query.toString()}`;
-    }
   });
-
-  $$("[data-proto-screen]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (menuOpen) closeMenu({ restore: false });
-      setScreen(link.dataset.protoScreen);
-    });
-  });
-
-  const protoSelect = document.querySelector("#proto-screen-select");
-  if (protoSelect) {
-    protoSelect.addEventListener("change", () => {
-      const link = document.querySelector(`#proto a[data-proto-screen="${protoSelect.value}"]`);
-      if (link) link.click();
-    });
-  }
 
   /* ── copiar IBAN ───────────────────────────────────────────── */
   async function copyText(text) {
@@ -861,31 +829,22 @@
     if (footer) footerObserver.observe(footer);
   }
 
-  function syncProtoHeight() {
-    if (!proto || state.shot) {
-      document.documentElement.style.setProperty("--proto-h", "0px");
-      return;
-    }
-    const height = Math.ceil(proto.getBoundingClientRect().height);
-    document.documentElement.style.setProperty("--proto-h", `${height + 10}px`);
-  }
-
-  if ("ResizeObserver" in window && proto) {
-    const protoObserver = new ResizeObserver(syncProtoHeight);
-    protoObserver.observe(proto);
-  }
-  window.addEventListener("resize", syncProtoHeight);
   window.addEventListener("resize", () => {
     if (window.innerWidth >= 1200 && menuOpen) closeMenu({ restore: false });
   });
-  window.addEventListener("load", syncProtoHeight);
+  const protoSelect = document.querySelector("#proto-screen-select");
+  if (protoSelect) {
+    protoSelect.addEventListener("change", () => {
+      const target = protoSelect.value;
+      if (SCREENS.includes(target)) setScreen(target);
+    });
+  }
 
   /* ── arranque ──────────────────────────────────────────────── */
   function init() {
     if (state.shot) {
       document.body.classList.add("is-shot");
-      if (proto) proto.hidden = true;
-      document.documentElement.style.setProperty("--proto-h", "0px");
+      if (protoTop) protoTop.hidden = true;
     }
 
     screens.forEach((section) => {
@@ -903,7 +862,6 @@
     updateChrome();
     updateAdoptBar();
     updateAdoptBarVisibility();
-    syncProtoHeight();
 
     const activeSection = $(`[data-screen="${state.screen}"]`);
     applyStagger();
