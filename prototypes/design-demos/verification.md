@@ -347,3 +347,13 @@ Décima pasada (2026-11-26): tanda de donaciones y equipo en móvil
   del bloque legal pasa a un span centrado entre los dos enlaces.
 - Verificado en cada cambio: 0 scroll, 1 h1, axe 0 violaciones; capturas de
   `donaciones` y del equipo móvil regeneradas. CSS `?v=13`.
+
+Undécima pasada (2026-11-26): cierre de la primera etapa
+
+- Último ajuste del dueño: las fotos del equipo en móvil suben de 56 a **72 px** (más
+  visibles, la rejilla de dos columnas sigue intacta a 170 px por tarjeta). Verificado:
+  0 scroll, 1 h1, axe 0 violaciones y 0 incomplete.
+- Con esto cierra la primera etapa de revisión de las 8 pantallas de dir-b. Registro
+  en `direction-approved.md` al día, 14 iteraciones documentadas en este archivo y
+  rama `feat/prototipo-dir-b` con la etapa completa. Siguiente: lote 2 (Hazte socio/a
+  + Recursos). CSS `?v=14`.

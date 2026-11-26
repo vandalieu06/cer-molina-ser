@@ -941,7 +941,7 @@ details[open] .plus::before,details[open] .plus::after{background:var(--gold-lig
 .team-card h3{margin:0;font-size:1rem;line-height:1.25}
 @media(max-width:559px){
   .team-card{padding:12px 12px 14px}
-  .team-photo{width:56px;margin:0 auto 8px;border-radius:12px}
+  .team-photo{width:72px;margin:0 auto 9px;border-radius:14px}
   .team-photo-tag{display:none}
   .team-card h3{font-size:.92rem;line-height:1.2;text-align:center}
 }
