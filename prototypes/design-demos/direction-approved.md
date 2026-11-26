@@ -36,3 +36,13 @@ proyecto). Las direcciones A y C quedan congeladas como histórico de la elecci�
 Cuando el prototipo completo esté aprobado por CER, se abre la spec SDD en
 `specs/<version>/` y se implementa en `src/`. Este prototipo es desechable y no
 modifica `src/` ni `public/`.
+
+### Override del dueño (2026-11-26)
+
+El dueño pide expresamente mostrar una foto de archivo (retrato corporativo de banco
+de imágenes) como ejemplo del hueco de persona en una tarjeta del equipo de «Sobre
+nosotros»: «Pon al menos una imagen, que es la que te he compartido». Se aplica tras
+avisar de que choca con la regla de no fabricar equipo (fue el peor hallazgo de la
+auditoría del sitio real), etiquetada visible «Foto de ejemplo», con las otras nueve
+tarjetas como «Pendiente de CER», y se sustituirá por la foto real de la persona en
+cuanto CER la comparta.

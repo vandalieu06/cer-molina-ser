@@ -268,3 +268,15 @@ Cuarta pasada (2026-11-26, misma rama):
   (`--proto-h` por debajo de 900 px) para que la barra de adopción móvil nunca la
   toque: medido con ambas visibles, 6 px de aire. Select, flechas, `&shot=1`, consola
   limpia y 60 vistas verificadas de nuevo.
+
+Quinta y sexta pasadas (2026-11-26, misma rama): tarjetas de equipo como personas
+
+- A petición del dueño, las tarjetas del equipo pasan a formato persona: **hueco de
+  foto 1:1 arriba** (fondo suave, silueta como marco), el rol debajo (h3) y la línea
+  real de descripción. 10 tarjetas, rejilla 2/3/5 columnas a 390/768/1440, foto
+  cuadrada verificada, 0 scroll, axe 0 violaciones.
+- Override del dueño (registrado en `direction-approved.md`): la primera tarjeta
+  (Coordinación) muestra la foto de archivo que compartió, convertida a webp 520 px
+  (11 KB) y **etiquetada «Foto de ejemplo»**; las otras nueve mantienen
+  «Pendiente de CER». El texto de la sección lo explica en una línea. Cuando CER
+  envíe las fotos reales, cada hueco recibe a su persona con nombre.

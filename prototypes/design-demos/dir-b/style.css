@@ -929,13 +929,17 @@ details[open] .plus::before,details[open] .plus::after{background:var(--gold-lig
 @media(min-width:560px){.team-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 @media(min-width:900px){.team-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
 .team-card{
-  padding:22px 20px;
-  background:var(--paper);border:1px solid var(--line);border-radius:22px;
+  padding:12px 12px 18px;
+  background:var(--paper);border:1px solid var(--line);border-radius:24px;
   transition:transform .25s var(--ease),box-shadow .25s ease,border-color .25s ease;
 }
 .team-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-soft);border-color:var(--line-strong)}
-.team-card h3{margin:15px 0 7px;font-size:1.02rem}
-.team-card p{font:500 13.5px/1.55 var(--font);color:var(--muted)}
+.team-photo{position:relative;margin:0 0 14px;aspect-ratio:1;border-radius:16px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.team-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.95)}
+.team-photo-ph{width:36%;max-width:76px;color:var(--line-strong)}
+.team-photo-tag{position:absolute;left:10px;bottom:10px}
+.team-card h3{margin:0 0 6px;font-size:1rem}
+.team-card p{font:500 13px/1.55 var(--font);color:var(--muted)}
 .about-close .final-help-note{color:rgba(74,4,4,.82)}
 .about-close .final-help-note + .final-help-note{margin-top:8px}
 
