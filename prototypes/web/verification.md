@@ -151,9 +151,9 @@ capturas del sitio actual).
 ```bash
 # desde la raíz del repo
 python3 -m http.server 4400 --directory prototypes
-cd prototypes/design-demos
-./verify.sh     # scroll horizontal y h1 visible en todas las vistas
-./shoot.sh      # capturas de todas las vistas con &shot=1
+cd prototypes/web
+./verify.sh     # scroll horizontal y h1 visible en las 15 pantallas × 3 anchos
+./shoot.sh      # capturas de las 15 pantallas × 2 anchos
 ```
 
 ## 11 · Lote 1 (2026-11-26): colonias felinas y voluntariado en B
@@ -622,3 +622,37 @@ nuevas noticias».
   aside (sitio público sin anuncios): `.noticia-stage` con `margin-inline:auto`,
   artículo y raíl de «Otras entradas» centrados y medidos simétricos (330/330 px a
   1440, 32/32 a 768, 20/20 a 390), 0 scroll y 1 h1. CSS `?v=20261126-19`.
+
+Decimoséptima pasada (2026-11-26): reorganización del prototipo
+
+Petición del dueño: que `http://localhost:4400` abra el prototipo elegido de forma
+directa, y ordenar `prototypes/` (demasiadas cosas, las direcciones no escogidas a un
+archivo y nombres mejores). Confirmado con él punto por punto y ejecutado con `git mv`
+(el historial se conserva):
+
+- **`web/`** es ahora la única base, aplanada: lo que era
+  `design-demos/dir-b/` (shell, 15 pantallas) vive directamente en `web/` con sus
+  `assets/` al lado. Sus rutas internas pasan de `../assets/` a `assets/` (34
+  correcciones en index.html, style.css y app.js).
+- **`no-escogido/`** guarda el histórico de la elección: `dir-a/` y `dir-c/`
+  congeladas con sus rutas apuntando a `../../web/assets/` (dos niveles arriba
+  desde sus shells; 87 correcciones en sus seis archivos — la primera pasada usó un
+  nivel y el humo con imágenes forzadas la cazó, porque las perezosas del raíl la
+  escondían), el selector A/B/C original (sus enlaces a la B apuntan a `../web/`),
+  `directions.md`, `thumbs.html` y sus capturas, con un `LEEME.md` que lo explica.
+- **`prototypes/index.html`** redirige a `web/index.html`: el servidor sigue siendo
+  `python3 -m http.server 4400 --directory prototypes` y `localhost:4400` entra
+  directo al prototipo.
+- **Scripts simplificados a la elegida**: `verify.sh` (15 pantallas × 3 anchos = 45
+  vistas) y `shoot.sh` (30 capturas) solo prueban `web/`; `make-netlify.sh`
+  empaqueta el shell directamente (el ZIP abre en el prototipo, sin selector ni
+  direcciones) y se regenera fresco (el anterior era anterior a los lotes 2 y 3).
+- `PROMPT.md` y los briefs de los lotes, a `web/historial/`; los dos README
+  reescritos al estado actual; `.gitignore` con las rutas nuevas de capturas; fuera
+  el `skills-lock.json` y el `.claude/`/`.agents/` de tools (todo regenerable).
+
+- Verificado tras el movimiento: redirect de `localhost:4400` funcional;
+  `./verify.sh` **45/45 vistas** con 0 scroll y 1 h1; humo de las 15 pantallas con
+  imágenes cargando desde la nueva ruta; el histórico abre (selector, dir-a y
+  dir-c con fotos y fuentes); capturas regeneradas con el nuevo `shoot.sh` y ZIP
+  fresco comprobado con `unzip -t`.

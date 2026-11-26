@@ -1,86 +1,54 @@
-# Prototipos de rediseño de interfaz
+# Prototipo de la nueva web · CER Molina Segura
 
-Estado: **hay tres direcciones nuevas en [`design-demos/`](design-demos/)**. Cada una es un
-shell con seis pantallas y una barra de prototipo. Ábrelas con:
+Estado: **la dirección B · Casa de acogida está elegida y prototipada al completo**:
+las 15 pantallas del menú (portada, listado, ficha, cómo adoptar, nosotros,
+donaciones, colonias, voluntariado, socios, recursos, noticias con su ficha,
+contacto, gracias) más la 404. Pendiente de aprobación final de CER para pasar a la
+spec SDD y implementarse en `src/`.
+
+## Cómo abrir
 
 ```bash
 python3 -m http.server 4400 --directory prototypes
-# selector: http://localhost:4400/design-demos/index.html
+# http://localhost:4400 → redirige al prototipo
+# http://localhost:4400/web/ → directo (http://localhost:4400/web/?screen=noticias, etc.)
 ```
 
-## Historial
-
-1. **Direcciones de arte (landing)**: tres one-pagers de scroll largo, sin navegación del
-   sitio. Rechazadas: no era lo que se pedía.
-2. **Tres shells utilitarios**: tenían las cuatro plantillas y la navegación real, pero
-   perdieron el carácter visual del sitio. Rechazadas.
-3. **Tres direcciones con Fraunces/Lora**: completas, pero clásicas y formales, y con una
-   tipografía que no es la del cliente. Rechazadas.
-4. **Ronda actual**: tres direcciones con **Montserrat** (la del sitio), **movimiento vivo
-   controlado** y **selector multipantalla**. Sin marcos de dispositivo ni iframes.
-
-La ronda actual se prototipó con **`huashu-design`** (gate de tres direcciones) y
-**`prototype`** (selector multipantalla), con una restricción explícita: **cuatro plantillas
-más Sobre nosotros y Donaciones por dirección, no una landing**. El detalle está en
-`design-demos/README.md`.
-
-## Lo que hay aquí (material para la siguiente sesión)
+## Mapa
 
 ```
 prototypes/
-├── data/cats.json          datos reales: nav de 10 apartados, 14 gatos con sexo,
-│                            edad, carácter y casos especiales, y cifras (7 machos,
-│                            7 hembras, 2 gatitos). Extraídos de las fichas.
-├── design-demos/           ÚNICA BASE del prototipo (local y Netlify)
-│   ├── index.html          selector de las tres direcciones
-│   ├── dir-a|b|c/          cada dirección con 6 pantallas (?screen=)
-│   ├── assets/             fotos reales, logo y Montserrat
-│   ├── captures/           capturas 390/1440 + refs
-│   ├── directions.md, thumbs.html, verification.md, ...
-│   ├── netlify.toml, robots.txt, _headers, LEEME.txt
-│   └── make-netlify.sh     genera el ZIP de Netlify
-└── cer-molina-segura-prototipo-netlify.zip
+├── index.html          redirect → web/
+├── README.md           este archivo
+├── data/cats.json      datos reales (14 gatos, cifras) extraídos de las fichas
+├── web/                EL PROTOTIPO ELEGIDO (única base, local y Netlify)
+│   ├── index.html      shell multipantalla: ?screen= y selector flotante
+│   ├── style.css
+│   ├── app.js
+│   ├── assets/         fotos reales, logo y Montserrat
+│   ├── captures/       capturas 390/1440 + fulls (regenerables con shoot.sh)
+│   ├── historial/      PROMPT.md y los briefs de los lotes (proceso)
+│   ├── verification.md 17 pasadas de verificación y revisión del dueño
+│   ├── direction-approved.md  registro de la elección de la dirección B
+│   ├── README.md        detalle del prototipo (reglas, material real, límites)
+│   ├── verify.sh        scroll horizontal y h1 en las 15 pantallas × 3 anchos
+│   ├── shoot.sh         capturas de las 15 pantallas × 2 anchos
+│   ├── make-netlify.sh  genera el ZIP de Netlify
+│   └── netlify.toml, robots.txt, _headers, LEEME.txt
+└── no-escogido/        ARCHIVO HISTÓRICO de la elección (dir-a y dir-c congeladas)
+    └── LEEME.md        qué es y cómo abrirlo
 ```
 
-No hay una segunda copia del prototipo: `design-demos/` es la única fuente y el ZIP se
-genera con `./make-netlify.sh`. El antiguo `deploy-cer/` se eliminó.
+## Historial breve
 
-## Cómo abrir los prototipos
+1. **Tres rondas descartadas** (one-pagers de arte, shells utilitarios, shells con
+   tipografía ajena): sin carácter o sin navegación real.
+2. **Ronda buena**: tres direcciones con Montserrat (la del sitio), movimiento vivo
+   controlado y selector multipantalla. Se presentaron y el dueño eligió: «Ha ganado
+   la B» (2026-11-26).
+3. **La B se extendió por lotes**: 6 pantallas iniciales → colonias y voluntariado
+   (lote 1) → socios y recursos (lote 2) → noticias con ficha, contacto, gracias y
+   404 (lote 3). El detalle, en `web/verification.md`.
 
-```bash
-python3 -m http.server 4400 --directory prototypes
-```
-
-Selector: `http://localhost:4400/design-demos/index.html`.
-
-Dentro de cada dirección:
-
-```
-dir-a/index.html?screen=portada
-dir-a/index.html?screen=listado
-dir-a/index.html?screen=ficha&c=lila
-dir-a/index.html?screen=adoptar
-dir-a/index.html?screen=nosotros
-dir-a/index.html?screen=donaciones
-```
-
-La barra flotante cambia de pantalla y de dirección; `←/→` y `1/2/3` también. `&shot=1`
-oculta la barra para capturas. Lo mismo en `dir-b/` y `dir-c/`.
-
-El sitio real (para mirar el estilo que hay que conservar): `pnpm dev` en `:4322`, base
-`/cer-molina-ser`.
-
-## Reglas que no se negocian
-
-- **No es una landing.** Seis pantallas: portada, listado de gatos, ficha, cómo adoptar,
-  sobre nosotros y donaciones.
-- **Selector, no páginas sueltas.** Un shell por dirección con `?screen=` y barra flotante.
-- **Sin marcos ni iframes.** El responsive se inspecciona directamente a 390/768/1440.
-- **Montserrat es la tipografía del cliente.** Única familia permitida, pesos 400–900.
-- **Navegación real en todas**: los 10 apartados del sitio más el pie.
-- **Mobile-first**: verificar a 390px antes que a 1440.
-- **Conservar el carácter del sitio actual** (crema, granate, dorado, tarjetas redondeadas)
-  y a la vez ganar claridad y vida.
-- **Nada inventado**: ni personas, ni testimonios, ni cifras. Los huecos de CER, señalados.
-
-Ver `PROMPT.md` para el encargo completo que se pega en la sesión nueva.
+Todo el material es real o está marcado «Pendiente de CER»: nada inventado.
+Comparar con el sitio actual: `pnpm dev` en `:4322`, base `/cer-molina-ser`.

@@ -53,7 +53,7 @@
       date: "2025-12-24",
       dateDisplay: "24 de diciembre de 2025",
       excerpt: "Buscamos mantas térmicas y materiales aislantes para proteger nuestras colonias felinas de las heladas nocturnas en Molina de Segura.",
-      cover: "../assets/web/blog-sample-img.webp",
+      cover: "assets/web/blog-sample-img.webp",
       coverAlt: "Gato atigrado tumbado sobre una tabla de madera, con una malla metálica desenfocada al fondo",
       coverProvisional: false,
       body: `<p>El frío extremo de este diciembre está poniendo en riesgo a los gatos más vulnerables de nuestras colonias. Desde <strong>CER Molina Segura</strong> lanzamos una petición urgente de ayuda.</p><h2>¿Qué necesitamos?</h2><ol><li><strong>Mantas y toallas:</strong> No importa que sean viejas, siempre que estén limpias.</li><li><strong>Cajas de porexpán:</strong> Ideales para fabricar refugios térmicos caseros.</li><li><strong>Alimento húmedo:</strong> Ayuda a los gatos a mantener mejor su temperatura corporal.</li></ol><p>Si quieres donar, puedes pasar por cualquiera de nuestros puntos de recogida oficiales.</p>`
@@ -65,7 +65,7 @@
       date: "2025-12-15",
       dateDisplay: "15 de diciembre de 2025",
       excerpt: "Gracias a los socios, hemos transformado el refugio con nuevas estructuras verticales para mejorar el bienestar emocional de los gatos.",
-      cover: "../assets/casa-photo/bruma.webp",
+      cover: "assets/casa-photo/bruma.webp",
       coverAlt: "Portada provisional: retrato de Bruma, ya en casa",
       coverProvisional: true,
       body: `<p>La verticalidad es clave para un gato. Estamos felices de anunciar que nuestra zona de tránsito ya cuenta con puentes colgantes y rascadores de techo. ¡Los resultados se notan! Gatos que antes eran tímidos ahora exploran con confianza.</p>`
@@ -77,7 +77,7 @@
       date: "2025-12-08",
       dateDisplay: "8 de diciembre de 2025",
       excerpt: "Nunca habíamos tenido un mes con tanta generosidad. Familias de toda la región han abierto sus puertas a nuestros veteranos.",
-      cover: "../assets/casa-photo/abigail.webp",
+      cover: "assets/casa-photo/abigail.webp",
       coverAlt: "Portada provisional: retrato de Abigail, ya en casa",
       coverProvisional: true,
       body: `<p>No hay nada más gratificante que ver a un gato «invisible» (aquellos que llevan años con nosotros) salir por la puerta camino a su sofá. Queremos agradecer a las familias por elegir la adopción responsable.</p>`
@@ -89,7 +89,7 @@
       date: "2025-12-01",
       dateDisplay: "1 de diciembre de 2025",
       excerpt: "Analizamos los últimos cambios en la ordenanza de Molina de Segura respecto a la protección de los gatos comunitarios.",
-      cover: "../assets/casa-photo/cosmo.webp",
+      cover: "assets/casa-photo/cosmo.webp",
       coverAlt: "Portada provisional: retrato de Cosmo, ya en casa",
       coverProvisional: true,
       body: `<p>Es oficial. La alimentación de colonias registradas ahora tiene protección legal reforzada. Esto significa que cualquier acto de hostilidad hacia los alimentadores autorizados puede ser sancionado. Seguiremos trabajando con el Ayuntamiento para mejorar la convivencia.</p>`
@@ -203,7 +203,7 @@
       <a class="cat-card" href="${href}" data-screen-link="ficha" data-cat="${cat.slug}" data-reveal>
         <div class="cat-media">
           ${special}
-          <img src="../assets/cats-photo/${cat.slug}.webp" alt="Retrato de ${cat.name}, ${gender} en adopción" width="520" height="520" loading="lazy" decoding="async">
+          <img src="assets/cats-photo/${cat.slug}.webp" alt="Retrato de ${cat.name}, ${gender} en adopción" width="520" height="520" loading="lazy" decoding="async">
         </div>
         <div class="cat-body">
           <h2 class="cat-name"><span>${cat.name}</span><span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></h2>
@@ -216,7 +216,7 @@
   function adoptedItem(cat) {
     return `
       <div class="adopted-item" data-reveal>
-        <span class="adopted-face"><img src="../assets/casa-photo/${cat.slug}.webp" alt="Retrato de ${cat.name}, ya en casa" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="adopted-face"><img src="assets/casa-photo/${cat.slug}.webp" alt="Retrato de ${cat.name}, ya en casa" width="480" height="480" loading="lazy" decoding="async"></span>
         <span class="adopted-name">${cat.name}</span>
         <small>Ya en casa</small>
       </div>`;
@@ -282,7 +282,7 @@
     $("#fact-age").textContent = cat.age;
 
     const image = $("#ficha-img");
-    image.src = `../assets/cats-photo/${cat.slug}.webp`;
+    image.src = `assets/cats-photo/${cat.slug}.webp`;
     image.alt = `Retrato de ${cat.name}, ${gender} en adopción`;
 
     const note = $("#ficha-note");

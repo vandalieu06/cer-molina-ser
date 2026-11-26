@@ -21,8 +21,9 @@
 | B · Casa de acogida | `dir-b/index.html` | `?screen=portada` | `?screen=listado` | `?screen=ficha&c=wanda` | `?screen=adoptar` | `?screen=nosotros` | `?screen=donaciones` |
 | C · Cartel de colonia | `dir-c/index.html` | `?screen=portada` | `?screen=listado` | `?screen=ficha&c=tarzan` | `?screen=adoptar` | `?screen=nosotros` | `?screen=donaciones` |
 
-Selector de entrada: `index.html`. Tarjetas de las seis candidatas: `directions.md`.
-Miniaturas: `thumbs.html`. Capturas: `captures/`.
+Selector de entrada: `../no-escogido/index.html`. Tarjetas de las seis candidatas:
+`../no-escogido/directions.md`. Miniaturas: `../no-escogido/thumbs.html`. Capturas:
+`captures/` (las de A y C, en `../no-escogido/captures/`).
 
 Cada dirección es un shell con cuatro pantallas y una barra flotante (dirección + pantalla,
 `←/→`, `1/2/3`, `&shot=1` para ocultar la barra en capturas).
@@ -31,7 +32,8 @@ Cada dirección es un shell con cuatro pantallas y una barra flotante (direcció
 
 Elección registrada el 2026-11-26. Las pantallas nuevas son iteraciones dentro de la
 dirección ya elegida: exentas del gate de tres direcciones (misma dirección, mismo
-proyecto). Las direcciones A y C quedan congeladas como histórico de la elección.
+proyecto). Las direcciones A y C quedan congeladas como histórico de la elección en
+`../no-escogido/` (con su LEEME).
 
 Cuando el prototipo completo esté aprobado por CER, se abre la spec SDD en
 `specs/<version>/` y se implementa en `src/`. Este prototipo es desechable y no

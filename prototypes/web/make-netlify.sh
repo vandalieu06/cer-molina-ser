@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Genera el ZIP que se sube a Netlify desde la única base (design-demos).
-# Incluye solo lo que se publica: no capturas, docs, scripts ni assets de origen.
+# Genera el ZIP que se sube a Netlify desde la única base (web/).
+# El ZIP abre directamente en el shell del prototipo.
+# Incluye solo lo que se publica: no capturas, docs ni scripts.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -9,7 +10,8 @@ rm -f "$ZIP"
 
 zip -r "$ZIP" \
   index.html \
-  dir-a dir-b dir-c \
+  style.css \
+  app.js \
   assets/fonts assets/cats-photo assets/casa-photo assets/web assets/logo.webp \
   netlify.toml robots.txt _headers LEEME.txt \
   -x "*.DS_Store" >/tmp/cer-netlify-zip.log

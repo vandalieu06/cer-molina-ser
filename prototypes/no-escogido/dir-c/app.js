@@ -264,7 +264,7 @@
     var alt = cat.name + ", " + sexWord(cat) + " en adopción";
     return '<a class="cat-card" data-route="ficha" data-c="' + cat.slug + '" href="' + fichaUrl(cat.slug) + '">' +
       '<span class="cat-photo">' +
-        '<img src="../assets/cats-photo/' + cat.slug + '.webp" alt="' + esc(alt) + '" width="520" height="520" loading="lazy" decoding="async">' +
+        '<img src="../../web/assets/cats-photo/' + cat.slug + '.webp" alt="' + esc(alt) + '" width="520" height="520" loading="lazy" decoding="async">' +
         '<span class="cat-no">' + pad2(index + 1) + '</span>' +
         (cat.note ? '<span class="cat-badge">Caso especial</span>' : "") +
       "</span>" +
@@ -426,7 +426,7 @@
       '<div class="ficha-grid">' +
         '<figure class="ficha-photo">' +
           '<div class="frame">' +
-            '<img src="../assets/cats-photo/' + cat.slug + '.webp" alt="Retrato de ' + esc(cat.name) + ", " + sexWord(cat) + ' en adopción" width="520" height="520">' +
+            '<img src="../../web/assets/cats-photo/' + cat.slug + '.webp" alt="Retrato de ' + esc(cat.name) + ", " + sexWord(cat) + ' en adopción" width="520" height="520">' +
             '<span class="tape">En adopción</span>' +
             '<span class="frame-no">' + num + "</span>" +
           "</div>" +

@@ -28,8 +28,10 @@ pnpm-debug.log*
 skills-lock.json
 
 # prototipo: artefactos regenerables (shoot.sh / make-netlify.sh)
-prototypes/design-demos/captures/
+prototypes/web/captures/
+prototypes/no-escogido/captures/
 prototypes/cer-molina-segura-prototipo-netlify.zip
 
 # tooling de agentes dentro del prototipo
-prototypes/design-demos/.claude/
+prototypes/web/.claude/
+prototypes/web/.agents/

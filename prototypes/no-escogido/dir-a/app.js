@@ -62,7 +62,7 @@
     for (var i = 0; i < CATS.length; i++) if (CATS[i].slug === slug) return CATS[i];
     return null;
   }
-  function catPhoto(slug) { return "../assets/cats-photo/" + slug + ".webp"; }
+  function catPhoto(slug) { return "../../web/assets/cats-photo/" + slug + ".webp"; }
 
   /* ---------- URL y estado ---------- */
   function readParams(params) {

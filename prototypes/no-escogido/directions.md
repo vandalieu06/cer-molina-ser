@@ -63,7 +63,7 @@ se dibujan como miniatura de 520 × 330 en `thumbs.html` antes de elegir tres.
 
 - **Lógica y fuente**: webs de adopción reales, verificadas y capturadas: Woodgreen (foto a
   sangre + tarjeta superpuesta) y Dogs Trust (bloque de color partido, titular enorme, CTA
-  tipo píldora). Capturas en `captures/refs/woodgreen.png` y `captures/refs/dogstrust.png`.
+  tipo píldora). Capturas en `captures/refs/woodgreen.png` y `captures/refs/dogstrust.png` (dentro de esta misma carpeta).
 - **Qué se toma**: la foto manda; una tarjeta de texto de 24–28 px de radio se superpone a la
   foto en escritorio y baja debajo en móvil; el CTA de adopción queda siempre a mano (barra
   inferior flotante en móvil); el listado usa tarjetas de foto grande, no miniaturas.
