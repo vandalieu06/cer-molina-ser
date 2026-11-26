@@ -42,7 +42,9 @@
   const FEATURED = ["blas", "lila", "salem", "wanda"];
 
   /* Entradas reales del blog (src/content/blog), publicadas hoy en la web actual
-     con la misma imagen de muestra y pendientes de confirmación por CER. */
+     con la misma imagen de muestra y pendientes de confirmación por CER. Las
+     carátulas 2-4 son provisionales (fotos reales del repo, etiquetadas); la 1
+     es la imagen publicada de la entrada. */
   const POSTS = [
     {
       slug: "campana-invierno",
@@ -51,6 +53,9 @@
       date: "2025-12-24",
       dateDisplay: "24 de diciembre de 2025",
       excerpt: "Buscamos mantas térmicas y materiales aislantes para proteger nuestras colonias felinas de las heladas nocturnas en Molina de Segura.",
+      cover: "../assets/web/blog-sample-img.webp",
+      coverAlt: "Gato atigrado tumbado sobre una tabla de madera, con una malla metálica desenfocada al fondo",
+      coverProvisional: false,
       body: `<p>El frío extremo de este diciembre está poniendo en riesgo a los gatos más vulnerables de nuestras colonias. Desde <strong>CER Molina Segura</strong> lanzamos una petición urgente de ayuda.</p><h2>¿Qué necesitamos?</h2><ol><li><strong>Mantas y toallas:</strong> No importa que sean viejas, siempre que estén limpias.</li><li><strong>Cajas de porexpán:</strong> Ideales para fabricar refugios térmicos caseros.</li><li><strong>Alimento húmedo:</strong> Ayuda a los gatos a mantener mejor su temperatura corporal.</li></ol><p>Si quieres donar, puedes pasar por cualquiera de nuestros puntos de recogida oficiales.</p>`
     },
     {
@@ -60,6 +65,9 @@
       date: "2025-12-15",
       dateDisplay: "15 de diciembre de 2025",
       excerpt: "Gracias a los socios, hemos transformado el refugio con nuevas estructuras verticales para mejorar el bienestar emocional de los gatos.",
+      cover: "../assets/casa-photo/bruma.webp",
+      coverAlt: "Portada provisional: retrato de Bruma, ya en casa",
+      coverProvisional: true,
       body: `<p>La verticalidad es clave para un gato. Estamos felices de anunciar que nuestra zona de tránsito ya cuenta con puentes colgantes y rascadores de techo. ¡Los resultados se notan! Gatos que antes eran tímidos ahora exploran con confianza.</p>`
     },
     {
@@ -69,6 +77,9 @@
       date: "2025-12-08",
       dateDisplay: "8 de diciembre de 2025",
       excerpt: "Nunca habíamos tenido un mes con tanta generosidad. Familias de toda la región han abierto sus puertas a nuestros veteranos.",
+      cover: "../assets/casa-photo/abigail.webp",
+      coverAlt: "Portada provisional: retrato de Abigail, ya en casa",
+      coverProvisional: true,
       body: `<p>No hay nada más gratificante que ver a un gato «invisible» (aquellos que llevan años con nosotros) salir por la puerta camino a su sofá. Queremos agradecer a las familias por elegir la adopción responsable.</p>`
     },
     {
@@ -78,6 +89,9 @@
       date: "2025-12-01",
       dateDisplay: "1 de diciembre de 2025",
       excerpt: "Analizamos los últimos cambios en la ordenanza de Molina de Segura respecto a la protección de los gatos comunitarios.",
+      cover: "../assets/casa-photo/cosmo.webp",
+      coverAlt: "Portada provisional: retrato de Cosmo, ya en casa",
+      coverProvisional: true,
       body: `<p>Es oficial. La alimentación de colonias registradas ahora tiene protección legal reforzada. Esto significa que cualquier acto de hostilidad hacia los alimentadores autorizados puede ser sancionado. Seguiremos trabajando con el Ayuntamiento para mejorar la convivencia.</p>`
     }
   ];
@@ -208,28 +222,36 @@
       </div>`;
   }
 
-  function newsCard(post) {
+  function newsSlide(post) {
     const query = new URLSearchParams();
     query.set("screen", "noticia");
     query.set("n", post.slug);
     if (state.shot) query.set("shot", "1");
     const href = `?${query.toString().replace(/&/g, "&amp;")}`;
+    const coverTag = post.coverProvisional
+      ? `<span class="news-cover-tag"><span class="pending-tag">Portada provisional</span></span>`
+      : "";
     return `
-      <a class="news-card" href="${href}" data-screen-link="noticia" data-post="${post.slug}" data-reveal>
-        <span class="news-top"><span class="news-tag">${post.tag}</span><span class="news-date">${post.dateDisplay}</span></span>
-        <h2 class="news-title">${post.title}</h2>
-        <p class="news-excerpt">${post.excerpt}</p>
-        <span class="news-foot">
-          <span class="pending-tag">Por confirmar</span>
-          <span class="news-more">Leer noticia completa <span aria-hidden="true">→</span></span>
-        </span>
+      <a class="news-slide" href="${href}" data-screen-link="noticia" data-post="${post.slug}" data-reveal>
+        <figure class="news-cover">
+          <img src="${post.cover}" alt="${post.coverAlt}" width="520" height="347" loading="lazy" decoding="async">
+          ${coverTag}
+        </figure>
+        <div class="news-body">
+          <span class="news-top"><span class="news-tag">${post.tag}</span><span class="news-date">${post.dateDisplay}</span></span>
+          <h2 class="news-title">${post.title}</h2>
+          <span class="news-foot">
+            <span class="pending-tag">Por confirmar</span>
+            <span class="news-more">Leer noticia completa <span aria-hidden="true">→</span></span>
+          </span>
+        </div>
       </a>`;
   }
 
   function renderLists() {
     featuredRail.innerHTML = FEATURED.map(getCat).filter(Boolean).map(catCard).join("");
     catGrid.innerHTML = CATS.map(catCard).join("");
-    if (newsGrid) newsGrid.innerHTML = POSTS.map(newsCard).join("");
+    if (newsGrid) newsGrid.innerHTML = POSTS.map(newsSlide).join("");
     adoptedRails.forEach((rail) => {
       rail.innerHTML = ADOPTED.map(adoptedItem).join("");
     });
@@ -289,6 +311,12 @@
     $("#noticia-tag").textContent = post.tag;
     $("#noticia-date").textContent = post.dateDisplay;
     $("#noticia-excerpt").textContent = post.excerpt;
+    const img = $("#noticia-img");
+    img.src = post.cover;
+    img.alt = post.coverAlt;
+    $("#noticia-caption").textContent = post.coverProvisional
+      ? "Portada provisional pendiente de CER."
+      : "Imagen de muestra: la web actual usa esta misma foto en las cuatro entradas.";
     $("#noticia-body").innerHTML = post.body;
     $("#noticia-notice").hidden = !state.invalidPost;
 
@@ -299,9 +327,10 @@
   function renderOtherNews() {
     if (!otherNews) return;
     const others = POSTS.filter((post) => post.slug !== state.post);
-    otherNews.innerHTML = others.map(newsCard).join("");
+    otherNews.innerHTML = others.map(newsSlide).join("");
     setStagger(otherNews);
     observeReveals(otherNews);
+    syncNewsRails();
   }
 
   /* ── filtros ───────────────────────────────────────────────── */
@@ -886,7 +915,7 @@
       return;
     }
 
-    const inRail = target instanceof Element && Boolean(target.closest("[data-adopted-rail]"));
+    const inRail = target instanceof Element && Boolean(target.closest("[data-adopted-rail],[data-news-rail]"));
     if (typing || inRail || event.altKey || event.ctrlKey || event.metaKey) return;
 
     const index = SCREENS.indexOf(state.screen);
@@ -1020,6 +1049,50 @@
     });
   }
 
+  /* ── raíles de noticias (slider) ─────────────────────────────── */
+  function syncNewsRails() {
+    $$("[data-news-rail]").forEach((rail) => {
+      const scope = rail.closest("section") || document;
+      const prev = scope.querySelector("[data-rail-prev]");
+      const next = scope.querySelector("[data-rail-next]");
+      const origin = parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+      const max = rail.scrollWidth - rail.clientWidth;
+      if (prev) prev.disabled = rail.scrollLeft <= origin + 4;
+      if (next) next.disabled = rail.scrollLeft >= max - 4;
+    });
+  }
+
+  function wireNewsRails() {
+    $$("[data-news-rail]").forEach((rail) => {
+      const scope = rail.closest("section") || document;
+      const prev = scope.querySelector("[data-rail-prev]");
+      const next = scope.querySelector("[data-rail-next]");
+      const origin = () => parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+
+      const step = () => {
+        const slide = rail.querySelector(".news-slide");
+        return slide ? slide.getBoundingClientRect().width + 14 : rail.clientWidth * 0.8;
+      };
+      const go = (direction) => {
+        const start = origin();
+        const max = Math.max(start, rail.scrollWidth - rail.clientWidth);
+        const target = Math.max(start, Math.min(max, rail.scrollLeft + direction * step()));
+        rail.scrollTo({ left: target, behavior: prefersReduced() ? "auto" : "smooth" });
+      };
+      if (prev) prev.addEventListener("click", () => go(-1));
+      if (next) next.addEventListener("click", () => go(1));
+      let railFrame = 0;
+      rail.addEventListener("scroll", () => {
+        if (railFrame) return;
+        railFrame = requestAnimationFrame(() => {
+          railFrame = 0;
+          syncNewsRails();
+        });
+      });
+    });
+    window.addEventListener("resize", syncNewsRails);
+  }
+
   /* ── formulario de contacto (demostración) ──────────────────── */
   const contactForm = $("#contact-form");
   const contactDone = $("#contact-form-done");
@@ -1064,6 +1137,8 @@
     renderLists();
     if (state.screen === "ficha") renderFicha();
     if (state.screen === "noticia") renderNoticia();
+    wireNewsRails();
+    syncNewsRails();
 
     if (searchInput) searchInput.value = state.q;
     syncFilterButtonStates();

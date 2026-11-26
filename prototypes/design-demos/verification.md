@@ -578,3 +578,45 @@ ganaría con un velo aún más ligero).
 
 - `design_lint.py` sigue sin Playwright en este entorno: sustituido por las capturas
   y las comprobaciones de agent-browser, como en las rondas anteriores.
+
+Decimosexta pasada (2026-11-26): revisión del dueño del lote 3, el listado pasa a slider
+
+El dueño aprueba las pantallas del lote 3 salvo el listado de noticias: en escritorio
+la rejilla 2×2 «muestra todo de golpe», no aprovecha el ancho y no planifica qué pasa
+cuando haya muchas entradas; las «Otras entradas» de la ficha tampoco le gustan. Su
+propuesta: «un slider con el título y la carátula… que vayas moviéndote para ver las
+nuevas noticias».
+
+- **Slider de noticias**: la rejilla pasa a un raíl horizontal con scroll-snap que
+  sigue siendo raíl en escritorio (tarjetas de 400 px, tres completas y la cuarta
+  asomando 118 px a 1440). Cada tarjeta lleva **carátula 3:2**, chip de categoría,
+  fecha, título y pie con «Por confirmar» + «Leer noticia completa». Flechas ‹ ›
+  junto al titular: botones reales con estado deshabilitado en los extremos (el raíl
+  «descansa» en el punto de snap del relleno, 20/32/48 px según ancho, el mismo
+  comportamiento que los raíles de gatos; la máquina de estados usa ese origen).
+  Teclado: foco en el raíl y las flechas lo desplazan sin cambiar de pantalla
+  (guarda ampliada a `[data-news-rail]`).
+- **Carátulas honestas**: la web real comparte una única imagen de muestra entre las
+  cuatro entradas. La 1ª tarjeta usa esa portada publicada; las otras tres usan
+  fotos reales del repositorio (Bruma, Abigail, Cosmo) con píldora visible «Portada
+  provisional». La ficha muestra la carátula de su entrada con el pie correspondiente
+  («Imagen de muestra…» o «Portada provisional pendiente de CER.»).
+- **Paginado planificado**: nota visible en la sección: la web real paginará el
+  listado a partir de diez entradas; hoy son cuatro y el raíl desliza con cualquier
+  número.
+- **«Otras entradas»** en la ficha: mismo raíl con las tres restantes, flechas
+  propias y el artículo a 780 px alineado con el origen del raíl.
+
+- Verificado: `./verify.sh` 81/81 vistas a 390/768/1440 con 0 scroll y 1 h1; axe 0
+  violaciones en noticias y noticia (el «incomplete» de siempre en la flecha
+  decorativa); clics ‹ › y estados deshabilitados en los dos raíles y a los tres
+  anchos, con `scrollTo` absoluto acotado (el `scrollBy` suave acumulaba deriva y el
+  «anterior» no aterrizaba); clic en la 2ª tarjeta → ficha del «Gaticat» con su
+  carátula provisional y pie correcto. QA visual del visor: el raíl llena el ancho,
+  carátulas bien recortadas, etiquetas legibles, «listo para presentar» con una
+  mejora pedida (más asomo de la 4ª tarjeta en escritorio) aplicada: tarjeta de 420
+  a 400 px, asomo medido de 118 px. Su nota sobre una «franja roja» en el borde de
+  algunas carátulas es contenido de las propias fotos al recortar 3:2, no CSS. La
+  columna derecha del artículo de la ficha queda aireada por diseño (columna de
+  lectura alineada con el origen del raíl); anotado por si el dueño prefiere
+  centrarla. CSS `?v=20261126-18`, JS `?v=20261126-7`.
