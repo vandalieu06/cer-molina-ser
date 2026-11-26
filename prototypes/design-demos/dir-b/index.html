@@ -8,8 +8,8 @@
 <link rel="icon" href="../assets/logo.webp">
 <link rel="preload" href="../assets/fonts/montserrat-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/montserrat-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261126-3">
-<script src="app.js?v=20261126-1" defer></script>
+<link rel="stylesheet" href="style.css?v=20261126-4">
+<script src="app.js?v=20261126-2" defer></script>
 <noscript><style>body.booting .screen{visibility:visible!important}[data-reveal]{opacity:1!important;transform:none!important}.screen[hidden]{display:none!important}</style></noscript>
 </head>
 <body class="booting">
@@ -193,7 +193,7 @@
           <h2 id="adopted-title">Diez ya duermen en casa.</h2>
           <p>Estos diez gatos pasaron por CER y hoy viven con una familia. Sus retratos se quedan aquí: son la razón de todo lo demás.</p>
         </div>
-        <div class="adopted-rail" data-adopted-rail data-stagger></div>
+        <div class="adopted-rail" data-adopted-rail data-stagger tabindex="0" role="region" aria-label="Gatos ya en casa, lista desplazable"></div>
       </div>
     </section>
 
@@ -547,18 +547,25 @@
           <h2 id="adopted-title-2">Diez ya duermen en casa.</h2>
           <p>Diez gatos que pasaron por CER y hoy tienen familia. No hay mejor forma de explicar para qué sirve una adopción.</p>
         </div>
-        <div class="adopted-rail" data-adopted-rail data-stagger></div>
+        <div class="adopted-rail" data-adopted-rail data-stagger tabindex="0" role="region" aria-label="Gatos ya en casa, lista desplazable"></div>
       </div>
     </section>
 
     <section class="form-cta">
       <div class="wrap">
         <div class="form-card" data-reveal>
-          <p class="eyebrow">Empieza aquí</p>
-          <h2>La solicitud es el primer paso.</h2>
-          <p>Rellena el formulario de CER. La solicitud abre una conversación para encontrar el encaje correcto entre el gato y tu casa.</p>
-          <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSdki74okfXOeDqiX-YLepdKr16wm3xGk-8C0uN4wyFbni9ymQ/viewform" target="_blank" rel="noopener">Ir al formulario de adopción <span aria-hidden="true">→</span></a>
-          <p class="form-note form-note-dark">Se abre en Google Forms, en una pestaña nueva.</p>
+          <figure class="form-photo">
+            <img src="../assets/cats-photo/lila.webp" alt="Retrato de Lila, gata en adopción" width="520" height="520" loading="lazy" decoding="async">
+            <figcaption class="hero-tag"><span>Caso especial</span><strong>Lila</strong></figcaption>
+            <a class="photo-link" href="?screen=ficha&amp;c=lila" data-screen-link="ficha" data-cat="lila" aria-label="Ver la ficha de Lila, gata en adopción"></a>
+          </figure>
+          <div class="form-body">
+            <p class="eyebrow">Empieza aquí</p>
+            <h2>La solicitud es el primer paso.</h2>
+            <p>Rellena el formulario de CER. La solicitud abre una conversación para encontrar el encaje correcto entre el gato y tu casa.</p>
+            <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSdki74okfXOeDqiX-YLepdKr16wm3xGk-8C0uN4wyFbni9ymQ/viewform" target="_blank" rel="noopener">Ir al formulario de adopción <span aria-hidden="true">→</span></a>
+            <p class="form-note form-note-dark">Se abre en Google Forms, en una pestaña nueva.</p>
+          </div>
         </div>
       </div>
     </section>

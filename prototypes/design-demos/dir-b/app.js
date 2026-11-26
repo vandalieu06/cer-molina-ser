@@ -715,7 +715,8 @@
       return;
     }
 
-    if (typing || event.altKey || event.ctrlKey || event.metaKey) return;
+    const inRail = target instanceof Element && Boolean(target.closest("[data-adopted-rail]"));
+    if (typing || inRail || event.altKey || event.ctrlKey || event.metaKey) return;
 
     const index = SCREENS.indexOf(state.screen);
 

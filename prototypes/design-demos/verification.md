@@ -205,3 +205,24 @@ formulario empalmaba con la banda oscura «Ya en casa» (hueco medido de **0 px*
 `padding:64px 0` y `88px 0` desde 900 px, simétrico como el resto de bandas de cierre.
 Verificado: hueco de 64/64/88 px a 390/768/1440, 0 scroll horizontal, 1 h1, CSS
 `?v=20261126-2`. Capturas de `adoptar` regeneradas.
+
+Segunda pasada (opción B del dueño y auditoría visual con GLM-5.3-Flash sobre su
+captura del portapapeles):
+
+- La tarjeta del formulario pasa a retícula con **foto real de Lila** (caso especial:
+  enlaza a su ficha con `data-cat="lila"`), igual que el cierre de donaciones; el
+  círculo decorativo desaparece porque la foto ocupa el vacío que rellenaba.
+  Verificado: apilada en móvil (foto arriba, texto debajo) y a 1440 foto 509 px /
+  cuerpo 675 px; el clic lleva a la ficha de Lila con su formulario real; axe sobre la
+  pantalla: 0 violaciones, 3 «incomplete» revisados a mano (chip dorado y flecha,
+  ≈ 7.6:1 sobre dorado).
+- Violación latente de la ronda 1 detectada al auditar a fondo: `.adopted-rail`
+  (portada y «Cómo adoptar») era desplazable pero no accesible por teclado
+  (`scrollable-region-focusable`). Ahora lleva `tabindex="0"`, `role="region"` y
+  `aria-label`, y una guarda en `app.js` deja que las flechas desplacen el raíl sin
+  cambiar de pantalla (medido: scrollLeft 80 con la pantalla quietas).
+- Micro-notas de 10.5 a 11.5 px tras la revisión visual (contraste medido 8:1).
+- La captura más reciente de `~/Imágenes/Screenshots` resultó ser de otra aplicación
+  («Visitas»); la del portapapeles sí era del prototipo y sus tres hallazgos ya están
+  cubiertos por esta misma pasada.
+- La instrucción de delegar imágenes a un modelo visor queda en `AGENTS.md`.

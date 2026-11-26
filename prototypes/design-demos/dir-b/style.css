@@ -791,18 +791,25 @@ details[open] .plus::before,details[open] .plus::after{background:var(--gold-lig
 @media(min-width:900px){.form-cta{padding:88px 0}}
 .form-card{
   position:relative;overflow:hidden;
-  padding:32px 24px;
   border-radius:32px;background:var(--deep);color:var(--cream);
 }
-.form-card::after{
-  content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
-  border:1px solid rgba(240,227,176,.18);border-radius:50%;pointer-events:none;
+.form-photo{position:relative;margin:0;overflow:hidden;background:#3a0a0a}
+.form-photo img{
+  width:100%;height:100%;min-height:240px;max-height:320px;
+  object-fit:cover;object-position:50% 40%;
+  filter:saturate(.92);transform:scale(1.01);transition:transform .8s var(--ease);
 }
+.form-card:hover .form-photo img{transform:scale(1.045)}
+.form-body{padding:32px 24px}
 .form-card .eyebrow{color:var(--gold-light)}
 .form-card .eyebrow::before{background:var(--gold)}
 .form-card h2{color:var(--cream);max-width:16ch;font-size:clamp(1.9rem,3.4vw,2.7rem)}
-.form-card > p:not(.eyebrow):not(.form-note){margin:12px 0 22px;max-width:48ch;font-size:15.5px;line-height:1.65;color:rgba(249,247,242,.82)}
-@media(min-width:800px){.form-card{padding:48px 46px}}
+.form-body > p:not(.eyebrow):not(.form-note){margin:12px 0 22px;max-width:48ch;font-size:15.5px;line-height:1.65;color:rgba(249,247,242,.82)}
+@media(min-width:800px){
+  .form-card{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+  .form-photo img{min-height:100%;max-height:none;aspect-ratio:1}
+  .form-body{padding:48px 46px}
+}
 
 /* ── sobre nosotros · donaciones ─────────────────────────────── */
 .accent{color:var(--maroon)}
