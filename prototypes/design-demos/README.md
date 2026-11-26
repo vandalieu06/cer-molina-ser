@@ -4,8 +4,8 @@ Tres direcciones de interfaz para las pantallas del sitio. La **dirección B · 
 acogida** fue la elegida (2026-11-26, «Ha ganado la B») y se está completando por lotes
 hasta cubrir todo el menú; A y C quedan congeladas con sus seis pantallas como histórico
 de la elección. Cada dirección es **un shell** con sus pantallas, su `style.css` y su
-`app.js`. En B, las pantallas se cambian con un selector flotante de desarrollo en la
-esquina superior derecha, oculto en las capturas.
+`app.js`. En B, las pantallas se cambian con un selector flotante de desarrollo abajo
+al centro, como la barra antigua, oculto en las capturas.
 
 **No es una landing** y no son páginas sueltas: es un selector multipantalla.
 

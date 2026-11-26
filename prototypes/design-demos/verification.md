@@ -251,3 +251,20 @@ Tercera pasada (2026-11-26, misma rama):
   1200 px, y bajo el header (top 84) en móvil y tablet. Verificado a 390/768/1024/1440
   contra menú, marca, filtros y chips dorados: ningún control interactivo cubierto y sin
   scroll horizontal; solo roces de relleno vacío en dos anchos. Oculto con `&shot=1`.
+
+Cuarta pasada (2026-11-26, misma rama):
+
+- Tarjetas del equipo rediseñadas a petición del dueño (el icono de persona «no se veía
+  correcto»): cada área pasa a **icono relevante** (cuenco, furgoneta, corazón, casa,
+  carnet, redes, calendario, documento y libro, el círculo dorado de «Qué hace CER»)
+  más una línea real de descripción del sitio, y fuera las 10 pílderas «Pendiente»
+  repetidas: la frase del texto ya lo marca una sola vez. Borde sólido y hover como el
+  resto de tarjetas de B. Verificado: 2/3/5 columnas a 390/768/1440, 0 scroll, axe 0
+  violaciones.
+- El selector baja **abajo al centro** (decisión del dueño con mi conformidad: arriba
+  rozaba header y chips). Al sacarlo del header se descubre que el `backdrop-filter`
+  del header crea un contenedor de posicionamiento y el `fixed` quedaba pegado arriba:
+  se mueve al final del `<body>`, como la barra antigua. Reserva estática de 58 px
+  (`--proto-h` por debajo de 900 px) para que la barra de adopción móvil nunca la
+  toque: medido con ambas visibles, 6 px de aire. Select, flechas, `&shot=1`, consola
+  limpia y 60 vistas verificadas de nuevo.
