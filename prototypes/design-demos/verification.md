@@ -326,3 +326,24 @@ patrón de «Qué hace CER», con la descripción completa verbatim del sitio de
 Verificado a 390/768/1440: 5 tarjetas, 5 iconos, 0 números restantes, 0 scroll, 1 h1,
 axe 0 violaciones y 0 incomplete; capturas de `voluntariado` regeneradas. Pendiente de
 decisión del dueño: «En qué se usa» de donaciones sigue con numeración 01-05.
+
+Décima pasada (2026-11-26): tanda de donaciones y equipo en móvil
+
+- **Equipo en móvil**: los roles se cortaban por letras («Coordina ción») por el
+  `overflow-wrap:break-word` con columna de texto estrecha. Las tarjetas pasan a
+  mini-tarjeta apilada: foto de 56 px centrada arriba, rol centrado debajo, corte solo
+  por palabras. Confirmado por el visor en la captura final.
+- **don-uses** («En qué se usa»): números 01-05 fuera; **iconos relevantes** (tijeras
+  para esterilizaciones, cuenco, píldora, caja de material, megáfono), el lenguaje de
+  «Qué hace CER». Resuelve la decisión pendiente de la novena pasada.
+- **don-trust**: los dos paneles gemelos semivacíos con tres avisos «pendiente»
+  repartidos pasan a **un único panel centrado** («Cada campaña se informa.») con la
+  lista Memoria · Cuentas · Calendario y una línea de cierre; la FAQ deja de
+  duplicar la memoria y remite a la sección de transparencia. Veredicto del visor:
+  correcto y equilibrado en 390 y 1440.
+- **Logo del pie**: tenía `mix-blend-mode:multiply` que fundía su chip crema con el
+  granate y lo hacía invisible (oscuro sobre oscuro). Ahora **disco blanco** (la
+  «capa blanca» pedida por el dueño) sin blend. El separador «Donaciones · Escríbenos»
+  del bloque legal pasa a un span centrado entre los dos enlaces.
+- Verificado en cada cambio: 0 scroll, 1 h1, axe 0 violaciones; capturas de
+  `donaciones` y del equipo móvil regeneradas. CSS `?v=13`.
