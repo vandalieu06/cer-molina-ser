@@ -7,7 +7,7 @@
 
   const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdki74okfXOeDqiX-YLepdKr16wm3xGk-8C0uN4wyFbni9ymQ/viewform";
   const SOCIO_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfFOky4AW9BRVEC_NSYWCjLxVYj5qq0slXLZGSXK485q1FhIg/viewform?usp=header";
-  const SCREENS = ["portada", "listado", "ficha", "adoptar", "nosotros", "donaciones", "colonias", "voluntariado", "socios", "recursos"];
+  const SCREENS = ["portada", "listado", "ficha", "adoptar", "nosotros", "donaciones", "colonias", "voluntariado", "socios", "recursos", "noticias", "noticia", "contacto", "gracias", "404"];
 
   const CATS = [
     { slug: "blas", name: "Blas", sex: "m", age: "1 año", bucket: "joven", character: "Sociable y cariñoso", note: null },
@@ -40,6 +40,49 @@
   ];
 
   const FEATURED = ["blas", "lila", "salem", "wanda"];
+
+  /* Entradas reales del blog (src/content/blog), publicadas hoy en la web actual
+     con la misma imagen de muestra y pendientes de confirmación por CER. */
+  const POSTS = [
+    {
+      slug: "campana-invierno",
+      title: "Campaña de Invierno: Refugios que salvan vidas",
+      tag: "Campaña",
+      date: "2025-12-24",
+      dateDisplay: "24 de diciembre de 2025",
+      excerpt: "Buscamos mantas térmicas y materiales aislantes para proteger nuestras colonias felinas de las heladas nocturnas en Molina de Segura.",
+      body: `<p>El frío extremo de este diciembre está poniendo en riesgo a los gatos más vulnerables de nuestras colonias. Desde <strong>CER Molina Segura</strong> lanzamos una petición urgente de ayuda.</p><h2>¿Qué necesitamos?</h2><ol><li><strong>Mantas y toallas:</strong> No importa que sean viejas, siempre que estén limpias.</li><li><strong>Cajas de porexpán:</strong> Ideales para fabricar refugios térmicos caseros.</li><li><strong>Alimento húmedo:</strong> Ayuda a los gatos a mantener mejor su temperatura corporal.</li></ol><p>Si quieres donar, puedes pasar por cualquiera de nuestros puntos de recogida oficiales.</p>`
+    },
+    {
+      slug: "nueva-zona-juegos",
+      title: "Inauguramos el nuevo «Gaticat»: Espacio de socialización",
+      tag: "Éxito",
+      date: "2025-12-15",
+      dateDisplay: "15 de diciembre de 2025",
+      excerpt: "Gracias a los socios, hemos transformado el refugio con nuevas estructuras verticales para mejorar el bienestar emocional de los gatos.",
+      body: `<p>La verticalidad es clave para un gato. Estamos felices de anunciar que nuestra zona de tránsito ya cuenta con puentes colgantes y rascadores de techo. ¡Los resultados se notan! Gatos que antes eran tímidos ahora exploran con confianza.</p>`
+    },
+    {
+      slug: "record-adocpiones",
+      title: "Diciembre histórico: 15 gatos encuentran su hogar definitivo",
+      tag: "Adopción",
+      date: "2025-12-08",
+      dateDisplay: "8 de diciembre de 2025",
+      excerpt: "Nunca habíamos tenido un mes con tanta generosidad. Familias de toda la región han abierto sus puertas a nuestros veteranos.",
+      body: `<p>No hay nada más gratificante que ver a un gato «invisible» (aquellos que llevan años con nosotros) salir por la puerta camino a su sofá. Queremos agradecer a las familias por elegir la adopción responsable.</p>`
+    },
+    {
+      slug: "ley-benestiar",
+      title: "Nuevas normativas municipales: ¿Cómo afectan a las colonias?",
+      tag: "Legal",
+      date: "2025-12-01",
+      dateDisplay: "1 de diciembre de 2025",
+      excerpt: "Analizamos los últimos cambios en la ordenanza de Molina de Segura respecto a la protección de los gatos comunitarios.",
+      body: `<p>Es oficial. La alimentación de colonias registradas ahora tiene protección legal reforzada. Esto significa que cualquier acto de hostilidad hacia los alimentadores autorizados puede ser sancionado. Seguiremos trabajando con el Ayuntamiento para mejorar la convivencia.</p>`
+    }
+  ];
+
+  const getPost = (slug) => POSTS.find((post) => post.slug === slug) || null;
   const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -67,6 +110,8 @@
   const featuredRail = $("#featured-rail");
   const otherRail = $("#other-rail");
   const adoptedRails = $$("[data-adopted-rail]");
+  const newsGrid = $("#news-grid");
+  const otherNews = $("#other-news");
   const countNum = $("#result-count");
   const countLabel = $(".count-label");
   const resultsLive = $("#results-live");
@@ -80,16 +125,20 @@
   const validScreen = SCREENS.includes(params.get("screen")) ? params.get("screen") : "portada";
   const rawCat = params.get("c");
   const requestedCat = rawCat ? getCat(rawCat) : null;
+  const rawPost = params.get("n");
+  const requestedPost = rawPost ? getPost(rawPost) : null;
 
   const state = {
     screen: validScreen,
     visibleScreen: validScreen,
     cat: requestedCat ? requestedCat.slug : "blas",
+    post: requestedPost ? requestedPost.slug : "campana-invierno",
     sex: ["todos", "m", "h"].includes(params.get("sex")) ? params.get("sex") : "todos",
     age: ["todos", "joven", "adulto", "gatito"].includes(params.get("age")) ? params.get("age") : "todos",
     q: (params.get("q") || "").trim(),
     shot: params.get("shot") === "1",
-    invalidCat: validScreen === "ficha" && Boolean(rawCat) && !requestedCat
+    invalidCat: validScreen === "ficha" && Boolean(rawCat) && !requestedCat,
+    invalidPost: validScreen === "noticia" && Boolean(rawPost) && !requestedPost
   };
 
   let visibleScreen = state.visibleScreen;
@@ -104,6 +153,7 @@
     const query = new URLSearchParams();
     query.set("screen", screen);
     if (screen === "ficha") query.set("c", state.cat);
+    if (screen === "noticia") query.set("n", state.post);
     if (screen === "listado" && filters) {
       if (state.sex !== "todos") query.set("sex", state.sex);
       if (state.age !== "todos") query.set("age", state.age);
@@ -158,9 +208,28 @@
       </div>`;
   }
 
+  function newsCard(post) {
+    const query = new URLSearchParams();
+    query.set("screen", "noticia");
+    query.set("n", post.slug);
+    if (state.shot) query.set("shot", "1");
+    const href = `?${query.toString().replace(/&/g, "&amp;")}`;
+    return `
+      <a class="news-card" href="${href}" data-screen-link="noticia" data-post="${post.slug}" data-reveal>
+        <span class="news-top"><span class="news-tag">${post.tag}</span><span class="news-date">${post.dateDisplay}</span></span>
+        <h2 class="news-title">${post.title}</h2>
+        <p class="news-excerpt">${post.excerpt}</p>
+        <span class="news-foot">
+          <span class="pending-tag">Por confirmar</span>
+          <span class="news-more">Leer noticia completa <span aria-hidden="true">→</span></span>
+        </span>
+      </a>`;
+  }
+
   function renderLists() {
     featuredRail.innerHTML = FEATURED.map(getCat).filter(Boolean).map(catCard).join("");
     catGrid.innerHTML = CATS.map(catCard).join("");
+    if (newsGrid) newsGrid.innerHTML = POSTS.map(newsCard).join("");
     adoptedRails.forEach((rail) => {
       rail.innerHTML = ADOPTED.map(adoptedItem).join("");
     });
@@ -178,8 +247,7 @@
   }
 
   /* ── ficha ─────────────────────────────────────────────────── */
-  function renderFicha() {
-    const cat = getCat(state.cat) || getCat("blas");
+  function renderFicha() {    const cat = getCat(state.cat) || getCat("blas");
     state.cat = cat.slug;
 
     const isFemale = cat.sex === "h";
@@ -210,6 +278,30 @@
     renderOtherCats();
 
     document.title = `${cat.name} · CER Molina Segura`;
+  }
+
+  /* ── ficha de noticia ──────────────────────────────────────── */
+  function renderNoticia() {
+    const post = getPost(state.post) || POSTS[0];
+    state.post = post.slug;
+
+    $("#noticia-title").textContent = post.title;
+    $("#noticia-tag").textContent = post.tag;
+    $("#noticia-date").textContent = post.dateDisplay;
+    $("#noticia-excerpt").textContent = post.excerpt;
+    $("#noticia-body").innerHTML = post.body;
+    $("#noticia-notice").hidden = !state.invalidPost;
+
+    document.title = `${post.title} · CER Molina Segura`;
+    renderOtherNews();
+  }
+
+  function renderOtherNews() {
+    if (!otherNews) return;
+    const others = POSTS.filter((post) => post.slug !== state.post);
+    otherNews.innerHTML = others.map(newsCard).join("");
+    setStagger(otherNews);
+    observeReveals(otherNews);
   }
 
   /* ── filtros ───────────────────────────────────────────────── */
@@ -391,6 +483,55 @@
       return;
     }
 
+    if (state.screen === "noticias") {
+      adoptBarKicker.textContent = "Noticias";
+      adoptBarTitle.textContent = "Actualidad y campañas";
+      adoptBarBtn.textContent = "Contacto";
+      adoptBarBtn.href = `?${queryStringFor("contacto")}`;
+      adoptBarBtn.dataset.screenLink = "contacto";
+      return;
+    }
+
+    if (state.screen === "noticia") {
+      const post = getPost(state.post) || POSTS[0];
+      adoptBarKicker.textContent = "Noticias";
+      adoptBarTitle.textContent = post.tag;
+      adoptBarBtn.textContent = "Todas las noticias";
+      adoptBarBtn.href = `?${queryStringFor("noticias")}`;
+      adoptBarBtn.dataset.screenLink = "noticias";
+      return;
+    }
+
+    if (state.screen === "contacto") {
+      adoptBarKicker.textContent = "Contacto";
+      adoptBarTitle.textContent = "Escríbenos";
+      adoptBarBtn.textContent = "Abrir correo";
+      adoptBarBtn.href = "mailto:cermolinadesegura@gmail.com?subject=Consulta%20a%20CER%20Molina%20Segura";
+      adoptBarBtn.target = "_blank";
+      adoptBarBtn.rel = "noopener";
+      adoptBarBtn.dataset.external = "1";
+      adoptBarBtn.removeAttribute("data-screen-link");
+      return;
+    }
+
+    if (state.screen === "gracias") {
+      adoptBarKicker.textContent = "Gracias";
+      adoptBarTitle.textContent = "Mensaje recibido";
+      adoptBarBtn.textContent = "Volver al inicio";
+      adoptBarBtn.href = `?${queryStringFor("portada")}`;
+      adoptBarBtn.dataset.screenLink = "portada";
+      return;
+    }
+
+    if (state.screen === "404") {
+      adoptBarKicker.textContent = "Error 404";
+      adoptBarTitle.textContent = "Página no encontrada";
+      adoptBarBtn.textContent = "Volver al inicio";
+      adoptBarBtn.href = `?${queryStringFor("portada")}`;
+      adoptBarBtn.dataset.screenLink = "portada";
+      return;
+    }
+
     adoptBarKicker.textContent = "En adopción";
     adoptBarTitle.textContent = "14 gatos esperan";
     adoptBarBtn.textContent = "Ver los gatos";
@@ -516,7 +657,12 @@
       colonias: "Colonias felinas · CER Molina Segura",
       voluntariado: "Voluntariado · CER Molina Segura",
       socios: "Hazte socio/a · CER Molina Segura",
-      recursos: "Recursos y documentos · CER Molina Segura"
+      recursos: "Recursos y documentos · CER Molina Segura",
+      noticias: "Noticias · CER Molina Segura",
+      noticia: `${(getPost(state.post) || POSTS[0]).title} · CER Molina Segura`,
+      contacto: "Contacto · CER Molina Segura",
+      gracias: "Gracias · CER Molina Segura",
+      "404": "Página no encontrada (404) · CER Molina Segura"
     };
     document.title = titles[state.screen] || titles.portada;
 
@@ -538,7 +684,9 @@
       applyFilters({ animate: false, updateUrl: false });
     }
     state.invalidCat = false;
+    state.invalidPost = false;
     if (next === "ficha") renderFicha();
+    if (next === "noticia") renderNoticia();
 
     state.screen = next;
     if (updateUrl) writeUrl();
@@ -685,6 +833,14 @@
       if (cat && getCat(cat)) {
         state.cat = cat;
         state.invalidCat = false;
+      }
+    }
+
+    if (target === "noticia") {
+      const post = link.dataset.post;
+      if (post && getPost(post)) {
+        state.post = post;
+        state.invalidPost = false;
       }
     }
     setScreen(target);
@@ -864,6 +1020,35 @@
     });
   }
 
+  /* ── formulario de contacto (demostración) ──────────────────── */
+  const contactForm = $("#contact-form");
+  const contactDone = $("#contact-form-done");
+  const contactBack = $("#contact-form-back");
+  if (contactForm && contactDone) {
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+      contactForm.hidden = true;
+      contactDone.hidden = false;
+      const doneTitle = $("h2", contactDone);
+      if (doneTitle) {
+        doneTitle.setAttribute("tabindex", "-1");
+        doneTitle.focus({ preventScroll: true });
+      }
+    });
+    if (contactBack) {
+      contactBack.addEventListener("click", () => {
+        contactDone.hidden = true;
+        contactForm.hidden = false;
+        const firstField = $("input, select, textarea", contactForm);
+        if (firstField) firstField.focus({ preventScroll: true });
+      });
+    }
+  }
+
   /* ── arranque ──────────────────────────────────────────────── */
   function init() {
     if (state.shot) {
@@ -878,6 +1063,7 @@
 
     renderLists();
     if (state.screen === "ficha") renderFicha();
+    if (state.screen === "noticia") renderNoticia();
 
     if (searchInput) searchInput.value = state.q;
     syncFilterButtonStates();
@@ -891,7 +1077,7 @@
     applyStagger();
     observeReveals(document);
     prepareCounters(activeSection);
-    if (state.screen === "ficha") prepareSection(activeSection);
+    if (state.screen === "ficha" || state.screen === "noticia") prepareSection(activeSection);
 
     header.classList.toggle("is-scrolled", window.scrollY > 8);
     document.body.classList.remove("booting");

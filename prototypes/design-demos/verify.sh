@@ -8,15 +8,16 @@ BASE="${1:-http://localhost:4400/design-demos}"
 printf "%-6s %-9s %-6s %-10s %-10s\n" DIR PANTALLA ANCHO SCROLL_H H1_VISIBLE
 
 BASE_SCREENS="portada listado ficha adoptar nosotros donaciones"
-B_EXTRA="colonias voluntariado socios recursos"
+B_EXTRA="colonias voluntariado socios recursos noticias noticia contacto gracias 404"
 
 for d in a b c; do
   SCREENS="$BASE_SCREENS"
   [ "$d" = "b" ] && SCREENS="$BASE_SCREENS $B_EXTRA"
   for s in $SCREENS; do
     case "$s" in
-      ficha) Q="screen=ficha&c=lila&shot=1" ;;
-      *)     Q="screen=$s&shot=1" ;;
+      ficha)    Q="screen=ficha&c=lila&shot=1" ;;
+      noticia)  Q="screen=noticia&n=campana-invierno&shot=1" ;;
+      *)        Q="screen=$s&shot=1" ;;
     esac
     for w in 390 768 1440; do
       h=844

@@ -1,11 +1,11 @@
 # CER Molina Segura · prototipo de rediseño
 
 Tres direcciones de interfaz para las pantallas del sitio. La **dirección B · Casa de
-acogida** fue la elegida (2026-11-26, «Ha ganado la B») y se está completando por lotes
-hasta cubrir todo el menú; A y C quedan congeladas con sus seis pantallas como histórico
-de la elección. Cada dirección es **un shell** con sus pantallas, su `style.css` y su
+acogida** fue la elegida (2026-11-26, «Ha ganado la B») y ya cubre **todo el menú de la
+web** por lotes; A y C quedan congeladas con sus seis pantallas como histórico de la
+elección. Cada dirección es **un shell** con sus pantallas, su `style.css` y su
 `app.js`. En B, las pantallas se cambian con un selector flotante de desarrollo abajo
-al centro, como la barra antigua, oculto en las capturas.
+al centro, oculto en las capturas.
 
 **No es una landing** y no son páginas sueltas: es un selector multipantalla.
 
@@ -30,6 +30,11 @@ dir-b/index.html?screen=colonias            ← solo en B (lote 1)
 dir-b/index.html?screen=voluntariado        ← solo en B (lote 1)
 dir-b/index.html?screen=socios              ← solo en B (lote 2)
 dir-b/index.html?screen=recursos            ← solo en B (lote 2)
+dir-b/index.html?screen=noticias            ← solo en B (lote 3)
+dir-b/index.html?screen=noticia&n=campana-invierno   ← ficha de noticia (lote 3)
+dir-b/index.html?screen=contacto            ← solo en B (lote 3)
+dir-b/index.html?screen=gracias             ← solo en B (lote 3)
+dir-b/index.html?screen=404                 ← solo en B (lote 3)
 dir-a/index.html?screen=listado&shot=1     ← oculta la barra para capturas
 ```
 
@@ -40,10 +45,11 @@ dir-a/index.html?screen=listado&shot=1     ← oculta la barra para capturas
   (A y C quedan como histórico en el selector de entrada). No se interceptan teclas
   cuando el foco está en un campo o en el selector.
 - En A y C las secciones no prototipadas aparecen **desactivadas** en la navegación. En
-  B navegan sus diez pantallas (las seis iniciales, colonias felinas y voluntariado del
-  lote 1, y hazte socio/a y recursos del lote 2); Noticias y Contacto llegarán en el
-  próximo lote. El formulario, el email y las redes son enlaces externos explícitos y
-  abren en una pestaña nueva.
+  B navegan sus **quince pantallas**: todo el menú de la web (portada, listado, ficha,
+  cómo adoptar, nosotros, colonias, voluntariado, socios, recursos, noticias con su
+  ficha, contacto, gracias) más la 404. El formulario de contacto es una demostración
+  honesta (no envía correos reales); el resto de formularios, el email y las redes son
+  enlaces externos explícitos y abren en una pestaña nueva.
 
 Para comparar con el sitio actual, arranca `pnpm dev` en otra terminal
 (`http://localhost:4322/cer-molina-ser`); el prototipo no enlaza allí.
@@ -60,12 +66,12 @@ design-demos/
 │   ├── index.html          shell con las 6 pantallas (?screen=)
 │   ├── style.css
 │   └── app.js
-├── dir-b/                  B · Casa de acogida (elegida; 10 pantallas y creciendo)
+├── dir-b/                  B · Casa de acogida (elegida; 15 pantallas, menú completo)
 ├── dir-c/                  C · Cartel de colonia
 ├── assets/                 fotos, logo y Montserrat (runtime)
 ├── captures/               capturas 390 y 1440 sin marcos + refs
 ├── verification.md         checklist y resultados
-├── shoot.sh                capturas de las 22 vistas con &shot=1
+├── shoot.sh                capturas de las 27 vistas con &shot=1
 ├── verify.sh               scroll horizontal y h1 visible a 390/768/1440
 ├── make-netlify.sh         genera el ZIP de Netlify
 ├── LEEME.txt               instrucciones de despliegue y feedback
@@ -96,7 +102,7 @@ es el esqueleto y la personalidad del movimiento, no el carácter.
 **Elección (2026-11-26):** la B, con la frase «Ha ganado la B». Extender B por lotes está
 exento del gate de tres direcciones (iteración dentro de la dirección elegida, registrado
 en `direction-approved.md`). Lote 1: colonias felinas y voluntariado. Lote 2: hazte
-socio/a y recursos.
+socio/a y recursos. Lote 3: noticias con ficha de noticia, contacto, gracias y 404.
 
 ## Material real
 
@@ -116,7 +122,7 @@ médica/fecha de entrada, aportación económica y proceso de devolución.
 
 Ver `verification.md`. Se comprueba con `agent-browser`:
 
-- 0 scroll horizontal a 390, 768 y 1440 en las vistas (A y C × 6, B × 10 tras el lote 2).
+- 0 scroll horizontal a 390, 768 y 1440 en las vistas (A y C × 6, B × 15 tras el lote 3).
 - Un solo `h1` visible por pantalla.
 - Menú móvil accesible; filtros y estado vacío; ficha por `?c=`.
 - Selector de pantallas arriba a la derecha, `←/→`, URL estable y `&shot=1`.

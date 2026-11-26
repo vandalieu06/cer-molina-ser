@@ -12,7 +12,7 @@ OUT="$ROOT/captures"
 mkdir -p "$OUT"
 
 BASE_SCREENS="portada listado ficha adoptar nosotros donaciones"
-B_EXTRA="colonias voluntariado socios recursos"
+B_EXTRA="colonias voluntariado socios recursos noticias noticia contacto gracias 404"
 
 for d in a b c; do
   mkdir -p "$OUT/dir-$d"
@@ -20,8 +20,9 @@ for d in a b c; do
   [ "$d" = "b" ] && SCREENS="$BASE_SCREENS $B_EXTRA"
   for s in $SCREENS; do
     case "$s" in
-      ficha) Q="screen=ficha&c=lila&shot=1" ;;
-      *)     Q="screen=$s&shot=1" ;;
+      ficha)    Q="screen=ficha&c=lila&shot=1" ;;
+      noticia)  Q="screen=noticia&n=campana-invierno&shot=1" ;;
+      *)        Q="screen=$s&shot=1" ;;
     esac
     for w in 390 1440; do
       h=844
