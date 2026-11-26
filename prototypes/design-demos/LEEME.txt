@@ -19,7 +19,7 @@ No hace falta build, ni GitHub, ni instalar nada.
 
 Para regenerar el ZIP tras un cambio: `./make-netlify.sh` desde `design-demos/`.
 
-Las pantallas se cambian con el selector píldora de la esquina superior derecha.
+Las pantallas se cambian con el selector flotante de la esquina superior derecha.
 El badge "Powered by Netlify" se puede ocultar desde el dashboard del sitio.
 
 FEEDBACK

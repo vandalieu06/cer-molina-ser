@@ -245,3 +245,9 @@ Tercera pasada (2026-11-26, misma rama):
   `←/→` navegan, la tecla `1` ya no hace nada, consola limpia, `node --check` OK y
   `./verify.sh` sin scroll horizontal. Capturas de dir-b regeneradas con el chrome
   nuevo.
+- Corrección del dueño sobre el selector: es utilería de desarrollo y no debe integrarse
+  en el flujo del header. Vuelve a ser **chrome flotante** (píldora oscura #260303, como
+  la barra antigua): fija en la esquina superior derecha sobre la banda del header desde
+  1200 px, y bajo el header (top 84) en móvil y tablet. Verificado a 390/768/1024/1440
+  contra menú, marca, filtros y chips dorados: ningún control interactivo cubierto y sin
+  scroll horizontal; solo roces de relleno vacío en dos anchos. Oculto con `&shot=1`.
