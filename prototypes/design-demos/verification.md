@@ -487,3 +487,94 @@ residual.
   aterrizando a 96 px del borde; axe 0 violaciones con 1 incomplete revisado a mano
   (flechas decorativas `aria-hidden` de los CTA, granate sobre papel ≈ 10.8:1).
   Capturas de recursos regeneradas. CSS `?v=20261126-16`.
+
+## 13 · Decimoquinta pasada (2026-11-26): lote 3, noticias, contacto, gracias y 404
+
+Tercer lote de la cobertura total: cinco pantallas nuevas solo en `dir-b` y **menú
+completado** (15 pantallas); A y C siguen congeladas. Contenido minado del sitio real
+(`src/pages/noticias/`, `src/pages/contacto.astro`, `gracias.astro`, `404.astro` y
+`src/components/contacto/`): copy verbatim y nada inventado.
+
+Decisión del dueño sobre el blog: las 4 entradas existentes (`src/content/blog`) se
+muestran **tal cual están hoy en la web**, cada una con etiqueta «Por confirmar» y una
+nota en la sección (eligió esa opción entre tres). Motivo del aviso previo: las cuatro
+comparten la misma imagen de muestra (`blog-sample-img.webp`), la entrada de las 15
+adicciones choca con los 10 «ya en casa» publicados, la de la ordenanza afirma un
+cambio legal sin fuente y el «Gaticat» no aparece en ningún otro material de CER.
+
+- **Noticias**: héroe con la foto real del blog (gato atigrado sobre una tabla, malla
+  al fondo) y «Actualidad y Campañas»; rejilla de 4 tarjetas de texto (chip de
+  categoría, fecha, título y entradilla verbatim) con «Por confirmar» en chip neutro y
+  «Leer noticia completa» a `?screen=noticia&n=slug`. Ancla `#lista-noticias` a 96 px.
+- **Ficha de noticia**: miga «Inicio / Noticias / Noticia», tarjeta papel con chip,
+  fecha, titular, entradilla, la foto de muestra con pie explícito («la web actual usa
+  esta misma foto en las cuatro entradas»), cuerpo convertido a HTML y «Otras
+  entradas» en una columna al mismo ancho. Deep link inválido: aviso y primera entrada
+  (el patrón de la ficha de gatos). El cuerpo de la entrada de diciembre adapta sus
+  guiones largos a paréntesis (R-02) y las comillas rectas a «».
+- **Contacto**: sin héroe fotográfico (la página real tampoco lo tiene; su «Hero» con
+  la nota de cita previa está comentado en producción y no se usa), cabecera con
+  «Estamos aquí para ayudarte», tarjeta de correo real (corte limpio tras la @ en
+  móvil), redes como píldoras con nombre y pendientes de teléfono, dirección y
+  horario. El formulario replica el real (Nombre, Asunto con sus 4 opciones, Email,
+  Mensaje) como **demostración honesta**: validación nativa en vacío y, al enviar, un
+  panel que explica Web3Forms, enlaza a «gracias» y ofrece el `mailto:` con asunto;
+  «Volver al formulario» restaura los datos. Sin access_key ni envíos reales.
+- **Gracias**: tarjeta centrada con check dorado y el copy real «¡Gracias por
+  contactarnos!», más la nota del flujo Web3Forms.
+- **404**: la foto real `404.webp` (gato blanco lamiéndose el hocico a hora dorada) a
+  sangre con el degradado granate verbatim de la web actual, tarjeta papel de 480 px
+  con el icono `Cat` (trazados exactos de `@lucide/astro`), «Esta página se ha
+  escapado» y los dos botones reales. Encuadre ajustado a petición del visor:
+  tarjeta estrecha en escritorio para no tapar la cara del gato y velo más claro
+  con el gato centrado en móvil.
+
+Maquinaria: `SCREENS` += `noticias noticia contacto gracias 404`, `POSTS` embebidos
+con los 4 cuerpos, parámetro `n` con fallback y aviso, `titles`, casos de la barra
+móvil, `verify.sh`/`shoot.sh` con el caso `noticia`, selector de entrada con las 5
+nuevas y activación de los últimos enlaces desactivados (nav, menú móvil y pie: 0
+ítems «no incluida»). Pie y cierre de portada anuncian la cobertura completa.
+
+### Verificación del lote
+
+- `./verify.sh`: **81/81 vistas** (A y C × 6, B × 15) a 390/768/1440 con 0 scroll
+  horizontal y 1 h1 visible.
+- axe-core: **0 violaciones** en las 5 pantallas a los tres anchos, con dos
+  cazas-errores en el camino: el 404 arrancó con `btn-outline-light` y `form-note-dark`
+  (colores para fondo oscuro) sobre su tarjeta papel, corregidos a `btn-ghost` y
+  `form-note`; y la ficha saltó por `heading-order` (el «###» del markdown bajaba de
+  h1 a h3), corregido a h2 con el mismo tamaño. Los «incomplete» restantes se revisan
+  a mano: la flecha decorativa de «Volver al blog» (granate sobre papel ≈ 10.8:1) y
+  un artefacto de la primera tirada del 404 con la foto aún sin decodificar, que
+  desaparece al repetir la auditoría.
+- Teclado: `←/→` recorren recursos → noticias → noticia → contacto → gracias → 404 →
+  portada (wrap) con foco al h1; `←` desde portada vuelve a la 404.
+- Flujo de noticias: clic en la 2ª tarjeta → ficha del «Gaticat» (migas, URL y 3
+  «Otras entradas» al día); clic entre fichas; `n=no-existe` con aviso y primera
+  entrada.
+- Formulario: submit vacío → validación nativa; relleno → panel de demostración con
+  foco al titular; «Volver al formulario» conserva los datos; «Ver la página de
+  gracias» navega. Barra móvil correcta en las 5 pantallas (en gracias y 404 se
+  oculta al asomar el pie, comportamiento previsto).
+- Menú móvil con 0 ítems desactivados, pie y nav activos, selector y `&shot=1`.
+- Capturas: `./shoot.sh` (27 vistas) y fulls de las 5 nuevas. Se detectó que la
+  primera captura full tras relanzar el navegador salía a 1280 px (el `set viewport`
+  no prende sin página abierta): regeneradas abriendo la página antes de fijar el
+  viewport, con dimensiones verificadas una a una.
+
+### Auditoría visual y corrección (2026-11-26, misma rama)
+
+Primera pasada del visor sobre las 10 fulls: 8 correcciones priorizadas, todas
+aplicadas. Regenerar `noticias-390-full` (era una captura de escritorio por el bug de
+viewport), corte del correo tras la `@` con `<wbr>`, velo del 404 más claro y gato
+centrado en móvil, tarjeta del 404 a 480 px en escritorio (la cara del gato queda
+fuera), kicker de «gracias» centrado sin raya, miga de la ficha sin repetir el
+titular y «Otras entradas» a una columna al ancho del artículo, chips «Por confirmar»
+neutros (distintos de los chips de categoría dorados) con menos repetición del texto
+de pendiente, redes de contacto como píldoras con nombre y aire en el separador del
+pie. Segunda pasada: **A-I ✓ y sin defectos nuevos relevantes**; dos notas menores no
+bloqueantes (el pie de las tarjetas de noticias va justo a 390 y el gato del 404 móvil
+ganaría con un velo aún más ligero).
+
+- `design_lint.py` sigue sin Playwright en este entorno: sustituido por las capturas
+  y las comprobaciones de agent-browser, como en las rondas anteriores.
