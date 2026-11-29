@@ -35,6 +35,7 @@ prototypes/
 │   ├── shoot.sh         capturas de las 15 pantallas × 2 anchos
 │   ├── make-netlify.sh  genera el ZIP de Netlify
 │   └── netlify.toml, robots.txt, _headers, LEEME.txt
+├── admin/              prototipo local del backoffice: gatos, noticias, equipo y recursos
 └── no-escogido/        ARCHIVO HISTÓRICO de la elección (dir-a y dir-c congeladas)
     └── LEEME.md        qué es y cómo abrirlo
 ```
@@ -52,3 +53,17 @@ prototypes/
 
 Todo el material es real o está marcado «Pendiente de CER»: nada inventado.
 Comparar con el sitio actual: `pnpm dev` en `:4322`, base `/cer-molina-ser`.
+
+## Panel de gestión
+
+`admin/` es el prototipo local del backoffice, con el lenguaje visual de B y datos reales
+del repositorio. No se despliega: se abre en local con el mismo servidor.
+
+```text
+http://localhost:4400/admin/
+```
+
+Incluye gatos, noticias, equipo, recursos y usuarios, con roles admin/editora, estados de
+carga, error y sesión caducada. El detalle está en `admin/README.md` y la verificación en
+`admin/verification.md`.
+
