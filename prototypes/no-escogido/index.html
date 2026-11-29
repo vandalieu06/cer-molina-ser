@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CER Molina Segura · selector de prototipos</title>
+<meta name="description" content="Selector del rediseño de CER Molina Segura. Dirección elegida: B, Casa de acogida, extendiéndose a todas las pantallas del sitio.">
+<style>
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+  :root{--cream:#f9f7f2;--paper:#fffdf8;--maroon:#800000;--deep:#4a0404;--gold:#d4af37;--gold-soft:#f0e3b0;--ink:#3d3833;--muted:#5f5851;--line:#ddd5c7}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 Montserrat,sans-serif}
+  h1,h2,h3{font-family:Montserrat,sans-serif;color:var(--deep);margin:0;letter-spacing:-.03em;line-height:1.05}
+  p{margin:0 0 1rem}
+  a{color:var(--maroon);text-underline-offset:3px}
+  .wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+  @media(min-width:760px){.wrap{padding:0 32px}}
+  .top{background:var(--deep);color:var(--cream);padding:13px 0}
+  .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+  .top strong{font:800 12px/1.2 Montserrat;letter-spacing:.14em;text-transform:uppercase}
+  .top span{font:500 12px/1.4 Montserrat;color:rgba(249,247,242,.72)}
+  .top .top-note{font:700 11px/1.2 Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap}
+  .feedback{background:var(--maroon);color:var(--cream);padding:38px 0}
+  .feedback-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+  .feedback h2{color:var(--cream);font:900 clamp(1.8rem,4vw,3rem)/.98 Montserrat;text-transform:uppercase;letter-spacing:-.045em;margin:0 0 6px}
+  .feedback p{margin:0;color:rgba(249,247,242,.84);font:500 14.5px/1.55 Montserrat;max-width:60ch}
+  .feedback .kick{color:var(--gold-soft)}
+  .feedback-tag{font:800 11px/1.2 Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap}
+  .hero{padding:46px 0 30px}
+  .kick{display:block;font:800 12px/1.3 Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--maroon);margin-bottom:10px}
+  .hero h1{font:900 clamp(2.3rem,6vw,4.6rem)/.94 Montserrat;text-transform:uppercase;max-width:17ch;margin-bottom:.3em}
+  .hero h1 em{font-style:normal;color:var(--maroon)}
+  .lead{font:500 16px/1.6 Montserrat;color:var(--muted);max-width:66ch}
+  .hint{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:600 12px/1.2 Montserrat;color:var(--muted)}
+  .pill b{color:var(--maroon);font-weight:800}
+  .dirs{display:grid;gap:18px;padding:8px 0 40px}
+  @media(min-width:900px){.dirs{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
+  .dir{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+  .dir:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(74,4,4,.10)}
+  .dir:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--maroon)}
+  .dir.b:before{background:var(--gold)}
+  .dir.c:before{background:var(--deep)}
+  .letter{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--maroon);color:var(--cream);font:900 20px/1 Montserrat;margin-bottom:12px}
+  .dir.b .letter{background:var(--gold);color:var(--deep)}
+  .dir.c .letter{background:var(--deep);color:var(--cream)}
+  .dir h2{font:900 24px/1.02 Montserrat;text-transform:uppercase;letter-spacing:-.045em;margin-bottom:6px}
+  .dir .desc{font:500 13.5px/1.55 Montserrat;color:var(--muted);margin-bottom:14px;min-height:4.6em}
+  .screens{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+  .screens a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 6px;border:1px solid var(--line);border-radius:9px;background:var(--cream);color:var(--deep);font:700 12px/1.15 Montserrat;text-decoration:none;text-align:center;transition:background .18s,color .18s,border-color .18s}
+  .screens a:hover{background:var(--maroon);border-color:var(--maroon);color:var(--cream)}
+  .screens a.wide{grid-column:1/-1}
+  .dir.b .screens a:hover{background:var(--deep);border-color:var(--deep)}
+  .open{grid-column:1/-1;background:var(--maroon)!important;border-color:var(--maroon)!important;color:var(--cream)!important}
+  .dir.b .open{background:var(--deep)!important;border-color:var(--deep)!important}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .meta span{font:700 10px/1.2 Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 7px}
+  .notes{border-top:1px solid var(--line);padding:34px 0 48px}
+  .notes-grid{display:grid;gap:16px}
+  @media(min-width:820px){.notes-grid{grid-template-columns:1.2fr .9fr .9fr}}
+  .note{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:16px 17px}
+  .note h3{font:900 14px/1.2 Montserrat;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+  .note p,.note li{font:500 13px/1.55 Montserrat;color:var(--muted)}
+  .note ul{margin:0;padding-left:17px}
+  .note li{margin-bottom:4px}
+  .note code{font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--gold-soft);color:var(--deep);padding:1px 4px;border-radius:4px}
+  .footer{border-top:1px solid var(--line);padding:18px 0 28px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font:500 12px/1.5 Montserrat;color:var(--muted)}
+  .footer a{color:var(--maroon)}
+</style>
+</head>
+<body>
+<div class="top" id="top"><div class="wrap"><strong>CER Molina Segura · selector de prototipos</strong><span>ronda Montserrat + movimiento · noviembre 2026</span><span class="top-note">Feedback por WhatsApp</span></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kick">Todas las pantallas, no una landing</span>
+    <h1>Tres direcciones.<br>La misma <em>web</em>.</h1>
+    <p class="lead">La dirección elegida es la B, Casa de acogida, y ya cubre todo el menú de la web: portada, listado, ficha, cómo adoptar, sobre nosotros, donaciones, colonias felinas, voluntariado, hazte socio/a, recursos, noticias con su ficha, contacto, gracias y la 404. A y C quedan como histórico de la elección. Cambia de pantalla con el selector flotante o con las flechas del teclado.</p>
+    <div class="hint">
+      <span class="pill"><b>← →</b> cambia pantalla</span>
+      <span class="pill"><b>Selector</b> abajo, al centro</span>
+      <span class="pill"><b>Feedback</b> por WhatsApp</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="dirs" aria-label="Direcciones">
+    <article class="dir a">
+      <span class="letter">A</span>
+      <h2>Tablón vivo</h2>
+      <p class="desc">Editorial de calle: Montserrat 900, reglas doradas, avisos y sello. La web se lee como el tablón del centro cívico, pero con un directorio que funciona.</p>
+      <div class="screens">
+        <a class="open" href="dir-a/index.html?screen=portada">Abrir portada</a>
+        <a href="dir-a/index.html?screen=listado">Listado</a>
+        <a href="dir-a/index.html?screen=ficha&c=lila">Ficha</a>
+        <a class="wide" href="dir-a/index.html?screen=adoptar">Cómo adoptar</a>
+        <a href="dir-a/index.html?screen=nosotros">Sobre nosotros</a>
+        <a href="dir-a/index.html?screen=donaciones">Donaciones</a>
+      </div>
+      <div class="meta"><span>Editorial</span><span>Sello</span><span>Cinta</span><span>Histórico</span></div>
+    </article>
+
+    <article class="dir b">
+      <span class="letter">B</span>
+      <h2>Casa de acogida</h2>
+      <p class="desc">Foto primero: fotos reales a sangre, tarjetas suaves de 24–28 px y una barra de adopción que aparece al bajar. La web se comporta como el recibidor de una casa.</p>
+      <div class="screens">
+        <a class="open" href="../web/index.html?screen=portada">Abrir portada</a>
+        <a href="../web/index.html?screen=listado">Listado</a>
+        <a href="../web/index.html?screen=ficha&c=wanda">Ficha</a>
+        <a class="wide" href="../web/index.html?screen=adoptar">Cómo adoptar</a>
+        <a href="../web/index.html?screen=nosotros">Sobre nosotros</a>
+        <a href="../web/index.html?screen=donaciones">Donaciones</a>
+        <a href="../web/index.html?screen=colonias">Colonias felinas</a>
+        <a href="../web/index.html?screen=voluntariado">Voluntariado</a>
+        <a href="../web/index.html?screen=socios">Hazte socio/a</a>
+        <a href="../web/index.html?screen=recursos">Recursos</a>
+        <a href="../web/index.html?screen=noticias">Noticias</a>
+        <a href="../web/index.html?screen=noticia&amp;n=campana-invierno">Ficha de noticia</a>
+        <a href="../web/index.html?screen=contacto">Contacto</a>
+        <a href="../web/index.html?screen=gracias">Gracias</a>
+        <a href="../web/index.html?screen=404">Error 404</a>
+      </div>
+      <div class="meta"><span>Foto</span><span>Tarjeta</span><span>Barra</span><span>Elegida</span></div>
+    </article>
+
+    <article class="dir c">
+      <span class="letter">C</span>
+      <h2>Cartel de colonia</h2>
+      <p class="desc">Campaña cívica: bloques granate y dorado, retícula visible y cifras reales como estructura. La energía de un cartel municipal, con navegación de web.</p>
+      <div class="screens">
+        <a class="open" href="dir-c/index.html?screen=portada">Abrir portada</a>
+        <a href="dir-c/index.html?screen=listado">Listado</a>
+        <a href="dir-c/index.html?screen=ficha&c=tarzan">Ficha</a>
+        <a class="wide" href="dir-c/index.html?screen=adoptar">Cómo adoptar</a>
+        <a href="dir-c/index.html?screen=nosotros">Sobre nosotros</a>
+        <a href="dir-c/index.html?screen=donaciones">Donaciones</a>
+      </div>
+      <div class="meta"><span>Cívico</span><span>Marquesina</span><span>Cifras</span><span>Histórico</span></div>
+    </article>
+  </section>
+</main>
+
+<section class="feedback">
+  <div class="wrap feedback-inner">
+    <div>
+      <span class="kick">Cuando lo hayáis visto</span>
+      <h2>¿Cuál os gusta más?</h2>
+      <p>No hay formulario. Decídmelo por WhatsApp: qué dirección os convence, qué cambiaríais y qué falta. Con eso puedo preparar la siguiente versión.</p>
+    </div>
+    <span class="feedback-tag">Feedback por WhatsApp</span>
+  </div>
+</section>
+
+<section class="notes">
+  <div class="wrap notes-grid">
+    <div class="note">
+      <h3>Cómo mirar</h3>
+      <p>Abrid la dirección B y sus pantallas: <strong>Portada</strong>, <strong>Listado</strong>, <strong>Ficha</strong>, <strong>Cómo adoptar</strong>, <strong>Sobre nosotros</strong>, <strong>Donaciones</strong>, <strong>Colonias felinas</strong> y <strong>Voluntariado</strong>. Las que faltan llegarán en los próximos lotes.</p>
+      <p>El selector flotante de abajo cambia de pantalla. También podéis usar <code>← →</code>.</p>
+      <p>Al terminar, decidme por WhatsApp cuál os gusta más y qué cambiaríais.</p>
+    </div>
+    <div class="note">
+      <h3>Qué se conserva</h3>
+      <ul>
+        <li>Montserrat, la tipografía del sitio real.</li>
+        <li>Crema, granate y dorado; dorado solo como superficie.</li>
+        <li>Fotos y datos reales: 14 gatos, 10 adoptados.</li>
+        <li>Navegación de 10 apartados y pie completo.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Qué falta de CER</h3>
+      <ul>
+        <li>Aviso legal y equipo.</li>
+        <li>Fotos del refugio, dirección y teléfono.</li>
+        <li>Ficha médica y fecha de entrada.</li>
+        <li>Aportación económica y devolución.</li>
+        <li>Equipo, puntos de recogida, calendario y memoria.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="footer wrap">
+  <span>CER Molina Segura · prototipo desechable · no es la web final</span>
+  <span><a href="#top">Volver arriba</a></span>
+</footer>
+</body>
+</html>

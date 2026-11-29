@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CER Molina Segura · seis candidatas · ronda Montserrat</title>
+<style>
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(../web/assets/fonts/montserrat-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+  :root{--cream:#f9f7f2;--paper:#fffdf8;--maroon:#800000;--deep:#4a0404;--gold:#d4af37;--gold-soft:#f0e3b0;--ink:#3d3833;--muted:#5f5851;--line:#ddd5c7}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#d9d4ca;color:var(--ink);font:400 15px/1.5 Montserrat,sans-serif}
+  .page{max-width:1660px;margin:0 auto;padding:34px 28px 60px}
+  .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
+  h1{font:900 26px/1.05 Montserrat;letter-spacing:-.03em;color:#241f1c;margin:0}
+  .head p{margin:0;font:500 13px/1.5 Montserrat;color:#5a534c;max-width:70ch}
+  .badge{display:inline-flex;align-items:center;gap:7px;background:#241f1c;color:var(--cream);font:700 11px/1 Montserrat;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:999px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:block}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  @media(max-width:1200px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:780px){.grid{grid-template-columns:1fr}.page{padding:20px 14px 40px}}
+  .cell{background:var(--cream);border-radius:10px;overflow:hidden;position:relative;box-shadow:0 4px 18px rgba(36,31,28,.14);display:flex;flex-direction:column;min-height:0}
+  .shot{aspect-ratio:520/330;position:relative;overflow:hidden;background:var(--cream)}
+  .cap{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#241f1c;color:#fff;font:700 11px/1.2 Montserrat;letter-spacing:.03em;padding:9px 11px}
+  .cap span{font-weight:400;color:#cfc7bb;letter-spacing:0}
+  .cap b{display:inline-flex;align-items:center;gap:7px}
+  .cap b:before{content:attr(data-n);display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#241f1c;font:800 10px/1 Montserrat}
+  .cap.disc b:before{background:#7e746a;color:#fff}
+  .cap em{font-style:normal;color:#f0a3a3;font-weight:600}
+  .nav{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:700 8px/1 Montserrat;letter-spacing:.05em;text-transform:uppercase}
+  .nav .brand{display:flex;align-items:center;gap:6px}
+  .nav .brand i{width:14px;height:14px;border-radius:50%;background:var(--maroon);display:block}
+  .nav .links{display:flex;gap:9px;opacity:.8}
+  img{display:block;max-width:100%}
+
+  /* 1 · Tablón vivo */
+  .a1{background:var(--cream)}
+  .a1 .nav{border-bottom:1px solid var(--line);color:var(--maroon)}
+  .a1 .ticker{height:20px;background:var(--maroon);color:var(--cream);display:flex;align-items:center;overflow:hidden;font:700 7px/1 Montserrat;letter-spacing:.12em;text-transform:uppercase}
+  .a1 .ticker span{display:inline-block;padding-left:12px;white-space:nowrap}
+  .a1 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;padding:16px 18px 0}
+  .a1 .kick{font:800 7px/1 Montserrat;letter-spacing:.2em;color:var(--maroon);text-transform:uppercase;margin-bottom:8px}
+  .a1 h2{font:900 34px/.92 Montserrat;letter-spacing:-.055em;color:var(--deep);margin:0 0 9px;text-transform:uppercase}
+  .a1 h2 em{font-style:normal;color:var(--maroon)}
+  .a1 p{font:500 8.5px/1.5 Montserrat;margin:0 0 10px;max-width:240px;color:var(--muted)}
+  .a1 .btn{display:inline-block;background:var(--maroon);color:var(--cream);font:800 8px/1 Montserrat;padding:9px 11px;border-radius:999px}
+  .a1 .pic{position:relative}
+  .a1 .pic img{width:100%;height:168px;object-fit:cover;border-radius:8px;transform:rotate(1.5deg)}
+  .a1 .seal{position:absolute;right:-8px;bottom:10px;width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--deep);font:800 6.5px/1.15 Montserrat;text-align:center;display:grid;place-items:center;transform:rotate(-9deg);border:2px solid var(--cream);padding:6px}
+  .a1 .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 18px 14px}
+  .a1 .note{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font:600 7px/1.35 Montserrat}
+  .a1 .note b{display:block;font:900 15px/1 Montserrat;color:var(--maroon);margin-bottom:3px}
+  .a1 .rule{height:2px;background:var(--gold);margin:0 18px}
+
+  /* 2 · Cartel de colonia */
+  .a2{background:var(--maroon);color:#fff}
+  .a2 .nav{color:#fff;border-bottom:1px solid rgba(255,255,255,.24)}
+  .a2 .nav .brand i{background:var(--gold)}
+  .a2 .marq{height:22px;background:var(--gold);color:var(--deep);display:flex;align-items:center;overflow:hidden;font:900 8px/1 Montserrat;letter-spacing:.1em;text-transform:uppercase}
+  .a2 .marq span{white-space:nowrap;padding-left:12px}
+  .a2 .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;padding:14px 16px 0;align-items:start}
+  .a2 .kicker{display:inline-block;background:var(--gold);color:var(--deep);font:900 7px/1 Montserrat;letter-spacing:.1em;padding:5px 7px;margin-bottom:8px;text-transform:uppercase}
+  .a2 h2{font:900 40px/.84 Montserrat;letter-spacing:-.06em;margin:0 0 8px;text-transform:uppercase}
+  .a2 h2 em{font-style:normal;color:var(--gold)}
+  .a2 p{font:500 8.5px/1.45 Montserrat;color:#f5e7e7;margin:0 0 10px;max-width:240px}
+  .a2 .btn{display:inline-block;background:var(--gold);color:var(--deep);font:900 8px/1 Montserrat;padding:9px 10px;border-radius:2px;text-transform:uppercase;letter-spacing:.05em}
+  .a2 .pic{position:relative}
+  .a2 .pic img{width:100%;height:176px;object-fit:cover;border:4px solid var(--gold);border-radius:4px}
+  .a2 .pic b{position:absolute;left:-6px;top:-6px;background:#fff;color:var(--maroon);font:900 7px/1 Montserrat;padding:6px 7px;border-radius:2px}
+  .a2 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.35);margin:12px 16px 0;padding:8px 0 12px}
+  .a2 .stats div{border-right:1px solid rgba(255,255,255,.28);padding-left:8px}
+  .a2 .stats div:first-child{padding-left:0}
+  .a2 .stats div:last-child{border:0}
+  .a2 .stats b{display:block;font:900 20px/1 Montserrat;color:var(--gold)}
+  .a2 .stats span{font:700 6.5px/1.2 Montserrat;text-transform:uppercase;letter-spacing:.07em;color:#f5e7e7}
+
+  /* 3 · Casa de acogida */
+  .a3{background:#fff}
+  .a3 .photo{position:absolute;inset:0}
+  .a3 .photo img{width:100%;height:100%;object-fit:cover}
+  .a3 .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,18,12,.18),rgba(30,18,12,.06) 45%,rgba(30,18,12,.62))}
+  .a3 .nav{position:relative;z-index:2;color:#fff}
+  .a3 .nav .brand i{background:#fff}
+  .a3 .card{position:absolute;left:18px;right:18px;bottom:16px;background:rgba(249,247,242,.96);border-radius:18px;padding:14px 16px;z-index:2;box-shadow:0 16px 30px rgba(30,18,12,.28)}
+  .a3 .kick{font:800 7px/1 Montserrat;letter-spacing:.16em;color:var(--maroon);text-transform:uppercase;margin-bottom:6px}
+  .a3 h2{font:800 26px/1 Montserrat;letter-spacing:-.04em;color:var(--deep);margin:0 0 6px}
+  .a3 p{font:500 8.5px/1.45 Montserrat;color:var(--muted);margin:0 0 9px;max-width:330px}
+  .a3 .row{display:flex;align-items:center;gap:8px}
+  .a3 .btn{display:inline-block;background:var(--maroon);color:#fff;font:800 8px/1 Montserrat;padding:9px 12px;border-radius:999px}
+  .a3 .ghost{font:700 8px/1 Montserrat;color:var(--maroon)}
+  .a3 .float{position:absolute;right:16px;bottom:150px;background:var(--maroon);color:#fff;font:800 8px/1 Montserrat;padding:10px 12px;border-radius:999px;z-index:3;box-shadow:0 10px 22px rgba(30,18,12,.3)}
+
+  /* 4 · Directorio (descartada) */
+  .a4{background:#fff}
+  .a4 .nav{background:var(--cream);border-bottom:1px solid var(--line)}
+  .a4 .hero{padding:14px 16px 0}
+  .a4 h2{font:800 21px/1.1 Montserrat;letter-spacing:-.03em;color:var(--deep);margin:0 0 4px}
+  .a4 p{font:500 8px/1.4 Montserrat;color:var(--muted);margin:0 0 9px}
+  .a4 .filters{display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap}
+  .a4 .filters span{font:700 7px/1 Montserrat;border:1px solid var(--line);border-radius:999px;padding:5px 7px;color:var(--muted)}
+  .a4 .filters span.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+  .a4 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px}
+  .a4 .cards div{background:var(--cream);border-radius:7px;overflow:hidden}
+  .a4 .cards img{width:100%;height:76px;object-fit:cover}
+  .a4 .cards b{display:block;font:800 7.5px/1.2 Montserrat;color:var(--deep);padding:5px 5px 0}
+  .a4 .cards span{display:block;font:500 6px/1.2 Montserrat;padding:2px 5px 6px;color:var(--muted)}
+
+  /* 5 · Observatorio (descartada) */
+  .a5{background:var(--cream);overflow:hidden}
+  .a5 .nav{border-bottom:1px solid var(--line);color:var(--maroon)}
+  .a5 .rings{position:absolute;width:280px;height:280px;border:1px solid var(--line);border-radius:50%;right:-30px;top:18px}
+  .a5 .rings:before,.a5 .rings:after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%}
+  .a5 .rings:before{inset:30px}.a5 .rings:after{inset:60px}
+  .a5 .hero{position:relative;display:grid;grid-template-columns:1fr 150px;gap:8px;padding:18px 18px}
+  .a5 .kick{font:800 7px/1 Montserrat;letter-spacing:.2em;color:var(--maroon);text-transform:uppercase;margin-bottom:8px}
+  .a5 h2{font:800 27px/1.02 Montserrat;letter-spacing:-.04em;color:var(--deep);margin:0 0 8px}
+  .a5 p{font:500 8.5px/1.45 Montserrat;color:var(--muted);max-width:220px;margin:0}
+  .a5 .pic{width:140px;height:140px;border-radius:50%;overflow:hidden;border:4px solid var(--gold);position:relative;z-index:2}
+  .a5 .pic img{width:100%;height:100%;object-fit:cover}
+  .a5 .mark{position:absolute;right:32px;bottom:18px;font:900 38px/1 Montserrat;color:var(--maroon);opacity:.14;letter-spacing:-.06em}
+
+  /* 6 · Hoja de archivo (descartada) */
+  .a6{background:#f4eddc;padding:8px}
+  .a6 .inner{border:1px solid var(--maroon);height:100%;position:relative;display:flex;flex-direction:column}
+  .a6 .inner:before{content:"";position:absolute;inset:4px;border:1px solid rgba(128,0,0,.3);pointer-events:none}
+  .a6 .nav{border-bottom:1px solid rgba(128,0,0,.3);color:var(--maroon);height:34px;flex:none}
+  .a6 .hero{display:grid;grid-template-columns:34px 1fr 120px;gap:10px;padding:14px 14px 0;flex:1}
+  .a6 .vert{writing-mode:vertical-rl;transform:rotate(180deg);font:800 20px/1 Montserrat;color:var(--deep);letter-spacing:.02em;text-align:center;border-left:1px solid rgba(128,0,0,.3);padding-left:6px}
+  .a6 .copy{padding-top:12px}
+  .a6 .kick{font:800 6.5px/1 Montserrat;letter-spacing:.2em;color:var(--maroon);text-transform:uppercase;margin-bottom:7px}
+  .a6 h2{font:800 21px/1.08 Montserrat;letter-spacing:-.03em;color:var(--deep);margin:0 0 7px}
+  .a6 p{font:500 7.5px/1.5 Montserrat;color:var(--muted);margin:0 0 9px;max-width:190px}
+  .a6 .stamp{display:inline-block;border:2px solid var(--maroon);color:var(--maroon);font:800 6.5px/1.1 Montserrat;padding:5px 7px;transform:rotate(-4deg);text-transform:uppercase}
+  .a6 .pic img{width:120px;height:164px;object-fit:cover}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div>
+      <h1>Seis candidatas · ronda Montserrat + movimiento</h1>
+      <p>El mismo material real para las seis. Montserrat en todas; se diferencian por estructura, escala, color y movimiento. Las tres primeras siguen a la ronda completa; las tres últimas se descartan y quedan como alternativa.</p>
+    </div>
+    <span class="badge"><i></i>sin marcos · 520 × 330</span>
+  </div>
+
+  <div class="grid">
+    <!-- 1 -->
+    <div class="cell a1">
+      <div class="shot">
+        <div class="nav"><span class="brand"><i></i>CER Molina Segura</span><span class="links"><span>Adopciones</span><span>Colonias</span><span>Contacto</span></span></div>
+        <div class="ticker"><span>14 gatos buscan familia · 7 machos · 7 hembras · 2 gatitos · Molina de Segura</span></div>
+        <div class="hero">
+          <div>
+            <div class="kick">Tablón de adopciones</div>
+            <h2>Un gato<br>no es un<br><em>capricho</em>.</h2>
+            <p>Es una familia. Mira las fichas, elige con calma y ven a conocerlo.</p>
+            <span class="btn">Ver los 14 gatos</span>
+          </div>
+          <div class="pic">
+            <img src="../web/assets/cats-photo/lila.webp" alt="Lila">
+            <span class="seal">EN<br>ADOPCIÓN</span>
+          </div>
+        </div>
+        <div class="notes">
+          <div class="note"><b>14</b>en adopción</div>
+          <div class="note"><b>10</b>ya en casa</div>
+          <div class="note"><b>2</b>gatitos</div>
+        </div>
+      </div>
+      <div class="cap"><b data-n="1">Tablón vivo</b><span>editorial de calle · sello y cinta</span></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="cell a2">
+      <div class="shot">
+        <div class="nav"><span class="brand"><i></i>CER Molina Segura</span><span class="links"><span>Adopciones</span><span>Colonias</span><span>Contacto</span></span></div>
+        <div class="marq"><span>14 GATOS · 7 MACHOS · 7 HEMBRAS · 2 GATITOS · ADOPTA EN MOLINA DE SEGURA ·</span></div>
+        <div class="hero">
+          <div>
+            <span class="kicker">Campaña de adopción</span>
+            <h2>14<br>vidas<br><em>esperan</em>.</h2>
+            <p>Una colonia no se abandona. Una adopción se prepara. Empieza por la ficha.</p>
+            <span class="btn">Adoptar ahora</span>
+          </div>
+          <div class="pic">
+            <img src="../web/assets/cats-photo/tarzan.webp" alt="Tarzán">
+            <b>ADOPTABLE</b>
+          </div>
+        </div>
+        <div class="stats">
+          <div><b>14</b><span>en adopción</span></div>
+          <div><b>7</b><span>machos</span></div>
+          <div><b>7</b><span>hembras</span></div>
+          <div><b>2</b><span>gatitos</span></div>
+        </div>
+      </div>
+      <div class="cap"><b data-n="2">Cartel de colonia</b><span>campaña cívica · marquesina y cifras</span></div>
+    </div>
+
+    <!-- 3 -->
+    <div class="cell a3">
+      <div class="shot">
+        <div class="photo"><img src="../web/assets/cats-photo/wanda.webp" alt="Wanda"></div>
+        <div class="nav"><span class="brand"><i></i>CER Molina Segura</span><span class="links"><span>Adopciones</span><span>Colonias</span><span>Contacto</span></span></div>
+        <div class="float">Solicitar adopción</div>
+        <div class="card">
+          <div class="kick">Hoy en la casa</div>
+          <h2>Wanda ya tiene sofá.</h2>
+          <p>Le gustan las mantas, las ventanas y que la dejen dormir. Busca una familia tranquila.</p>
+          <div class="row"><span class="btn">Conocer a Wanda</span><span class="ghost">Ver todas →</span></div>
+        </div>
+      </div>
+      <div class="cap"><b data-n="3">Casa de acogida</b><span>foto primero · tarjeta y barra</span></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="cell a4">
+      <div class="shot">
+        <div class="nav"><span class="brand"><i></i>CER Molina Segura</span><span class="links"><span>Adopciones</span><span>Colonias</span><span>Contacto</span></span></div>
+        <div class="hero">
+          <h2>Gatos en adopción</h2>
+          <p>14 fichas reales. Filtra por sexo y edad.</p>
+          <div class="filters"><span class="on">Todos</span><span>Machos</span><span>Hembras</span><span>Gatitos</span></div>
+          <div class="cards">
+            <div><img src="../web/assets/cats-photo/blas.webp" alt=""><b>Blas</b><span>1 año · macho</span></div>
+            <div><img src="../web/assets/cats-photo/lila.webp" alt=""><b>Lila</b><span>4 años · hembra</span></div>
+            <div><img src="../web/assets/cats-photo/teo.webp" alt=""><b>Teo</b><span>2 años · macho</span></div>
+            <div><img src="../web/assets/cats-photo/noa.webp" alt=""><b>Noa</b><span>3 años · hembra</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap disc"><b data-n="4">Directorio de la casa</b><span><em>descartada</em> · clara pero genérica</span></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="cell a5">
+      <div class="shot">
+        <div class="nav"><span class="brand"><i></i>CER Molina Segura</span><span class="links"><span>Adopciones</span><span>Colonias</span><span>Contacto</span></span></div>
+        <div class="rings"></div>
+        <div class="hero">
+          <div>
+            <div class="kick">Archivo de colonias</div>
+            <h2>Ficha de<br>observatorio.</h2>
+            <p>Cada gato, una ficha con fecha, estado y seguimiento. El archivo como forma de cuidado.</p>
+          </div>
+          <div class="pic"><img src="../web/assets/cats-photo/principe.webp" alt="Príncipe"></div>
+        </div>
+        <div class="mark">FICHA 014</div>
+      </div>
+      <div class="cap disc"><b data-n="5">Ficha de observatorio</b><span><em>descartada</em> · gesto temático</span></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="cell a6">
+      <div class="shot">
+        <div class="inner">
+          <div class="nav"><span class="brand"><i></i>CER Molina Segura</span><span class="links"><span>Adopciones</span><span>Colonias</span><span>Contacto</span></span></div>
+          <div class="hero">
+            <div class="vert">Expediente de adopción</div>
+            <div class="copy">
+              <div class="kick">Hoja de archivo</div>
+              <h2>Una ficha,<br>una vida.</h2>
+              <p>El expediente que CER comparte cuando un gato cambia de casa.</p>
+              <span class="stamp">En adopción</span>
+            </div>
+            <div class="pic"><img src="../web/assets/cats-photo/salem.webp" alt="Salem"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap disc"><b data-n="6">Hoja de archivo</b><span><em>descartada</em> · clásica y formal</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

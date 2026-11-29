@@ -1,0 +1,234 @@
+{
+  "site": {
+    "name": "CER Molina Segura",
+    "long": "Asociación Colonias Felinas CER Molina de Segura",
+    "place": "Molina de Segura, Murcia",
+    "email": "cermolinadesegura@gmail.com",
+    "instagram": "https://www.instagram.com/cermolinadesegura/",
+    "facebook": "https://www.facebook.com/CERMolinadeSegura/",
+    "tiktok": "https://www.tiktok.com/@cermolinadesegura",
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLSdki74okfXOeDqiX-YLepdKr16wm3xGk-8C0uN4wyFbni9ymQ/viewform"
+  },
+  "nav": [
+    {
+      "key": "inicio",
+      "label": "Inicio",
+      "href": "index.html"
+    },
+    {
+      "key": "nosotros",
+      "label": "Sobre nosotros",
+      "href": "http://localhost:4322/cer-molina-ser/sobre-nosotros"
+    },
+    {
+      "key": "adopciones",
+      "label": "Adopciones",
+      "href": "adoptar.html",
+      "children": [
+        {
+          "label": "Cómo adoptar",
+          "href": "adoptar.html"
+        },
+        {
+          "label": "Gatos en adopción",
+          "href": "gatos.html"
+        }
+      ]
+    },
+    {
+      "key": "colonias",
+      "label": "Colonias felinas",
+      "href": "http://localhost:4322/cer-molina-ser/colonias-felinas"
+    },
+    {
+      "key": "voluntariado",
+      "label": "Voluntariado",
+      "href": "http://localhost:4322/cer-molina-ser/voluntariado"
+    },
+    {
+      "key": "socios",
+      "label": "Hazte socio/a",
+      "href": "http://localhost:4322/cer-molina-ser/socios"
+    },
+    {
+      "key": "donaciones",
+      "label": "Donaciones",
+      "href": "http://localhost:4322/cer-molina-ser/donaciones"
+    },
+    {
+      "key": "recursos",
+      "label": "Recursos",
+      "href": "http://localhost:4322/cer-molina-ser/recursos"
+    },
+    {
+      "key": "noticias",
+      "label": "Noticias",
+      "href": "http://localhost:4322/cer-molina-ser/noticias"
+    },
+    {
+      "key": "contacto",
+      "label": "Contacto",
+      "href": "http://localhost:4322/cer-molina-ser/contacto"
+    }
+  ],
+  "cats": [
+    {
+      "slug": "blas",
+      "name": "Blas",
+      "sex": "m",
+      "age": "1 año",
+      "bucket": "joven",
+      "character": "Sociable y cariñoso",
+      "note": null
+    },
+    {
+      "slug": "carlitos",
+      "name": "Carlitos",
+      "sex": "m",
+      "age": "1 año",
+      "bucket": "joven",
+      "character": "Sociable y cariñoso",
+      "note": null
+    },
+    {
+      "slug": "lila",
+      "name": "Lila",
+      "sex": "h",
+      "age": "4 años",
+      "bucket": "adulto",
+      "character": "Extremadamente cariñosa",
+      "note": "Caso especial: está en la calle y necesita una familia que la acoja y le enseñe lo que es un hogar. Adopción preferible en Murcia."
+    },
+    {
+      "slug": "lorna",
+      "name": "Lorna",
+      "sex": "h",
+      "age": "2 meses",
+      "bucket": "gatito",
+      "character": "Gatita de colonia",
+      "note": null
+    },
+    {
+      "slug": "noa",
+      "name": "Noa",
+      "sex": "h",
+      "age": "1 año",
+      "bucket": "joven",
+      "character": "Extremadamente cariñosa",
+      "note": "Caso especial: está en la calle y necesita una familia que la acoja y le enseñe lo que es un hogar. Adopción solo en Murcia."
+    },
+    {
+      "slug": "principe",
+      "name": "Príncipe",
+      "sex": "m",
+      "age": "1 año y medio",
+      "bucket": "joven",
+      "character": "Cariñoso y súper sociable",
+      "note": null
+    },
+    {
+      "slug": "romeo",
+      "name": "Romeo",
+      "sex": "m",
+      "age": "4 años",
+      "bucket": "adulto",
+      "character": "Cariñoso",
+      "note": null
+    },
+    {
+      "slug": "rosita",
+      "name": "Rosita",
+      "sex": "h",
+      "age": "3 años",
+      "bucket": "adulto",
+      "character": "Buena y tranquila",
+      "note": null
+    },
+    {
+      "slug": "salem",
+      "name": "Salem",
+      "sex": "m",
+      "age": "2 años",
+      "bucket": "joven",
+      "character": "Súper sociable",
+      "note": null
+    },
+    {
+      "slug": "saly",
+      "name": "Saly",
+      "sex": "h",
+      "age": "8 meses",
+      "bucket": "joven",
+      "character": "Cariñosa y sociable",
+      "note": null
+    },
+    {
+      "slug": "tarzan",
+      "name": "Tarzán",
+      "sex": "m",
+      "age": "4 años",
+      "bucket": "adulto",
+      "character": "Extremadamente cariñoso y curioso",
+      "note": "Caso especial: está en la calle y necesita una familia que lo acoja y le enseñe lo que es un hogar."
+    },
+    {
+      "slug": "teo",
+      "name": "Teo",
+      "sex": "m",
+      "age": "2 años",
+      "bucket": "joven",
+      "character": "Sociable",
+      "note": null
+    },
+    {
+      "slug": "wanda",
+      "name": "Wanda",
+      "sex": "h",
+      "age": "2 meses",
+      "bucket": "gatito",
+      "character": "Cariñosa y juguetona",
+      "note": null
+    },
+    {
+      "slug": "zoe",
+      "name": "Zoe",
+      "sex": "h",
+      "age": "8 meses",
+      "bucket": "joven",
+      "character": "Sociable y tranquilo",
+      "note": null
+    }
+  ],
+  "stats": {
+    "total": 14,
+    "machos": 7,
+    "hembras": 7,
+    "gatitos": 2
+  },
+  "pages": [
+    {
+      "key": "index",
+      "file": "index.html",
+      "label": "Inicio",
+      "title": "Gatos en adopción"
+    },
+    {
+      "key": "gatos",
+      "file": "gatos.html",
+      "label": "Gatos",
+      "title": "Gatos en adopción"
+    },
+    {
+      "key": "ficha",
+      "file": "ficha.html",
+      "label": "Ficha",
+      "title": "Blas"
+    },
+    {
+      "key": "adoptar",
+      "file": "adoptar.html",
+      "label": "Adoptar",
+      "title": "Cómo adoptar"
+    }
+  ]
+}

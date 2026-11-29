@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de gestión · CER Molina Segura</title>
+<meta name="description" content="Prototipo local del panel de gestión de CER Molina Segura: gatos, noticias, equipo y recursos.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../web/assets/logo.webp">
+<link rel="preload" href="../web/assets/fonts/montserrat-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/assets/fonts/montserrat-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/easymde/easymde.min.css">
+<link rel="stylesheet" href="style.css?v=20261129-7">
+<script src="vendor/easymde/easymde.min.js" defer></script>
+<script src="app.js?v=20261129-6" defer></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"/><path d="m4 12 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4.5" ry="3.6"/><ellipse cx="6.1" cy="10.5" rx="1.7" ry="2.2"/><ellipse cx="17.9" cy="10.5" rx="1.7" ry="2.2"/><ellipse cx="9.1" cy="6.2" rx="1.6" ry="2.1"/><ellipse cx="14.9" cy="6.2" rx="1.6" ry="2.1"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4Z"/><path d="M19 8h1.5a1.5 1.5 0 0 1 1.5 1.5V17a3 3 0 0 1-3 3"/><path d="M8 8h6M8 12h6M8 16h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20v-1.1A5.4 5.4 0 0 1 8.9 13h.2a5.4 5.4 0 0 1 5.4 5.4V20"/><path d="M16 5.2a3.1 3.1 0 0 1 0 5.6"/><path d="M17.5 13.2a5.2 5.2 0 0 1 3.5 4.9V20"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><path d="M14 8l4 4-4 4"/><path d="M9 12h9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 6 3 3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.8 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 5.5v16"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3 7.8 7.5 9.5 4.5-1.7 7.5-4.9 7.5-9.5V6Z"/><path d="M12 8v4M12 15h.01"/></symbol>
+  <symbol id="i-signature" viewBox="0 0 24 24"><path d="M4 17c2.5 0 4-1.5 5.5-4S12 7 14 7s2 1.4 1 3-3 5-1.5 6 4-1 5.5-2"/><path d="M4 21h16"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.8a5.2 5.2 0 0 0-7.4 0L12 7.2l-1.4-1.4a5.2 5.2 0 1 0-7.4 7.4L12 22l8.8-8.8a5.2 5.2 0 0 0 0-7.4Z"/></symbol>
+  <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M5 3v6a4 4 0 0 0 8 0V3"/><path d="M9 13v3a5 5 0 0 0 10 0v-1"/><circle cx="19" cy="11" r="2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 18 5-5 3 3 2-2 4 4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14 4l3-3"/><path d="M21 19v-5h-5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h8a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 7 5 5-5 5"/><path d="M20 12h-8a6 6 0 0 0-6 6"/></symbol>
+</svg>
+
+<!-- ══════════════════════ LOGIN ══════════════════════ -->
+<div id="login-screen" hidden>
+  <a class="skip-link" href="#login-content">Saltar al formulario</a>
+  <main id="login-content" class="login-main" tabindex="-1">
+    <div class="login-shell">
+      <section class="login-media" aria-label="CER Molina Segura">
+        <img src="../web/assets/cats-photo/lila.webp" alt="Lila, una gata en adopción, mirando a cámara" width="520" height="520" fetchpriority="high" decoding="async">
+        <div class="login-media-top">
+          <img class="login-logo" src="../web/assets/logo.webp" alt="" width="46" height="46">
+          <div>
+            <strong>CER Molina Segura</strong>
+            <span>Panel de gestión</span>
+          </div>
+        </div>
+        <div class="login-media-copy">
+          <h1>Cada ficha puede ser una casa.</h1>
+          <p>El tablón interno para cuidar los gatos, las noticias, el equipo y los recursos de la asociación.</p>
+          <div class="login-media-meta">
+            <span>Gatos</span><span>Noticias</span><span>Equipo</span><span>Recursos</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="login-panel">
+        <div class="login-box">
+          <a class="brand-mobile" href="?screen=dashboard">
+            <img src="../web/assets/logo.webp" alt="" width="42" height="42">
+            <div><strong>CER Molina Segura</strong><span>Panel de gestión</span></div>
+          </a>
+          <p class="eyebrow">Acceso interno</p>
+          <h2>El tablón de CER, por dentro.</h2>
+          <p class="lead">Entra para preparar fichas, noticias y materiales. La web pública se conectará en la siguiente fase.</p>
+
+          <form class="login-form" id="login-form" novalidate>
+            <p class="form-error" id="login-error" role="alert" hidden>
+              <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+              <span>Escribe tu correo y tu contraseña para continuar.</span>
+            </p>
+            <div class="field">
+              <label for="login-email">Correo</label>
+              <input id="login-email" name="email" type="email" autocomplete="username" placeholder="tu@email.com" required>
+            </div>
+            <div class="field">
+              <label for="login-password">Contraseña</label>
+              <div class="input-action">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+                <button class="btn btn-secondary btn-sm" type="button" id="toggle-password" aria-pressed="false">Mostrar</button>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit" id="login-submit" style="width:100%">Entrar en el prototipo</button>
+          </form>
+
+          <p class="login-note"><strong>Prototipo local.</strong> No hay autenticación real ni conexión con Firestore. En producción, Firebase Auth gestionará el acceso y el restablecimiento de contraseña.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ══════════════════════ APP ══════════════════════ -->
+<div class="app" id="app-shell">
+  <a class="skip-link" href="#admin-main">Saltar al contenido</a>
+
+  <aside class="sidebar" id="sidebar" aria-label="Navegación del panel">
+    <a class="brand" href="?screen=dashboard">
+      <img class="brand-logo" src="../web/assets/logo.webp" alt="" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">CER Molina Segura</span>
+        <span class="brand-sub">Panel de gestión</span>
+      </span>
+    </a>
+
+    <nav class="sidebar-nav" aria-label="Secciones del panel">
+      <div class="nav-group">
+        <p class="nav-label">Contenido</p>
+        <a class="nav-link" href="?screen=dashboard" data-nav="dashboard">
+          <svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>
+          <span>Panel</span>
+        </a>
+        <a class="nav-link" href="?screen=gatos" data-nav="gatos">
+          <svg class="ico" aria-hidden="true"><use href="#i-paw"/></svg>
+          <span>Gatos</span>
+          <span class="nav-count" id="nav-count-cats">118</span>
+        </a>
+        <a class="nav-link" href="?screen=noticias" data-nav="noticias">
+          <svg class="ico" aria-hidden="true"><use href="#i-news"/></svg>
+          <span>Noticias</span>
+          <span class="nav-count" id="nav-count-posts">4</span>
+        </a>
+        <a class="nav-link" href="?screen=equipo" data-nav="equipo">
+          <svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>
+          <span>Equipo</span>
+          <span class="nav-count" id="nav-count-team">10</span>
+        </a>
+        <a class="nav-link" href="?screen=recursos" data-nav="recursos">
+          <svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>
+          <span>Recursos</span>
+          <span class="nav-count" id="nav-count-resources">7</span>
+        </a>
+      </div>
+
+      <div class="nav-group" id="nav-system">
+        <p class="nav-label">Sistema</p>
+        <a class="nav-link" href="?screen=usuarios" data-nav="usuarios" id="nav-users">
+          <svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>
+          <span>Usuarios</span>
+          <span class="nav-count" id="nav-count-users">2</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <p class="nav-label">Prototipo</p>
+        <a class="nav-link" href="?screen=estados" data-nav="estados">
+          <svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>
+          <span>Estados y piezas</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="account-card">
+        <span class="avatar" aria-hidden="true">AC</span>
+        <div class="account-copy">
+          <strong>Cuenta de ejemplo</strong>
+          <span id="role-label">Administración</span>
+        </div>
+        <button class="icon-btn" type="button" id="logout-btn" aria-label="Cerrar sesión">
+          <svg class="ico" aria-hidden="true"><use href="#i-logout"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+  <div class="app-main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Migas de pan">
+        <a href="?screen=dashboard">Panel</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="chip chip-proto" id="role-chip">Administración</span>
+        <a class="topbar-link" href="../web/?screen=portada" target="_blank" rel="noopener">
+          Ver prototipo web
+          <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main id="admin-main" class="content" tabindex="-1">
+
+      <!-- ── DASHBOARD ─────────────────────────────────────── -->
+      <section class="screen" data-view="dashboard" hidden>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <p class="eyebrow">Panel de gestión</p>
+            <h1 tabindex="-1">El día en CER.</h1>
+            <p class="lead">Prepara fichas, publica noticias y mantén el equipo y los recursos al día. La web pública se conectará con el rediseño B.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-primary" href="?screen=gato&mode=new">
+              <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+              Nuevo gato
+            </a>
+            <a class="btn btn-secondary" href="?screen=noticia&mode=new">
+              <svg class="ico" aria-hidden="true"><use href="#i-news"/></svg>
+              Nueva noticia
+            </a>
+          </div>
+        </div>
+
+        <section class="welcome card" aria-labelledby="welcome-title">
+          <div class="welcome-copy">
+            <p class="eyebrow">Contenido vivo</p>
+            <h2 id="welcome-title" style="font-size:clamp(1.65rem,2.4vw,2.05rem);letter-spacing:-.04em;max-width:16ch">Catorce gatos esperan familia.</h2>
+            <p class="lead"><strong data-count="available">14</strong> fichas están en adopción, <strong data-count="adopted">103</strong> gatos ya encontraron casa y <strong data-count="memory">1</strong> está en memoria. Todo se prepara desde aquí.</p>
+            <div class="welcome-actions">
+              <a class="btn btn-primary" href="?screen=gatos">Ver gatos</a>
+              <a class="btn btn-ghost" href="?screen=equipo">Revisar equipo</a>
+            </div>
+          </div>
+          <figure class="welcome-media">
+            <img src="../web/assets/cats-photo/wanda.webp" alt="Wanda, una gatita atigrada en adopción" width="520" height="520" loading="lazy" decoding="async">
+            <figcaption>
+              <div><strong>Wanda</strong><span>2 meses · En adopción</span></div>
+              <span>Ficha real</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <div class="stat-grid" aria-label="Resumen de contenido">
+          <div class="stat">
+            <span class="stat-num" data-count="available">14</span>
+            <span class="stat-label">En adopción</span>
+            <span class="stat-note">Fichas publicadas</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="adopted">103</span>
+            <span class="stat-label">Adoptados</span>
+            <span class="stat-note">Ya en su casa</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="posts">4</span>
+            <span class="stat-label">Noticias</span>
+            <span class="stat-note"><strong data-count="drafts">1</strong> en borrador</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="team">10</span>
+            <span class="stat-label">Roles de equipo</span>
+            <span class="stat-note"><strong data-count="team-pending">10</strong> sin nombre</span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="card card-pad" aria-labelledby="pending-title">
+            <div class="section-head">
+              <div>
+                <h2 id="pending-title">Lo que falta por completar</h2>
+                <p>Datos reales del repositorio y del prototipo B. Nada inventado.</p>
+              </div>
+              <a class="text-btn" href="?screen=equipo">Revisar</a>
+            </div>
+            <ul class="pending-list" id="pending-list">
+              <li>
+                <span class="pending-mark" aria-hidden="true">10</span>
+                <div class="pending-copy"><strong>Roles de equipo sin nombre ni foto</strong><span>El prototipo B define diez frentes de trabajo. CER todavía no ha facilitado los nombres.</span></div>
+                <a class="pending-link" href="?screen=equipo">Equipo</a>
+              </li>
+              <li>
+                <span class="pending-mark" aria-hidden="true">4</span>
+                <div class="pending-copy"><strong>Recursos sin enlace</strong><span>Guía, protocolo, denuncia y acuerdo de voluntariado están pendientes de URL.</span></div>
+                <a class="pending-link" href="?screen=recursos">Recursos</a>
+              </li>
+              <li>
+                <span class="pending-mark" aria-hidden="true">1</span>
+                <div class="pending-copy"><strong>Noticia en borrador</strong><span>La entrada de normativas se muestra como borrador para probar el estado.</span></div>
+                <a class="pending-link" href="?screen=noticias">Noticias</a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card card-pad" aria-labelledby="quick-title">
+            <div class="section-head">
+              <div>
+                <h2 id="quick-title">Atajos</h2>
+                <p>Las cuatro tareas que más se repiten.</p>
+              </div>
+            </div>
+            <div class="quick-grid">
+              <a class="quick-link" href="?screen=gato&mode=new">
+                <svg class="ico" aria-hidden="true"><use href="#i-paw"/></svg>
+                <div>Nuevo gato<span>Añadir una ficha</span></div>
+              </a>
+              <a class="quick-link" href="?screen=noticia&mode=new">
+                <svg class="ico" aria-hidden="true"><use href="#i-news"/></svg>
+                <div>Nueva noticia<span>Escribir una entrada</span></div>
+              </a>
+              <a class="quick-link" href="?screen=miembro&mode=new">
+                <svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>
+                <div>Añadir miembro<span>Completar el equipo</span></div>
+              </a>
+              <a class="quick-link" href="?screen=recurso&mode=new">
+                <svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>
+                <div>Añadir recurso<span>Enlazar un documento</span></div>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <div class="notice phase-note">
+          <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><strong>Fase 0.2.0.</strong> Este panel funciona en local. Los cambios se guardan en memoria y no llegan a la web pública. La conexión con Firestore y el rediseño B llegan en la siguiente fase.</p>
+        </div>
+      </section>
+
+      <!-- ── GATOS ─────────────────────────────────────────── -->
+      <section class="screen" data-view="gatos" hidden>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <div class="crumbs"><a href="?screen=dashboard">Panel</a><span class="sep">/</span><span>Gatos</span></div>
+            <h1 tabindex="-1">Gatos</h1>
+            <p class="lead">Fichas en adopción, adoptados y memoria. Las fotos y los datos vienen del repositorio real.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-primary" href="?screen=gato&mode=new">
+              <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+              Nuevo gato
+            </a>
+          </div>
+        </div>
+
+        <div class="toolbar card">
+          <div class="seg" role="group" aria-label="Filtrar por estado">
+            <button type="button" data-cat-status="all" aria-pressed="true">Todos <span class="count" data-count="all">118</span></button>
+            <button type="button" data-cat-status="available" aria-pressed="false">En adopción <span class="count" data-count="available">14</span></button>
+            <button type="button" data-cat-status="adopted" aria-pressed="false">Adoptados <span class="count" data-count="adopted">103</span></button>
+            <button type="button" data-cat-status="memory" aria-pressed="false">Memoria <span class="count" data-count="memory">1</span></button>
+          </div>
+          <div class="toolbar-row">
+            <div class="filter" style="flex:1;min-width:220px">
+              <label class="filter-label" for="cat-search">Buscar</label>
+              <div class="search">
+                <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="cat-search" type="search" placeholder="Nombre, slug o carácter" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <label class="select-inline" for="cat-sex">Sexo
+              <select id="cat-sex">
+                <option value="all">Todos</option>
+                <option value="m">Machos</option>
+                <option value="h">Hembras</option>
+                <option value="">Sin dato</option>
+              </select>
+            </label>
+            <button class="text-btn" type="button" id="cat-reset">Limpiar</button>
+          </div>
+        </div>
+
+        <p class="results-line"><span id="cat-results" aria-live="polite">25 fichas en la muestra</span></p>
+
+        <div class="table-card">
+          <table class="data-table">
+            <caption class="visually-hidden">Fichas de gatos</caption>
+            <thead>
+              <tr><th scope="col">Gato</th><th scope="col">Estado</th><th scope="col">Sexo</th><th scope="col">Edad</th><th scope="col">Acciones</th></tr>
+            </thead>
+            <tbody id="cats-body"></tbody>
+          </table>
+          <div class="empty" id="cats-empty" hidden>
+            <span class="empty-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-paw"/></svg></span>
+            <h2>No hay gatos con estos filtros.</h2>
+            <p>Prueba con otro estado, otro sexo o borra la búsqueda. Los catorce gatos en adopción siguen en el panel.</p>
+            <button class="btn btn-primary" type="button" id="cat-empty-reset">Quitar filtros</button>
+          </div>
+        </div>
+        <p class="table-note">Muestra del prototipo: 25 fichas cargadas de 118 reales. En producción, la tabla se pagina y carga desde Firestore.</p>
+      </section>
+
+      <!-- ── EDITOR GATO ───────────────────────────────────── -->
+      <section class="screen" data-view="gato" hidden>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <div class="crumbs"><a href="?screen=gatos">Gatos</a><span class="sep">/</span><span id="cat-crumb">Nuevo gato</span></div>
+            <h1 id="cat-editor-title" tabindex="-1">Nuevo gato</h1>
+            <p class="lead" id="cat-editor-lead">Rellena la ficha y revisa cómo se verá en la web B.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary top-save" type="submit" form="cat-form">Guardar</button>
+            <button class="btn btn-secondary" type="button" id="cat-preview-btn">
+              <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>
+              Vista previa
+            </button>
+          </div>
+        </div>
+
+        <form id="cat-form" class="editor" novalidate data-id="">
+          <div class="editor-main">
+            <p class="form-error" id="cat-form-error" role="alert" hidden>
+              <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+              <span>Revisa los campos marcados.</span>
+            </p>
+
+            <section class="card form-card" aria-labelledby="cat-identity-title">
+              <div class="section-head">
+                <div><h2 id="cat-identity-title">Identidad</h2><p>Lo que se ve primero en la ficha.</p></div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="cat-name">Nombre <span class="req">*</span></label>
+                  <input id="cat-name" name="name" type="text" placeholder="Blas" required autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="cat-slug">Slug</label>
+                  <div class="input-action">
+                    <input id="cat-slug" name="slug" type="text" placeholder="blas" autocomplete="off">
+                    <button class="btn btn-secondary btn-sm" type="button" id="cat-slug-btn">Generar</button>
+                  </div>
+                  <p class="hint">La URL pública se generará con este texto. Minúsculas, números y guiones.</p>
+                </div>
+                <div class="field">
+                  <label for="cat-sex-field">Sexo</label>
+                  <select id="cat-sex-field" name="sex">
+                    <option value="">Sin dato</option>
+                    <option value="m">Macho</option>
+                    <option value="h">Hembra</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cat-age">Edad</label>
+                  <input id="cat-age" name="age" type="text" placeholder="1 año" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="cat-color">Color</label>
+                  <input id="cat-color" name="color" type="text" placeholder="Atigrado, negro, carey..." autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="cat-character">Carácter</label>
+                  <input id="cat-character" name="character" type="text" placeholder="Sociable y cariñoso" autocomplete="off">
+                </div>
+              </div>
+            </section>
+
+            <section class="card form-card" aria-labelledby="cat-story-title">
+              <div class="section-head">
+                <div><h2 id="cat-story-title">Historia</h2><p>Información útil para la familia adoptante.</p></div>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="cat-note">Caso especial</label>
+                  <textarea id="cat-note" name="note" placeholder="Si necesita una familia concreta, si está en la calle, si solo se adopta en Murcia..."></textarea>
+                  <p class="hint">Se muestra como aviso destacado en la ficha. Déjalo vacío si no aplica.</p>
+                </div>
+                <div class="field full">
+                  <label for="cat-description">Descripción</label>
+                  <textarea id="cat-description" name="description" placeholder="Cómo es, con qué se lleva bien, qué necesita..."></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="card form-card" aria-labelledby="cat-photos-title">
+              <div class="section-head">
+                <div><h2 id="cat-photos-title">Fotos</h2><p>Una principal y, si hace falta, una galería corta.</p></div>
+              </div>
+              <div class="uploader">
+                <div class="uploader-preview" id="cat-photo-preview">
+                  <div class="uploader-empty"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span>Sin foto</span></div>
+                </div>
+                <div class="uploader-copy">
+                  <label class="field-label" for="cat-photo-input">Foto principal</label>
+                  <div class="uploader-actions">
+                    <label class="btn btn-secondary btn-sm" for="cat-photo-input">
+                      <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>
+                      Elegir foto
+                    </label>
+                    <input id="cat-photo-input" type="file" accept="image/*" hidden>
+                    <button class="btn btn-ghost btn-sm" type="button" id="cat-photo-clear">Quitar</button>
+                  </div>
+                  <p class="hint">Formato vertical 4:5. En producción se sube a Cloudinary y se guarda el public_id.</p>
+                  <div class="field" style="margin-top:12px">
+                    <label for="cat-alt">Texto alternativo</label>
+                    <input id="cat-alt" name="alt" type="text" placeholder="Retrato de Blas, un gato en adopción" autocomplete="off">
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:20px">
+                <span class="field-label">Galería</span>
+                <div class="gallery-grid" id="cat-gallery-grid">
+                  <label class="gallery-add" for="cat-gallery-input">
+                    <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+                    Añadir
+                  </label>
+                  <input id="cat-gallery-input" type="file" accept="image/*" multiple hidden>
+                </div>
+                <p class="hint">Máximo 4 fotos. La principal siempre va primero.</p>
+              </div>
+            </section>
+          </div>
+
+          <aside class="editor-side">
+            <section class="card form-card" aria-labelledby="cat-publish-title">
+              <div class="section-head"><div><h2 id="cat-publish-title">Publicación</h2></div></div>
+              <div class="field" style="margin-bottom:14px">
+                <label for="cat-status">Estado</label>
+                <select id="cat-status" name="status">
+                  <option value="available">En adopción</option>
+                  <option value="adopted">Adoptado</option>
+                  <option value="foster">En acogida</option>
+                  <option value="memory">Memoria</option>
+                </select>
+              </div>
+              <div class="switch-row">
+                <div class="switch-copy"><strong>Visible en la web</strong><span>La ficha se muestra en el listado público.</span></div>
+                <label class="switch"><input id="cat-published" name="published" type="checkbox" checked><span class="switch-track"></span><span class="switch-thumb"></span></label>
+              </div>
+              <div class="switch-row">
+                <div class="switch-copy"><strong>Destacado</strong><span>Puede aparecer en portada o en el bloque principal.</span></div>
+                <label class="switch"><input id="cat-featured" name="featured" type="checkbox"><span class="switch-track"></span><span class="switch-thumb"></span></label>
+              </div>
+              <div class="field" style="margin-top:12px">
+                <label for="cat-order">Orden</label>
+                <input id="cat-order" name="order" type="number" min="0" step="1" value="1">
+                <p class="hint">Los números bajos salen antes.</p>
+              </div>
+              <div class="editor-role-note" id="cat-role-note" hidden>
+                <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+                <span>Estás viendo el panel como editora. Puedes guardar cambios, pero solo administración publica o archiva.</span>
+              </div>
+            </section>
+
+            <section class="card form-card" aria-labelledby="cat-preview-title">
+              <div class="section-head"><div><h2 id="cat-preview-title">Vista previa B</h2></div></div>
+              <div class="preview-panel">
+                <div class="preview-label"><span>Ficha pública</span><span>Borrador</span></div>
+                <div class="preview-ficha">
+                  <div id="cat-preview-photo-wrap">
+                    <div class="uploader-empty" style="width:96px;height:120px;border:1px dashed var(--line-strong);border-radius:14px;background:var(--paper)"><svg class="ico" aria-hidden="true"><use href="#i-paw"/></svg><span>Foto</span></div>
+                  </div>
+                  <div>
+                    <span class="status status-available" id="cat-preview-status">En adopción</span>
+                    <h3 id="cat-preview-name" style="margin-top:7px">Nombre del gato</h3>
+                    <p class="preview-meta" id="cat-preview-meta">Macho · 1 año</p>
+                    <p class="preview-char" id="cat-preview-character">Carácter pendiente</p>
+                    <p class="preview-note" id="cat-preview-note">Sin caso especial.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card form-card admin-only" id="cat-danger-zone">
+              <div class="section-head"><div><h2>Archivar</h2><p>La ficha dejará de aparecer en el panel y en la web.</p></div></div>
+              <button class="btn btn-danger" type="button" id="cat-archive">Archivar ficha</button>
+            </section>
+          </aside>
+
+          <div class="save-bar">
+            <p id="cat-save-note"><strong>Cambios sin guardar.</strong> El prototipo los mantiene en memoria.</p>
+            <div class="save-actions">
+              <a class="btn btn-ghost" href="?screen=gatos">Cancelar</a>
+              <button class="btn btn-primary" type="submit" id="cat-save">Guardar cambios</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ── NOTICIAS ──────────────────────────────────────── -->
+      <section class="screen" data-view="noticias" hidden>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <div class="crumbs"><a href="?screen=dashboard">Panel</a><span class="sep">/</span><span>Noticias</span></div>
+            <h1 tabindex="-1">Noticias</h1>
+            <p class="lead">Entradas reales del blog actual. La de normativas se muestra como borrador para probar el estado.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-primary" href="?screen=noticia&mode=new">
+              <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+              Nueva noticia
+            </a>
+          </div>
+        </div>
+
+        <div class="toolbar card">
+          <div class="seg" role="group" aria-label="Filtrar noticias">
+            <button type="button" data-post-status="all" aria-pressed="true">Todas <span class="count" data-count="posts">4</span></button>
+            <button type="button" data-post-status="published" aria-pressed="false">Publicadas <span class="count" data-count="posts-published">3</span></button>
+            <button type="button" data-post-status="draft" aria-pressed="false">Borradores <span class="count" data-count="drafts">1</span></button>
+          </div>
+          <div class="toolbar-row">
+            <div class="filter" style="flex:1;min-width:220px">
+              <label class="filter-label" for="post-search">Buscar</label>
+              <div class="search">
+                <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="post-search" type="search" placeholder="Título, etiqueta o extracto" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <button class="text-btn" type="button" id="post-reset">Limpiar</button>
+          </div>
+        </div>
+
+        <p class="results-line"><span id="post-results" aria-live="polite">4 noticias</span><span>Datos reales</span></p>
+
+        <div class="table-card">
+          <table class="data-table">
+            <caption class="visually-hidden">Noticias</caption>
+            <thead><tr><th scope="col">Noticia</th><th scope="col">Etiqueta</th><th scope="col">Fecha</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+            <tbody id="posts-body"></tbody>
+          </table>
+          <div class="empty" id="posts-empty" hidden>
+            <span class="empty-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-news"/></svg></span>
+            <h2>No hay noticias con estos filtros.</h2>
+            <p>Cambia el estado o borra la búsqueda. Las cuatro entradas reales siguen en el panel.</p>
+            <button class="btn btn-primary" type="button" id="post-empty-reset">Quitar filtros</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── EDITOR NOTICIA ────────────────────────────────── -->
+      <section class="screen" data-view="noticia" hidden>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <div class="crumbs"><a href="?screen=noticias">Noticias</a><span class="sep">/</span><span id="post-crumb">Nueva noticia</span></div>
+            <h1 id="post-editor-title" tabindex="-1">Nueva noticia</h1>
+            <p class="lead">Escribe en markdown y revisa la tarjeta tal como se verá en la web B.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary top-save" type="submit" form="post-form">Guardar</button>
+            <button class="btn btn-secondary" type="button" id="post-preview-btn">
+              <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>
+              Vista previa
+            </button>
+          </div>
+        </div>
+
+        <form id="post-form" class="editor" novalidate data-id="">
+          <div class="editor-main">
+            <p class="form-error" id="post-form-error" role="alert" hidden>
+              <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+              <span>Revisa los campos marcados.</span>
+            </p>
+
+            <section class="card form-card" aria-labelledby="post-head-title">
+              <div class="section-head"><div><h2 id="post-head-title">Titular</h2><p>Lo que se lee en el listado y en la tarjeta.</p></div></div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="post-title">Título <span class="req">*</span></label>
+                  <input id="post-title" name="title" type="text" placeholder="Campaña de invierno: refugios que salvan vidas" required autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="post-slug">Slug</label>
+                  <div class="input-action">
+                    <input id="post-slug" name="slug" type="text" placeholder="campana-invierno" autocomplete="off">
+                    <button class="btn btn-secondary btn-sm" type="button" id="post-slug-btn">Generar</button>
+                  </div>
+                  <p class="hint">Conserva los slugs actuales para no romper enlaces.</p>
+                </div>
+                <div class="field">
+                  <label for="post-tag">Etiqueta</label>
+                  <select id="post-tag" name="tag">
+                    <option value="">Sin etiqueta</option>
+                    <option value="Campaña">Campaña</option>
+                    <option value="Éxito">Éxito</option>
+                    <option value="Adopción">Adopción</option>
+                    <option value="Legal">Legal</option>
+                    <option value="Voluntariado">Voluntariado</option>
+                    <option value="Eventos">Eventos</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="post-excerpt">Extracto</label>
+                  <textarea id="post-excerpt" name="excerpt" placeholder="Una o dos frases que resumen la noticia."></textarea>
+                </div>
+                <div class="field">
+                  <label for="post-date">Fecha de publicación</label>
+                  <input id="post-date" name="date" type="date">
+                </div>
+              </div>
+            </section>
+
+            <section class="card form-card" aria-labelledby="post-content-title">
+              <div class="section-head"><div><h2 id="post-content-title">Contenido</h2><p>Markdown sencillo, sin HTML crudo.</p></div></div>
+              <div class="md-head">
+                <div class="md-tabs" role="group" aria-label="Editor de contenido">
+                  <button type="button" data-md-tab="write" aria-pressed="true">Escribir</button>
+                  <button type="button" data-md-tab="preview" aria-pressed="false">Vista previa</button>
+                </div>
+                <span class="md-count" id="post-word-count">0 palabras</span>
+              </div>
+              <div id="md-write">
+                <div class="md-toolbar" role="group" aria-label="Formato de markdown">
+                  <button type="button" data-md-action="undo" title="Deshacer" aria-label="Deshacer"><svg class="ico" aria-hidden="true"><use href="#i-undo"/></svg></button>
+                  <button type="button" data-md-action="redo" title="Rehacer" aria-label="Rehacer"><svg class="ico" aria-hidden="true"><use href="#i-redo"/></svg></button>
+                  <span class="md-toolbar-sep" aria-hidden="true"></span>
+                  <button type="button" data-md-action="bold" title="Negrita" aria-label="Negrita">B</button>
+                  <button type="button" data-md-action="italic" title="Cursiva" aria-label="Cursiva"><em>I</em></button>
+                  <button type="button" data-md-action="h2" title="Subtítulo" aria-label="Subtítulo">H2</button>
+                  <button type="button" data-md-action="list" title="Lista" aria-label="Lista">Lista</button>
+                  <button type="button" data-md-action="link" title="Enlace" aria-label="Enlace">Enlace</button>
+                  <button type="button" data-md-action="image" title="Imagen" aria-label="Imagen">Imagen</button>
+                </div>
+                <div class="md-editor">
+                  <textarea id="post-content" name="content" aria-label="Contenido en markdown" placeholder="Escribe la noticia en markdown. Puedes usar **negrita**, listas y enlaces."></textarea>
+                </div>
+              </div>
+              <div id="md-preview" hidden>
+                <div class="md-preview prose" id="post-md-preview"></div>
+              </div>
+              <details class="md-help">
+                <summary>Guía rápida para escribir</summary>
+                <div class="md-help-body">
+                  <ul>
+                    <li><strong>Negrita:</strong> <code>**texto**</code>. Cursiva: <code>*texto*</code>.</li>
+                    <li><strong>Subtítulo:</strong> empieza la línea con <code>## </code>.</li>
+                    <li><strong>Lista:</strong> empieza cada línea con <code>- </code>.</li>
+                    <li><strong>Enlace:</strong> <code>[texto](https://...)</code>.</li>
+                    <li><strong>Deshacer y rehacer:</strong> botones de la barra o <code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code>. En Mac, <code>Cmd</code>.</li>
+                    <li>Los botones de formato insertan el código. La pestaña <strong>Vista previa</strong> muestra el resultado.</li>
+                  </ul>
+                </div>
+              </details>
+            </section>
+
+            <section class="card form-card" aria-labelledby="post-cover-title">
+              <div class="section-head"><div><h2 id="post-cover-title">Portada</h2><p>Formato horizontal 16:9.</p></div></div>
+              <div class="uploader">
+                <div class="uploader-preview is-wide" id="post-cover-preview">
+                  <div class="uploader-empty"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span>Sin portada</span></div>
+                </div>
+                <div class="uploader-copy">
+                  <div class="uploader-actions">
+                    <label class="btn btn-secondary btn-sm" for="post-cover-input">
+                      <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>
+                      Elegir portada
+                    </label>
+                    <input id="post-cover-input" type="file" accept="image/*" hidden>
+                    <button class="btn btn-ghost btn-sm" type="button" id="post-cover-clear">Quitar</button>
+                  </div>
+                  <p class="hint">En producción se sube a Cloudinary y la web usa f_auto y q_auto.</p>
+                  <div class="field" style="margin-top:12px">
+                    <label for="post-cover-alt">Texto alternativo</label>
+                    <input id="post-cover-alt" name="coverAlt" type="text" placeholder="Describe la imagen de portada" autocomplete="off">
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="editor-side">
+            <section class="card form-card">
+              <div class="section-head"><div><h2>Publicación</h2></div></div>
+              <div class="switch-row">
+                <div class="switch-copy"><strong>Visible en la web</strong><span>Si está apagada, queda como borrador.</span></div>
+                <label class="switch"><input id="post-published" name="published" type="checkbox"><span class="switch-track"></span><span class="switch-thumb"></span></label>
+              </div>
+              <p class="hint" style="margin-top:10px">La entrada Legal se muestra como borrador en este prototipo. En la web actual está publicada.</p>
+              <div class="editor-role-note" id="post-role-note" hidden>
+                <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+                <span>Como editora puedes guardar borradores, pero solo administración publica.</span>
+              </div>
+            </section>
+
+            <section class="card form-card">
+              <div class="section-head"><div><h2>Vista previa B</h2></div></div>
+              <div class="preview-panel preview-news">
+                <div class="preview-label"><span>Tarjeta pública</span><span>Borrador</span></div>
+                <div id="post-preview-cover-wrap">
+                  <div class="preview-cover uploader-empty" style="border:1px dashed var(--line-strong);border-radius:14px"><svg class="ico" aria-hidden="true"><use href="#i-news"/></svg><span>Portada</span></div>
+                </div>
+                <h3 id="post-preview-title">Título de la noticia</h3>
+                <p class="preview-excerpt" id="post-preview-excerpt">El extracto aparecerá aquí.</p>
+                <p class="preview-meta" id="post-preview-meta">Campaña · Sin fecha</p>
+              </div>
+            </section>
+
+            <section class="card form-card admin-only" id="post-danger-zone">
+              <div class="section-head"><div><h2>Archivar</h2><p>La entrada dejará de aparecer en el panel y en la web.</p></div></div>
+              <button class="btn btn-danger" type="button" id="post-archive">Archivar noticia</button>
+            </section>
+          </aside>
+
+          <div class="save-bar">
+            <p id="post-save-note"><strong>Cambios sin guardar.</strong> El prototipo los mantiene en memoria.</p>
+            <div class="save-actions">
+              <a class="btn btn-ghost" href="?screen=noticias">Cancelar</a>
+              <button class="btn btn-primary" type="submit">Guardar cambios</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ── EQUIPO ────────────────────────────────────────── -->
+      <section class="screen" data-view="equipo" hidden>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <div class="crumbs"><a href="?screen=dashboard">Panel</a><span class="sep">/</span><span>Equipo</span></div>
+            <h1 tabindex="-1">Equipo</h1>
+            <p class="lead">Los diez frentes de trabajo del prototipo B. CER todavía no ha facilitado nombres ni fotos reales.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-primary" href="?screen=miembro&mode=new">
+              <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+              Añadir miembro
+            </a>
+          </div>
+        </div>
+
+        <div class="toolbar card">
+          <div class="seg" role="group" aria-label="Filtrar equipo">
+            <button type="button" data-team-filter="all" aria-pressed="true">Todos <span class="count" data-count="team">10</span></button>
+            <button type="button" data-team-filter="named" aria-pressed="false">Con nombre <span class="count" data-count="team-named">0</span></button>
+            <button type="button" data-team-filter="pending" aria-pressed="false">Pendientes <span class="count" data-count="team-pending">10</span></button>
+          </div>
+          <div class="toolbar-row">
+            <div class="filter" style="flex:1;min-width:220px">
+              <label class="filter-label" for="team-search">Buscar</label>
+              <div class="search">
+                <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="team-search" type="search" placeholder="Nombre o área de trabajo" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <button class="text-btn" type="button" id="team-reset">Limpiar</button>
+          </div>
+        </div>
+
+        <p class="results-line"><span id="team-results" aria-live="polite">10 roles</span><span>Prototipo B</span></p>
+
+        <div class="table-card">
+          <table class="data-table">
+            <caption class="visually-hidden">Miembros del equipo</caption>
+            <thead><tr><th scope="col">Miembro</th><th scope="col">Área</th><th scope="col">Estado</th><th scope="col">Orden</th><th scope="col">Acciones</th></tr></thead>
+            <tbody id="team-body"></tbody>
+          </table>
+          <div class="empty" id="team-empty" hidden>
+            <span class="empty-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
+            <h2>No hay miembros con estos filtros.</h2>
+            <p>Cambia el estado o borra la búsqueda. Los diez roles del prototipo siguen en el panel.</p>
+            <button class="btn btn-primary" type="button" id="team-empty-reset">Quitar filtros</button>
+          </div>
+        </div>
+        <p class="table-note">El primer rol usa la foto de ejemplo del prototipo B. El resto queda como “Pendiente de CER” hasta que el refugio facilite los datos.</p>
+      </section>
+
+      <!-- ── EDITOR EQUIPO ─────────────────────────────────── -->
+      <section class="screen" data-view="miembro" hidden>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <div class="crumbs"><a href="?screen=equipo">Equipo</a><span class="sep">/</span><span id="team-crumb">Nuevo miembro</span></div>
+            <h1 id="team-editor-title" tabindex="-1">Nuevo miembro</h1>
+            <p class="lead">El nombre y la foto pueden quedar pendientes. El rol o área es lo que sostiene la sección pública.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary top-save" type="submit" form="team-form">Guardar</button>
+            <button class="btn btn-secondary" type="button" id="team-preview-btn">
+              <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>
+              Vista previa
+            </button>
+          </div>
+        </div>
+
+        <form id="team-form" class="editor" novalidate data-id="">
+          <div class="editor-main">
+            <p class="form-error" id="team-form-error" role="alert" hidden>
+              <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+              <span>Revisa los campos marcados.</span>
+            </p>
+
+            <section class="card form-card" aria-labelledby="team-person-title">
+              <div class="section-head"><div><h2 id="team-person-title">Persona y área</h2><p>Si no hay nombre, la web muestra “Pendiente de CER”.</p></div></div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="team-name">Nombre</label>
+                  <input id="team-name" name="name" type="text" placeholder="Nombre de la persona" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="team-role">Área o rol <span class="req">*</span></label>
+                  <input id="team-role" name="role" type="text" list="team-roles" placeholder="Coordinación" required autocomplete="off">
+                  <datalist id="team-roles">
+                    <option value="Coordinación"></option>
+                    <option value="Alimentación de colonias"></option>
+                    <option value="Capturas y traslados"></option>
+                    <option value="Adopciones"></option>
+                    <option value="Casas de acogida"></option>
+                    <option value="Carnets de alimentador"></option>
+                    <option value="Redes sociales"></option>
+                    <option value="Eventos y mercadillos"></option>
+                    <option value="Documentación y censos"></option>
+                    <option value="Formación de voluntariado"></option>
+                  </datalist>
+                </div>
+                <div class="field full">
+                  <label for="team-bio">Bio corta</label>
+                  <textarea id="team-bio" name="bio" placeholder="Qué hace en la asociación, si quiere contarlo."></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="card form-card" aria-labelledby="team-photo-title">
+              <div class="section-head"><div><h2 id="team-photo-title">Foto</h2><p>Retrato cuadrado, 1:1.</p></div></div>
+              <div class="uploader">
+                <div class="uploader-preview is-square" id="team-photo-preview">
+                  <div class="uploader-empty"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Sin foto</span></div>
+                </div>
+                <div class="uploader-copy">
+                  <div class="uploader-actions">
+                    <label class="btn btn-secondary btn-sm" for="team-photo-input">
+                      <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>
+                      Elegir foto
+                    </label>
+                    <input id="team-photo-input" type="file" accept="image/*" hidden>
+                    <button class="btn btn-ghost btn-sm" type="button" id="team-photo-clear">Quitar</button>
+                  </div>
+                  <p class="hint">Si no hay foto, la tarjeta muestra un marcador de persona y “Pendiente de CER”.</p>
+                  <div class="field" style="margin-top:12px">
+                    <label for="team-alt">Texto alternativo</label>
+                    <input id="team-alt" name="alt" type="text" placeholder="Retrato de la persona" autocomplete="off">
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="editor-side">
+            <section class="card form-card">
+              <div class="section-head"><div><h2>Publicación</h2></div></div>
+              <div class="switch-row">
+                <div class="switch-copy"><strong>Visible en la web</strong><span>Si está apagada, el rol no aparece.</span></div>
+                <label class="switch"><input id="team-published" name="published" type="checkbox" checked><span class="switch-track"></span><span class="switch-thumb"></span></label>
+              </div>
+              <div class="field" style="margin-top:12px">
+                <label for="team-order">Orden</label>
+                <input id="team-order" name="order" type="number" min="0" step="1" value="1">
+                <p class="hint">Los números bajos salen antes.</p>
+              </div>
+              <div class="editor-role-note" id="team-role-note" hidden>
+                <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+                <span>Como editora puedes editar, pero solo administración publica o archiva.</span>
+              </div>
+            </section>
+
+            <section class="card form-card">
+              <div class="section-head"><div><h2>Vista previa B</h2></div></div>
+              <div class="preview-panel">
+                <div class="preview-label"><span>Tarjeta pública</span><span>Equipo</span></div>
+                <div class="preview-team">
+                  <div id="team-preview-photo-wrap">
+                    <div class="uploader-empty" style="width:56px;height:56px;border:1px dashed var(--line-strong);border-radius:14px;background:var(--paper)"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></div>
+                  </div>
+                  <div>
+                    <h3 id="team-preview-name">Sin nombre</h3>
+                    <p id="team-preview-role">Área de trabajo</p>
+                    <span class="pending-tag" id="team-preview-state">Pendiente de CER</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card form-card admin-only" id="team-danger-zone">
+              <div class="section-head"><div><h2>Archivar</h2><p>El rol dejará de aparecer en el equipo.</p></div></div>
+              <button class="btn btn-danger" type="button" id="team-archive">Archivar miembro</button>
+            </section>
+          </aside>
+
+          <div class="save-bar">
+            <p id="team-save-note"><strong>Cambios sin guardar.</strong> El prototipo los mantiene en memoria.</p>
+            <div class="save-actions">
+              <a class="btn btn-ghost" href="?screen=equipo">Cancelar</a>
+              <button class="btn btn-primary" type="submit">Guardar cambios</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ── RECURSOS ──────────────────────────────────────── -->
+      <section class="screen" data-view="recursos" hidden>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <div class="crumbs"><a href="?screen=dashboard">Panel</a><span class="sep">/</span><span>Recursos</span></div>
+            <h1 tabindex="-1">Recursos</h1>
+            <p class="lead">Documentación para la ciudadanía y para voluntariado. Son enlaces externos, no se suben archivos.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-primary" href="?screen=recurso&mode=new">
+              <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+              Añadir recurso
+            </a>
+          </div>
+        </div>
+
+        <div class="toolbar card">
+          <div class="seg" role="group" aria-label="Filtrar recursos por sección">
+            <button type="button" data-resource-section="recursos" aria-pressed="true">Recursos <span class="count" data-count="resources-recursos">4</span></button>
+            <button type="button" data-resource-section="voluntariado" aria-pressed="false">Voluntariado <span class="count" data-count="resources-voluntariado">3</span></button>
+          </div>
+          <div class="toolbar-row">
+            <div class="filter" style="flex:1;min-width:220px">
+              <label class="filter-label" for="resource-search">Buscar</label>
+              <div class="search">
+                <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="resource-search" type="search" placeholder="Título o descripción" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <button class="text-btn" type="button" id="resource-reset">Limpiar</button>
+          </div>
+        </div>
+
+        <p class="results-line"><span id="resource-results" aria-live="polite">4 recursos</span><span>Enlaces pendientes</span></p>
+
+        <div class="table-card">
+          <table class="data-table">
+            <caption class="visually-hidden">Recursos y documentos</caption>
+            <thead><tr><th scope="col">Recurso</th><th scope="col">Sección</th><th scope="col">Enlace</th><th scope="col">Orden</th><th scope="col">Acciones</th></tr></thead>
+            <tbody id="resources-body"></tbody>
+          </table>
+          <div class="empty" id="resources-empty" hidden>
+            <span class="empty-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <h2>No hay recursos con estos filtros.</h2>
+            <p>Cambia la sección o borra la búsqueda. Los siete documentos del prototipo siguen en el panel.</p>
+            <button class="btn btn-primary" type="button" id="resource-empty-reset">Quitar filtros</button>
+          </div>
+        </div>
+        <p class="table-note">Los enlaces están pendientes de CER. El panel solo guarda la URL externa, el icono, la sección y el orden.</p>
+      </section>
+
+      <!-- ── EDITOR RECURSO ────────────────────────────────── -->
+      <section class="screen" data-view="recurso" hidden>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <div class="crumbs"><a href="?screen=recursos">Recursos</a><span class="sep">/</span><span id="resource-crumb">Nuevo recurso</span></div>
+            <h1 id="resource-editor-title" tabindex="-1">Nuevo recurso</h1>
+            <p class="lead">Título, descripción, icono y enlace. Sin subida de PDF ni firma digital.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary top-save" type="submit" form="resource-form">Guardar</button>
+            <button class="btn btn-secondary" type="button" id="resource-preview-btn">
+              <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>
+              Vista previa
+            </button>
+          </div>
+        </div>
+
+        <form id="resource-form" class="editor" novalidate data-id="">
+          <div class="editor-main">
+            <p class="form-error" id="resource-form-error" role="alert" hidden>
+              <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+              <span>Revisa los campos marcados.</span>
+            </p>
+
+            <section class="card form-card" aria-labelledby="resource-info-title">
+              <div class="section-head"><div><h2 id="resource-info-title">Recurso</h2><p>Cómo se presenta en la web y a quién sirve.</p></div></div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="resource-title">Título <span class="req">*</span></label>
+                  <input id="resource-title" name="title" type="text" placeholder="Guía de buenas prácticas" required autocomplete="off">
+                </div>
+                <div class="field full">
+                  <label for="resource-description">Descripción</label>
+                  <textarea id="resource-description" name="description" placeholder="Para qué sirve y a quién va dirigido."></textarea>
+                </div>
+                <div class="field">
+                  <label for="resource-section">Sección</label>
+                  <select id="resource-section" name="section">
+                    <option value="recursos">Recursos</option>
+                    <option value="voluntariado">Voluntariado</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="resource-icon">Icono</label>
+                  <select id="resource-icon" name="icon">
+                    <option value="book">Libro</option>
+                    <option value="file">Documento</option>
+                    <option value="shield">Aviso legal</option>
+                    <option value="signature">Acuerdo</option>
+                    <option value="clipboard">Protocolo</option>
+                    <option value="download">Descarga</option>
+                    <option value="heart">Cuidados</option>
+                    <option value="stethoscope">Salud</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="resource-url">Enlace externo</label>
+                  <input id="resource-url" name="url" type="url" placeholder="https://drive.google.com/..." autocomplete="off">
+                  <p class="hint">Drive, PDF alojado o página. El panel no sube el archivo.</p>
+                </div>
+                <div class="field">
+                  <label for="resource-order">Orden</label>
+                  <input id="resource-order" name="order" type="number" min="0" step="1" value="1">
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="editor-side">
+            <section class="card form-card">
+              <div class="section-head"><div><h2>Publicación</h2></div></div>
+              <div class="switch-row">
+                <div class="switch-copy"><strong>Activo</strong><span>Si está apagado, no se muestra en la web.</span></div>
+                <label class="switch"><input id="resource-active" name="active" type="checkbox" checked><span class="switch-track"></span><span class="switch-thumb"></span></label>
+              </div>
+              <div class="editor-role-note" id="resource-role-note" hidden>
+                <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
+                <span>Como editora puedes preparar el recurso, pero solo administración lo publica o archiva.</span>
+              </div>
+            </section>
+
+            <section class="card form-card">
+              <div class="section-head"><div><h2>Vista previa B</h2></div></div>
+              <div class="preview-panel">
+                <div class="preview-label"><span>Fila pública</span><span>Recursos</span></div>
+                <div class="preview-resource">
+                  <div class="resource-icon" id="resource-preview-icon"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></div>
+                  <div>
+                    <h3 id="resource-preview-title">Título del recurso</h3>
+                    <p id="resource-preview-description">Descripción breve del documento.</p>
+                    <p class="link-state" id="resource-preview-link">Enlace pendiente</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card form-card admin-only" id="resource-danger-zone">
+              <div class="section-head"><div><h2>Archivar</h2><p>El recurso dejará de aparecer en el panel y en la web.</p></div></div>
+              <button class="btn btn-danger" type="button" id="resource-archive">Archivar recurso</button>
+            </section>
+          </aside>
+
+          <div class="save-bar">
+            <p id="resource-save-note"><strong>Cambios sin guardar.</strong> El prototipo los mantiene en memoria.</p>
+            <div class="save-actions">
+              <a class="btn btn-ghost" href="?screen=recursos">Cancelar</a>
+              <button class="btn btn-primary" type="submit">Guardar cambios</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ── USUARIOS ──────────────────────────────────────── -->
+      <section class="screen" data-view="usuarios" hidden>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <div class="crumbs"><a href="?screen=dashboard">Panel</a><span class="sep">/</span><span>Usuarios</span></div>
+            <h1 tabindex="-1">Usuarios</h1>
+            <p class="lead">Cuentas de acceso al panel. Solo administración puede invitar, cambiar roles o desactivar.</p>
+          </div>
+          <div class="page-actions admin-only">
+            <button class="btn btn-primary" type="button" id="invite-user-btn">
+              <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+              Invitar usuario
+            </button>
+          </div>
+        </div>
+
+        <div id="users-admin-content">
+          <div class="notice" style="margin-bottom:16px">
+            <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+            <p><strong>Prototipo.</strong> Las dos cuentas que ves son de ejemplo. En producción, Firebase Auth enviará la invitación y el rol se guardará en Firestore.</p>
+          </div>
+          <p class="results-line"><span id="user-results" aria-live="polite">2 cuentas</span><span>Cuentas de ejemplo</span></p>
+          <div class="table-card">
+            <table class="data-table">
+              <caption class="visually-hidden">Usuarios del panel</caption>
+              <thead><tr><th scope="col">Cuenta</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+              <tbody id="users-body"></tbody>
+            </table>
+            <div class="empty" id="users-empty" hidden>
+              <span class="empty-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
+              <h2>No hay cuentas todavía.</h2>
+              <p>Invita a la primera persona del equipo para que pueda entrar al panel.</p>
+              <button class="btn btn-primary" type="button" id="users-empty-invite">Invitar usuario</button>
+            </div>
+          </div>
+
+          <section class="card card-pad" style="margin-top:18px;max-width:860px">
+            <h2 style="font-size:1.4rem;margin-bottom:8px">Permisos por rol</h2>
+            <p class="lead" style="margin-bottom:10px">Administración puede publicar, archivar y gestionar cuentas. Editora prepara y guarda borradores.</p>
+            <table class="roles-table">
+              <caption class="visually-hidden">Permisos por rol</caption>
+              <thead><tr><th scope="col">Acción</th><th scope="col">Administración</th><th scope="col">Editora</th></tr></thead>
+              <tbody>
+                <tr><td>Ver y editar contenido</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
+                <tr><td>Crear borradores</td><td class="yes">Sí</td><td class="yes">Sí</td></tr>
+                <tr><td>Publicar</td><td class="yes">Sí</td><td class="no">No</td></tr>
+                <tr><td>Archivar o eliminar</td><td class="yes">Sí</td><td class="no">No</td></tr>
+                <tr><td>Gestionar usuarios</td><td class="yes">Sí</td><td class="no">No</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <div class="permission-card" id="users-forbidden" hidden>
+          <span class="chip chip-editor">Solo administración</span>
+          <h2>No tienes permiso para gestionar usuarios.</h2>
+          <p>Puedes editar gatos, noticias, equipo y recursos, pero las cuentas y los roles los gestiona administración.</p>
+          <a class="btn btn-secondary" href="?screen=dashboard">Volver al panel</a>
+        </div>
+      </section>
+
+      <!-- ── ESTADOS ───────────────────────────────────────── -->
+      <section class="screen" data-view="estados" hidden>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <div class="crumbs"><a href="?screen=dashboard">Panel</a><span class="sep">/</span><span>Estados y piezas</span></div>
+            <h1 tabindex="-1">Estados y piezas.</h1>
+            <p class="lead">Los estados que el backend tendrá que devolver: vacío, carga, error, permisos y sesión caducada.</p>
+          </div>
+        </div>
+
+        <div class="states-grid">
+          <section class="card state-card">
+            <h2>Toasts</h2>
+            <p>Confirmaciones y errores de una acción.</p>
+            <button class="btn btn-secondary btn-sm" type="button" data-demo-toast="success">Guardado</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-demo-toast="error">Error de subida</button>
+          </section>
+
+          <section class="card state-card">
+            <h2>Confirmación</h2>
+            <p>Antes de archivar una ficha, una noticia o un recurso.</p>
+            <button class="btn btn-danger btn-sm" type="button" data-demo-confirm>Archivar algo</button>
+          </section>
+
+          <section class="card state-card">
+            <h2>Carga</h2>
+            <p>La tabla se está llenando. Sin animaciones infinitas.</p>
+            <button class="btn btn-secondary btn-sm" type="button" data-demo-loading>Ver carga</button>
+            <div class="state-demo" id="demo-loading">
+              <div class="skeleton"><span class="skeleton-block skeleton-thumb"></span><div class="skeleton-lines"><span class="skeleton-line"></span><span class="skeleton-line short"></span></div></div>
+              <div class="skeleton"><span class="skeleton-block skeleton-thumb"></span><div class="skeleton-lines"><span class="skeleton-line"></span><span class="skeleton-line short"></span></div></div>
+              <div class="skeleton"><span class="skeleton-block skeleton-thumb"></span><div class="skeleton-lines"><span class="skeleton-line"></span><span class="skeleton-line short"></span></div></div>
+            </div>
+          </section>
+
+          <section class="card state-card">
+            <h2>Vacío</h2>
+            <p>Un filtro sin resultados o una sección todavía sin contenido.</p>
+            <div class="state-demo">
+              <div class="empty" style="border-top:0">
+                <span class="empty-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-paw"/></svg></span>
+                <h2>No hay gatos con estos filtros.</h2>
+                <p>Prueba otro estado o borra la búsqueda.</p>
+                <button class="btn btn-primary btn-sm" type="button" data-demo-toast="success">Quitar filtros</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card state-card">
+            <h2>Error</h2>
+            <p>Firestore no responde o una operación falla. Se puede reintentar.</p>
+            <button class="btn btn-secondary btn-sm" type="button" data-demo-error>Ver error</button>
+            <div class="state-demo" id="demo-error" hidden>
+              <div class="error-banner" style="border:0;border-radius:0">
+                <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+                <div><strong>No se pudo cargar la lista.</strong> Comprueba la conexión y vuelve a intentarlo.</div>
+                <button class="btn btn-secondary btn-sm" type="button" data-demo-retry>Reintentar</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card state-card">
+            <h2>Permisos</h2>
+            <p>Una editora intenta una acción reservada a administración.</p>
+            <button class="btn btn-secondary btn-sm" type="button" data-demo-permission>Ver 403</button>
+            <div class="state-demo" id="demo-permission" hidden>
+              <div class="permission-card" style="border:0;border-radius:0;max-width:none">
+                <span class="chip chip-editor">Solo administración</span>
+                <h2>No tienes permiso para archivar.</h2>
+                <p>Puedes editar y guardar cambios, pero archivar y publicar están reservados a administración.</p>
+                <a class="btn btn-secondary btn-sm" href="?screen=equipo">Volver al equipo</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="card state-card">
+            <h2>Sesión caducada</h2>
+            <p>La cookie ya no es válida. Hay que volver a entrar.</p>
+            <button class="btn btn-secondary btn-sm" type="button" data-demo-session>Abrir sesión caducada</button>
+          </section>
+
+          <section class="card state-card">
+            <h2>Permisos por rol</h2>
+            <p>Cambia el rol desde la barra inferior para ver el panel como editora.</p>
+            <button class="btn btn-secondary btn-sm" type="button" data-demo-role>Cambiar a editora</button>
+          </section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ══════════════════════ DIÁLOGOS ══════════════════════ -->
+<dialog class="dialog" id="invite-dialog" aria-labelledby="invite-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="invite-title">Invitar usuario</h2>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Cerrar">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <p>La persona recibirá un enlace de Firebase Auth para crear su contraseña. No hay registro público.</p>
+    <form id="invite-form" novalidate style="margin-top:16px">
+      <p class="form-error" id="invite-error" role="alert" hidden>
+        <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+        <span>Revisa el correo.</span>
+      </p>
+      <div class="field">
+        <label for="invite-email">Correo <span class="req">*</span></label>
+        <input id="invite-email" name="email" type="email" placeholder="persona@ejemplo.com" autocomplete="off" required>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="invite-role">Rol</label>
+        <select id="invite-role" name="role">
+          <option value="editor">Editora</option>
+          <option value="admin">Administración</option>
+        </select>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn btn-secondary" type="button" data-close-dialog>Cancelar</button>
+        <button class="btn btn-primary" type="submit">Enviar invitación</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="confirm-title">Confirmar acción</h2>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Cerrar">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <p id="confirm-message">Esta acción no se puede deshacer en el prototipo.</p>
+    <div class="dialog-actions">
+      <button class="btn btn-secondary" type="button" data-close-dialog>Cancelar</button>
+      <button class="btn btn-danger" type="button" id="confirm-ok">Archivar</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dialog preview-dialog" id="preview-dialog" aria-labelledby="preview-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="preview-title">Vista previa B</h2>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Cerrar">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div id="preview-content"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-secondary" type="button" data-close-dialog>Cerrar</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="session-dialog" aria-labelledby="session-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="session-title">Sesión caducada</h2>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Cerrar">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <p>La cookie de sesión ya no es válida. Vuelve a entrar para seguir trabajando.</p>
+    <div class="dialog-actions">
+      <button class="btn btn-secondary" type="button" data-close-dialog>Más tarde</button>
+      <button class="btn btn-primary" type="button" id="session-login">Volver a entrar</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ══════════════════════ BARRA DE PROTOTIPO ══════════════════════ -->
+<div class="proto-bar" role="region" aria-label="Controles del prototipo">
+  <span class="proto-brand">Admin B</span>
+  <div class="proto-screens">
+    <a class="proto-link" href="?screen=login" data-proto-screen="login">Login</a>
+    <a class="proto-link" href="?screen=dashboard" data-proto-screen="dashboard">Panel</a>
+    <a class="proto-link" href="?screen=gatos" data-proto-screen="gatos">Gatos</a>
+    <a class="proto-link" href="?screen=gato&mode=new" data-proto-screen="gato">Editor gato</a>
+    <a class="proto-link" href="?screen=noticias" data-proto-screen="noticias">Noticias</a>
+    <a class="proto-link" href="?screen=noticia&mode=new" data-proto-screen="noticia">Editor noticia</a>
+    <a class="proto-link" href="?screen=equipo" data-proto-screen="equipo">Equipo</a>
+    <a class="proto-link" href="?screen=miembro&mode=new" data-proto-screen="miembro">Editor equipo</a>
+    <a class="proto-link" href="?screen=recursos" data-proto-screen="recursos">Recursos</a>
+    <a class="proto-link" href="?screen=recurso&mode=new" data-proto-screen="recurso">Editor recurso</a>
+    <a class="proto-link" href="?screen=usuarios" data-proto-screen="usuarios">Usuarios</a>
+    <a class="proto-link" href="?screen=estados" data-proto-screen="estados">Estados</a>
+  </div>
+  <label class="proto-role">Rol
+    <select id="role-select">
+      <option value="admin">Admin</option>
+      <option value="editor">Editora</option>
+    </select>
+  </label>
+  <a class="proto-shot" href="?shot=1" id="shot-link">Ocultar barra</a>
+</div>
+
+</body>
+</html>

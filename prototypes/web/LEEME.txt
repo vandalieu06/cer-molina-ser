@@ -1,0 +1,51 @@
+CER Molina Segura · prototipo para Netlify
+==========================================
+
+QUÉ ES
+------
+Rediseño de la web de CER. La dirección elegida es la B (Casa de acogida), con el
+menú completo: portada, listado de gatos, ficha, cómo adoptar, sobre nosotros,
+donaciones, colonias felinas, voluntariado, hazte socio/a, recursos, noticias con
+su ficha, contacto, gracias y la página 404. Es un prototipo desechable, no la web
+final. Las fotos y los datos son los reales de CER; lo que falta está marcado
+«Pendiente de CER».
+
+CÓMO DESPLEGARLO (2 MINUTOS)
+----------------------------
+1. Entra en https://app.netlify.com/drop
+2. Arrastra el ZIP (o la carpeta que sale al descomprimirlo).
+3. Netlify te da una URL tipo https://algo.netlify.app. Compártela con CER.
+No hace falta build, ni GitHub, ni instalar nada.
+
+El ZIP abre directamente en el prototipo: la pantalla inicial es la portada y el
+resto se recorre con el selector flotante de abajo al centro (oculto en las
+capturas) o con las flechas del teclado.
+
+El badge "Powered by Netlify" se puede ocultar desde el dashboard del sitio.
+
+FEEDBACK
+--------
+No hay formulario. CER lo revisa y el feedback se recoge por WhatsApp:
+qué les gusta, qué cambiarían y qué falta.
+
+PROBARLO EN LOCAL
+-----------------
+Desde la carpeta que sale al descomprimir (o desde web/ en el repositorio):
+  python3 -m http.server 8080
+  http://localhost:8080
+
+CONTENIDO
+---------
+- index.html        el shell del prototipo (15 pantallas con ?screen=)
+- style.css, app.js el prototipo
+- assets/           fotos reales, logo y Montserrat
+- netlify.toml, robots.txt, _headers   configuración de Netlify y no-index
+
+Las direcciones A y C, no elegidas, no van en el ZIP: quedan en el repositorio
+como histórico (prototypes/no-escogido/).
+
+PRIVACIDAD
+----------
+robots.txt y _headers piden a los buscadores que no indexen el prototipo.
+No se recoge ningún dato: no hay formularios ni analítica. El formulario de
+contacto del prototipo es una demostración y no envía correos.
