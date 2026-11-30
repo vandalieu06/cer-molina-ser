@@ -91,3 +91,32 @@ export const teamSchema = z.object({
 });
 
 export type TeamInput = z.infer<typeof teamSchema>;
+
+export const RESOURCE_SECTIONS = ["recursos", "voluntariado"] as const;
+export const resourceSectionSchema = z.enum(RESOURCE_SECTIONS);
+
+export const RESOURCE_ICONS = [
+  "book",
+  "document",
+  "legal",
+  "agreement",
+  "protocol",
+  "download",
+  "care",
+] as const;
+export const resourceIconSchema = z.enum(RESOURCE_ICONS);
+
+export const resourceSchema = z.object({
+  section: resourceSectionSchema,
+  title: z.string().trim().min(1, "El título es obligatorio").max(160),
+  description: z.string().trim().max(500).default(""),
+  url: z.string().trim().max(500).default(""),
+  icon: resourceIconSchema,
+  active: z.boolean().default(false),
+  order: z.number().int().min(0).default(0),
+  archived: z.boolean().default(false),
+});
+
+export type ResourceSection = z.infer<typeof resourceSectionSchema>;
+export type ResourceIcon = z.infer<typeof resourceIconSchema>;
+export type ResourceInput = z.infer<typeof resourceSchema>;

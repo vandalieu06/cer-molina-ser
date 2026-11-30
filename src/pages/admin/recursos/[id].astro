@@ -1,0 +1,68 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { Eye } from "@lucide/astro";
+
+import ResourceForm from "@components/admin/ResourceForm.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import { getResource } from "@lib/content/resources";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const id = Astro.params.id ?? "";
+const resource = id ? await getResource(id) : null;
+
+if (!resource) {
+  return Astro.redirect(getPath("/admin/recursos?missing=1"), 303);
+}
+
+const archiveResult = Astro.getActionResult(actions.resources.archive);
+if (archiveResult?.data) {
+  return Astro.redirect(getPath(`/admin/recursos?section=${resource.section}&archived=1`), 303);
+}
+
+const updateResult = Astro.getActionResult(actions.resources.update);
+if (updateResult?.data) {
+  return Astro.redirect(getPath(`/admin/recursos/${resource.id}?saved=1`), 303);
+}
+
+const error = actionErrorMessage(archiveResult?.error ?? updateResult?.error);
+const params = Astro.url.searchParams;
+const notice =
+  params.get("created") === "1"
+    ? "Recurso creado."
+    : params.get("saved") === "1"
+      ? "Cambios guardados."
+      : "";
+---
+
+<AdminLayout
+  title={resource.title}
+  user={user}
+  active="recursos"
+  breadcrumbs={[
+    { label: "Panel", href: "/admin" },
+    { label: "Recursos", href: "/admin/recursos" },
+    { label: resource.title },
+  ]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Recursos</p>
+      <h1>{resource.title}</h1>
+      <p class="lead">{resource.section === "voluntariado" ? "Voluntariado" : "Recursos"}</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href={getPath("/admin/recursos")}>
+        <Eye class="ico" width="16" height="16" aria-hidden="true" />
+        Volver al listado
+      </a>
+      <button class="btn btn-primary" type="submit" form="resource-form">Guardar</button>
+    </div>
+  </div>
+
+  <ResourceForm mode="update" resource={resource} user={user} error={error} notice={notice} />
+</AdminLayout>

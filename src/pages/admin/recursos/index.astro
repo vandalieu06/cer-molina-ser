@@ -1,0 +1,258 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import {
+  BookOpen,
+  ClipboardList,
+  Download,
+  FileSignature,
+  FileText,
+  HeartPulse,
+  Plus,
+  Search,
+  ShieldAlert,
+} from "@lucide/astro";
+
+import DataTable from "@components/admin/DataTable.astro";
+import StatusBadge from "@components/admin/StatusBadge.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import {
+  RESOURCE_SECTION_LABELS,
+  filterResources,
+  listResources,
+  resourceState,
+} from "@lib/content/resources";
+import type { ResourceIcon } from "@lib/content/schemas";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const params = Astro.url.searchParams;
+
+const sectionParam = params.get("section") ?? "recursos";
+const section = sectionParam === "voluntariado" ? "voluntariado" : "recursos";
+const query = params.get("q")?.trim() ?? "";
+const archivedNotice = params.get("archived") === "1";
+const missingNotice = params.get("missing") === "1";
+
+const allResources = await listResources();
+const filtered = filterResources(allResources, { section, query });
+
+const archiveResult = Astro.getActionResult(actions.resources.archive);
+if (archiveResult?.data) {
+  return Astro.redirect(getPath(`/admin/recursos?section=${section}&archived=1`), 303);
+}
+const archiveError = actionErrorMessage(
+  archiveResult?.error,
+  "No se ha podido archivar el recurso.",
+);
+
+const ICONS: Record<ResourceIcon, typeof BookOpen> = {
+  book: BookOpen,
+  document: FileText,
+  legal: ShieldAlert,
+  agreement: FileSignature,
+  protocol: ClipboardList,
+  download: Download,
+  care: HeartPulse,
+};
+
+const STATE_TONE = {
+  active: "badge-sage",
+  inactive: "badge-neutral",
+  pending: "badge-clay",
+  archived: "badge-neutral",
+} as const;
+
+function listUrl(overrides: Record<string, string | undefined> = {}): string {
+  const next = new URLSearchParams();
+  const values = { section, q: query, ...overrides };
+  for (const [key, value] of Object.entries(values)) {
+    if (!value) continue;
+    next.set(key, value);
+  }
+  const search = next.toString();
+  return getPath(`/admin/recursos${search ? `?${search}` : ""}`);
+}
+---
+
+<AdminLayout
+  title="Recursos"
+  user={user}
+  active="recursos"
+  breadcrumbs={[{ label: "Panel", href: "/admin" }, { label: "Recursos" }]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Contenido</p>
+      <h1>Recursos</h1>
+      <p class="lead">
+        Documentos de Recursos y de Voluntariado. Son enlaces externos: no se suben PDF ni se
+        guardan archivos.
+      </p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-primary" href={getPath("/admin/recursos/nuevo")}>
+        <Plus class="ico" width="16" height="16" aria-hidden="true" />
+        Nuevo recurso
+      </a>
+    </div>
+  </div>
+
+  {
+    archivedNotice && (
+      <p class="form-notice" role="status">
+        <span>Recurso archivado. Deja de aparecer en el panel, pero no se ha borrado.</span>
+      </p>
+    )
+  }
+  {
+    missingNotice && (
+      <p class="form-error" role="alert">
+        <span>Ese recurso no existe o se ha archivado.</span>
+      </p>
+    )
+  }
+  {
+    archiveError && (
+      <p class="form-error" role="alert">
+        <span>{archiveError}</span>
+      </p>
+    )
+  }
+
+  <div class="toolbar card">
+    <div class="seg" role="group" aria-label="Filtrar por sección">
+      {
+        (Object.keys(RESOURCE_SECTION_LABELS) as (keyof typeof RESOURCE_SECTION_LABELS)[]).map(
+          (key) => (
+            <a
+              class:list={["seg-item", { "is-active": section === key }]}
+              href={listUrl({ section: key })}
+              aria-current={section === key ? "page" : undefined}
+            >
+              {RESOURCE_SECTION_LABELS[key]}
+              <span class="count">
+                {allResources.filter((resource) => resource.section === key).length}
+              </span>
+            </a>
+          ),
+        )
+      }
+    </div>
+
+    <form class="toolbar-row" method="get" action={getPath("/admin/recursos")}>
+      <input type="hidden" name="section" value={section} />
+      <div class="filter">
+        <label class="filter-label" for="resource-search">Buscar</label>
+        <div class="search">
+          <Search class="ico" width="16" height="16" aria-hidden="true" />
+          <input
+            id="resource-search"
+            name="q"
+            type="search"
+            value={query}
+            placeholder="Título, descripción o enlace"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" type="submit">Filtrar</button>
+      <a class="text-btn" href={listUrl({ q: undefined })}>Limpiar</a>
+    </form>
+  </div>
+
+  <p class="results-line" aria-live="polite">
+    {filtered.length === 0 ? "0 documentos" : `${filtered.length} documentos`}
+  </p>
+
+  {
+    filtered.length === 0 ? (
+      <div class="card empty-state">
+        <strong>
+          {allResources.length === 0
+            ? "Todavía no hay recursos"
+            : "No hay documentos con estos filtros"}
+        </strong>
+        <p>
+          {allResources.length === 0
+            ? "Ejecuta pnpm seed para cargar los siete documentos actuales."
+            : "Prueba con otra búsqueda o cambia de sección."}
+        </p>
+        <a class="btn btn-secondary" href={listUrl({ q: undefined })}>Quitar filtros</a>
+      </div>
+    ) : (
+      <DataTable caption="Recursos y documentación">
+        <thead slot="head">
+          <tr>
+            <th scope="col">Documento</th>
+            <th scope="col">Estado</th>
+            <th scope="col" class="col-actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {filtered.map((resource) => {
+            const Icon = ICONS[resource.icon];
+            const state = resourceState(resource);
+            return (
+              <tr>
+                <td data-label="Documento">
+                  <div class="cell-cat">
+                    <span class="resource-icon" aria-hidden="true">
+                      <Icon size={18} />
+                    </span>
+                    <span class="cell-copy">
+                      <strong>{resource.title}</strong>
+                      <span>{resource.description || "Sin descripción"}</span>
+                    </span>
+                  </div>
+                </td>
+                <td data-label="Estado">
+                  <StatusBadge
+                    label={
+                      state === "active"
+                        ? "Activo"
+                        : state === "pending"
+                          ? "Pendiente"
+                          : state === "inactive"
+                            ? "Inactivo"
+                            : "Archivado"
+                    }
+                    tone={STATE_TONE[state]}
+                  />
+                </td>
+                <td data-label="Acciones" class="col-actions">
+                  <div class="row-actions">
+                    <a
+                      class="row-action"
+                      href={getPath(`/admin/recursos/${resource.id}#preview`)}
+                    >
+                      Ver
+                    </a>
+                    <a class="row-action" href={getPath(`/admin/recursos/${resource.id}`)}>
+                      Editar
+                    </a>
+                    {user.role === "admin" && (
+                      <form method="post" action={actions.resources.archive}>
+                        <input type="hidden" name="id" value={resource.id} />
+                        <button
+                          class="row-action"
+                          type="submit"
+                          data-confirm={`¿Archivar el recurso «${resource.title}»? Dejará de aparecer en el panel.`}
+                        >
+                          Archivar
+                        </button>
+                      </form>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </DataTable>
+    )
+  }
+</AdminLayout>

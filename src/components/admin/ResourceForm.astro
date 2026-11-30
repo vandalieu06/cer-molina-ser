@@ -1,0 +1,345 @@
+---
+import { actions } from "astro:actions";
+import {
+  Archive,
+  BookOpen,
+  ClipboardList,
+  Download,
+  FileSignature,
+  FileText,
+  HeartPulse,
+  Save,
+  ShieldAlert,
+} from "@lucide/astro";
+
+import type { SessionUser } from "@lib/auth/types";
+import type { ResourceIcon } from "@lib/content/schemas";
+import {
+  RESOURCE_ICON_LABELS,
+  RESOURCE_SECTION_LABELS,
+  type ResourceRecord,
+} from "@lib/content/resources";
+import { getPath } from "@utils/paths";
+
+interface Props {
+  resource?: ResourceRecord | null;
+  mode: "create" | "update";
+  user: SessionUser;
+  error?: string;
+  notice?: string;
+}
+
+const { resource = null, mode, user, error = "", notice = "" } = Astro.props;
+const formAction = mode === "create" ? actions.resources.create : actions.resources.update;
+const isAdmin = user.role === "admin";
+
+const ICONS: { key: ResourceIcon; Icon: typeof BookOpen }[] = [
+  { key: "book", Icon: BookOpen },
+  { key: "document", Icon: FileText },
+  { key: "legal", Icon: ShieldAlert },
+  { key: "agreement", Icon: FileSignature },
+  { key: "protocol", Icon: ClipboardList },
+  { key: "download", Icon: Download },
+  { key: "care", Icon: HeartPulse },
+];
+---
+
+<form method="post" action={formAction} class="editor" id="resource-form">
+  {resource && <input type="hidden" name="id" value={resource.id} />}
+
+  <div class="editor-main">
+    {
+      error && (
+        <p class="form-error" role="alert">
+          <span>{error}</span>
+        </p>
+      )
+    }
+    {
+      notice && (
+        <p class="form-notice" role="status">
+          <span>{notice}</span>
+        </p>
+      )
+    }
+    <p class="form-error" role="alert" data-client-error hidden>
+      <span></span>
+    </p>
+
+    <section class="card form-card" aria-labelledby="resource-data-title">
+      <div class="section-head">
+        <div>
+          <h2 id="resource-data-title">Documento</h2>
+          <p>Enlace externo. No se suben archivos a Cloudinary.</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="resource-title">Título <span class="req">*</span></label>
+          <input
+            id="resource-title"
+            name="title"
+            type="text"
+            value={resource?.title ?? ""}
+            placeholder="Guía de Buenas Prácticas"
+            required
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="resource-section">Sección</label>
+          <select id="resource-section" name="section">
+            {
+              (Object.keys(RESOURCE_SECTION_LABELS) as (keyof typeof RESOURCE_SECTION_LABELS)[]).map(
+                (section) => (
+                  <option value={section} selected={(resource?.section ?? "recursos") === section}>
+                    {RESOURCE_SECTION_LABELS[section]}
+                  </option>
+                ),
+              )
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="resource-icon">Icono</label>
+          <select id="resource-icon" name="icon">
+            {
+              ICONS.map(({ key }) => (
+                <option value={key} selected={(resource?.icon ?? "document") === key}>
+                  {RESOURCE_ICON_LABELS[key]}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+        <div class="field full">
+          <label for="resource-description">Descripción</label>
+          <textarea
+            id="resource-description"
+            name="description"
+            placeholder="Para qué sirve el documento y a quién ayuda."
+          >{resource?.description ?? ""}</textarea>
+        </div>
+        <div class="field full">
+          <label for="resource-url">Enlace externo</label>
+          <input
+            id="resource-url"
+            name="url"
+            type="url"
+            value={resource?.url ?? ""}
+            placeholder="https://drive.google.com/..."
+            autocomplete="off"
+          />
+          <p class="field-hint">
+            PDF, Drive o formulario. Si aún no tienes el enlace, déjalo vacío: quedará pendiente.
+          </p>
+        </div>
+        <div class="field">
+          <label for="resource-order">Orden</label>
+          <input
+            id="resource-order"
+            name="order"
+            type="number"
+            min="0"
+            step="1"
+            value={resource?.order ?? 0}
+          />
+          <p class="field-hint">Los números bajos salen antes.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="editor-side">
+    <section class="card form-card" aria-labelledby="resource-publish-title">
+      <div class="section-head">
+        <div>
+          <h2 id="resource-publish-title">Publicación</h2>
+        </div>
+      </div>
+
+      <div class="switch-row">
+        <div class="switch-copy">
+          <strong>Activo en la web</strong>
+          <span>Solo se muestra si además tiene un enlace válido.</span>
+        </div>
+        <label class="switch">
+          <input
+            id="resource-active"
+            name="active"
+            type="checkbox"
+            checked={resource?.active ?? false}
+            disabled={!isAdmin}
+          />
+          <span class="switch-track"></span>
+          <span class="switch-thumb"></span>
+        </label>
+      </div>
+
+      {
+        !isAdmin && (
+          <div class="editor-role-note">
+            <span>
+              Estás en el panel como editora. Puedes guardar cambios, pero solo administración
+              activa o archiva.
+            </span>
+          </div>
+        )
+      }
+    </section>
+
+    <section class="card form-card" aria-labelledby="resource-preview-title" id="preview">
+      <div class="section-head">
+        <div>
+          <h2 id="resource-preview-title">Vista previa B</h2>
+        </div>
+      </div>
+      <div class="preview-panel">
+        <div class="preview-label"><span>Fila pública</span><span id="resource-preview-section">Recursos</span></div>
+        <div class="resource-preview">
+          <span class="resource-icon" id="resource-preview-icon" aria-hidden="true">
+            {
+              (() => {
+                const Icon = ICONS.find(({ key }) => key === (resource?.icon ?? "document"))?.Icon ?? FileText;
+                return <Icon size={20} />;
+              })()
+            }
+          </span>
+          <div class="resource-copy">
+            <h3 id="resource-preview-title-text">
+              {resource?.title || "Título del recurso"}
+            </h3>
+            <p id="resource-preview-description">
+              {resource?.description || "La descripción aparecerá aquí."}
+            </p>
+            <span class="resource-link" id="resource-preview-url">
+              {resource?.url ? "Enlace externo" : "Enlace pendiente"}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {
+      isAdmin && resource && (
+        <section class="card form-card" aria-labelledby="resource-archive-title">
+          <div class="section-head">
+            <div>
+              <h2 id="resource-archive-title">Archivar</h2>
+              <p>El recurso dejará de aparecer en el panel. No se borra.</p>
+            </div>
+          </div>
+          <button
+            class="btn btn-danger"
+            type="submit"
+            formaction={actions.resources.archive}
+            name="id"
+            value={resource.id}
+            data-confirm={`¿Archivar el recurso «${resource.title}»? Dejará de aparecer en el panel.`}
+          >
+            <Archive class="ico" width="16" height="16" aria-hidden="true" />
+            Archivar recurso
+          </button>
+        </section>
+      )
+    }
+  </aside>
+
+  <div class="save-bar">
+    <p>
+      <strong>{mode === "create" ? "Recurso nuevo" : "Editando recurso"}</strong>
+      Los cambios se guardan en Firestore de desarrollo.
+    </p>
+    <div class="save-actions">
+      <a class="btn btn-ghost" href={getPath("/admin/recursos")}>Cancelar</a>
+      <button class="btn btn-primary" type="submit">
+        <Save class="ico" width="16" height="16" aria-hidden="true" />
+        Guardar
+      </button>
+    </div>
+  </div>
+
+  <div hidden data-icon-marks>
+    {
+      ICONS.map(({ key, Icon }) => (
+        <span data-icon-mark={key}>
+          <Icon size={20} />
+        </span>
+      ))
+    }
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById("resource-form");
+
+  if (form instanceof HTMLFormElement) {
+    const titleInput = form.querySelector<HTMLInputElement>("#resource-title");
+    const descriptionInput = form.querySelector<HTMLTextAreaElement>("#resource-description");
+    const urlInput = form.querySelector<HTMLInputElement>("#resource-url");
+    const iconInput = form.querySelector<HTMLSelectElement>("#resource-icon");
+    const sectionInput = form.querySelector<HTMLSelectElement>("#resource-section");
+
+    const previewTitle = document.getElementById("resource-preview-title-text");
+    const previewDescription = document.getElementById("resource-preview-description");
+    const previewUrl = document.getElementById("resource-preview-url");
+    const previewIcon = document.getElementById("resource-preview-icon");
+    const previewSection = document.getElementById("resource-preview-section");
+
+    function updatePreview(): void {
+      if (previewTitle) {
+        previewTitle.textContent = titleInput?.value.trim() || "Título del recurso";
+      }
+      if (previewDescription) {
+        previewDescription.textContent =
+          descriptionInput?.value.trim() || "La descripción aparecerá aquí.";
+      }
+      if (previewUrl) {
+        previewUrl.textContent = urlInput?.value.trim() ? "Enlace externo" : "Enlace pendiente";
+      }
+      if (previewSection && sectionInput) {
+        previewSection.textContent =
+          sectionInput.value === "voluntariado" ? "Voluntariado" : "Recursos";
+      }
+
+      if (previewIcon && iconInput) {
+        const mark = form?.querySelector<HTMLElement>(
+          `[data-icon-mark="${iconInput.value}"] svg`,
+        );
+        if (mark) previewIcon.replaceChildren(mark.cloneNode(true));
+      }
+    }
+
+    form.addEventListener("input", updatePreview);
+    form.addEventListener("change", updatePreview);
+
+    const clientError = form.querySelector<HTMLElement>("[data-client-error]");
+
+    function showClientError(message: string): void {
+      if (!clientError) return;
+      const span = clientError.querySelector("span");
+      if (span) span.textContent = message;
+      clientError.hidden = false;
+      clientError.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+
+    form.addEventListener("submit", (event) => {
+      if (!titleInput?.value.trim()) {
+        event.preventDefault();
+        showClientError("El título es obligatorio.");
+        return;
+      }
+
+      const url = urlInput?.value.trim() ?? "";
+      if (url && !/^https?:\/\//i.test(url)) {
+        event.preventDefault();
+        showClientError("El enlace debe empezar por http:// o https://.");
+        return;
+      }
+
+      if (clientError) clientError.hidden = true;
+    });
+
+    updatePreview();
+  }
+</script>

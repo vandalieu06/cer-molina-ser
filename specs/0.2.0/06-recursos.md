@@ -2,18 +2,24 @@
 code: "06"
 title: "Gestión de recursos y documentación"
 project: "cer-molina-ser"
-status: proposed
+status: completed
 version: "0.2.0"
 date: 2026-11-29
 tags: [spec, sdd, admin, recursos, documentacion]
 affected_files:
   - src/lib/content/schemas.ts
   - src/lib/content/resources.ts
+  - src/lib/admin/audit.ts
+  - src/lib/admin/action-error.ts
   - src/actions/resources.ts
+  - src/actions/index.ts
   - src/pages/admin/recursos/index.astro
   - src/pages/admin/recursos/nuevo.astro
   - src/pages/admin/recursos/[id].astro
-  - src/lib/admin/audit.ts
+  - src/components/admin/ResourceForm.astro
+  - src/components/admin/DataTable.astro
+  - src/components/admin/StatusBadge.astro
+  - src/styles/admin.css
   - scripts/seed-content.ts
 ---
 
@@ -77,9 +83,9 @@ externos, sin subida de PDF ni firma digital.
 
 ## Acceptance criteria
 
-- [ ] Se pueden gestionar Recursos y Voluntariado desde el mismo panel.
-- [ ] El enlace externo es editable y validado.
-- [ ] El icono se elige de una lista permitida.
-- [ ] Un recurso sin URL se muestra como pendiente.
-- [ ] Activar y desactivar funciona.
-- [ ] La web pública no ha cambiado.
+- [x] Se pueden gestionar Recursos y Voluntariado desde el mismo panel.
+- [x] El enlace externo es editable y validado.
+- [x] El icono se elige de una lista permitida.
+- [x] Un recurso sin URL se muestra como pendiente.
+- [x] Activar y desactivar funciona.
+- [x] La web pública no ha cambiado.

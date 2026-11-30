@@ -405,6 +405,120 @@ async function seedTeam(options: { update: boolean; dryRun: boolean }): Promise<
   );
 }
 
+const RESOURCE_SEED: {
+  section: "recursos" | "voluntariado";
+  title: string;
+  description: string;
+  icon: string;
+}[] = [
+  {
+    section: "recursos",
+    title: "Guía de Buenas Prácticas",
+    description: "Manual completo sobre la gestión ética de colonias felinas y convivencia urbana.",
+    icon: "book",
+  },
+  {
+    section: "recursos",
+    title: "Protocolo de Capturas CER",
+    description: "Instrucciones técnicas paso a paso para realizar capturas seguras y éticas.",
+    icon: "protocol",
+  },
+  {
+    section: "recursos",
+    title: "Modelo de Denuncia Administrativa",
+    description:
+      "Plantilla para denunciar casos de abandono, maltrato o envenenamiento en la vía pública.",
+    icon: "legal",
+  },
+  {
+    section: "recursos",
+    title: "Acuerdo de Voluntariado",
+    description: "Documento oficial de compromiso y derechos del voluntario de CER Molina Segura.",
+    icon: "agreement",
+  },
+  {
+    section: "voluntariado",
+    title: "Guía del Voluntario 2025",
+    description: "",
+    icon: "download",
+  },
+  {
+    section: "voluntariado",
+    title: "Protocolo de Seguridad Alimentadores",
+    description: "",
+    icon: "download",
+  },
+  {
+    section: "voluntariado",
+    title: "Estatutos de la Asociación",
+    description: "",
+    icon: "download",
+  },
+];
+
+async function seedResources(options: { update: boolean; dryRun: boolean }): Promise<void> {
+  const db = getDb();
+  console.log(`\nRecursos: ${RESOURCE_SEED.length} documentos.`);
+
+  if (options.dryRun) {
+    for (const resource of RESOURCE_SEED) console.log(`  ${resource.section}  ${resource.title}`);
+    return;
+  }
+
+  let created = 0;
+  let updated = 0;
+  let skipped = 0;
+
+  for (const [index, resource] of RESOURCE_SEED.entries()) {
+    const existing = await db
+      .collection("resources")
+      .where("title", "==", resource.title)
+      .limit(2)
+      .get();
+    const current = existing.docs.find(
+      (doc) => (doc.get("section") ?? "recursos") === resource.section,
+    );
+
+    if (current && !options.update) {
+      skipped += 1;
+      continue;
+    }
+
+    const payload = {
+      section: resource.section,
+      title: resource.title,
+      description: resource.description,
+      url: "",
+      icon: resource.icon,
+      active: false,
+      order: index,
+      archived: false,
+    };
+
+    if (current) {
+      await current.ref.set(
+        {
+          ...payload,
+          active: current.get("active") === true,
+          archived: current.get("archived") === true,
+          updatedAt: FieldValue.serverTimestamp(),
+        },
+        { merge: true },
+      );
+      updated += 1;
+    } else {
+      const now = FieldValue.serverTimestamp();
+      await db.collection("resources").add({ ...payload, createdAt: now, updatedAt: now });
+      created += 1;
+    }
+  }
+
+  const total = await db.collection("resources").count().get();
+  console.log(
+    `Recursos sembrados. Creados: ${created}, actualizados: ${updated}, omitidos: ${skipped}. Total: ${total.data().count}.`,
+  );
+}
+
 async function main(): Promise<void> {
   const args = new Set(process.argv.slice(2));
   const update = args.has("--update");
@@ -423,6 +537,11 @@ async function main(): Promise<void> {
 
   if (only === "team") {
     await seedTeam({ update, dryRun });
+    return;
+  }
+
+  if (only === "resources") {
+    await seedResources({ update, dryRun });
     return;
   }
 
@@ -513,6 +632,7 @@ async function main(): Promise<void> {
   if (only === "all") {
     await seedPosts({ update, dryRun: false, limit: 0 });
     await seedTeam({ update, dryRun: false });
+    await seedResources({ update, dryRun: false });
   }
 }
 

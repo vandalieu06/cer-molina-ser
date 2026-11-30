@@ -2368,3 +2368,42 @@ body.admin-body {
   line-height: 1.5;
   color: var(--adm-muted);
 }
+
+/* ── recursos ──────────────────────────────────────────────── */
+
+.resource-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--adm-soft);
+  color: var(--adm-maroon);
+}
+
+.resource-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.resource-copy h3 {
+  font-size: 14px;
+}
+
+.resource-copy p {
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--adm-muted);
+}
+
+.resource-link {
+  display: inline-block;
+  margin-top: 6px;
+  font: 700 10px/1.2 "Montserrat", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adm-maroon);
+}
