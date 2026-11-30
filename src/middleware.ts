@@ -48,8 +48,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   context.locals.user = null;
 
-  if (adminArea || isProtectedApi(path)) {
-    context.locals.user = await readSession(context.cookies);
+  if (adminArea || isProtectedApi(path)) {    context.locals.user = await readSession(context.cookies);
   }
 
   if (adminArea && !loginPage && !context.locals.user) {

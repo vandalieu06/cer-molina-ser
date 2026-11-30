@@ -5,3 +5,4 @@
 | 2026-11-29 | 01 | Prototipo del backoffice B aprobado por el usuario |
 | 2026-11-29 | 02-08 | Specs propuestas, pendientes de aprobación |
 | 2026-11-30 | 02 | Auth por Identity Toolkit, cookie `__session`, middleware, shell B, primer admin y entorno local validado |
+| 2026-11-30 | 03 | CRUD de gatos, Cloudinary firmado, seed de 118 fichas reales y vista previa B |

@@ -1,0 +1,361 @@
+---
+import { Image as ImageIcon, Upload } from "@lucide/astro";
+
+import type { GalleryImage, ImageRef } from "@lib/content/schemas";
+
+interface Props {
+  scope: "cats" | "posts" | "team";
+  name: string;
+  variant?: "single" | "gallery";
+  initial?: ImageRef | null;
+  initialGallery?: GalleryImage[];
+  aspect?: "4:5" | "16:9" | "1:1";
+  max?: number;
+  altName?: string;
+  initialAlt?: string;
+  label?: string;
+  hint?: string;
+}
+
+const {
+  scope,
+  name,
+  variant = "single",
+  initial = null,
+  initialGallery = [],
+  aspect = "4:5",
+  max = 4,
+  altName = "alt",
+  initialAlt = "",
+  label = variant === "gallery" ? "Galería" : "Foto principal",
+  hint = "",
+} = Astro.props;
+
+const initialValue = variant === "gallery" ? JSON.stringify(initialGallery) : initial ? JSON.stringify(initial) : "";
+const altId = `${name}-alt`;
+const isGallery = variant === "gallery";
+---
+
+<div
+  class="uploader"
+  data-uploader
+  data-scope={scope}
+  data-variant={variant}
+  data-aspect={aspect}
+  data-max={max}
+>
+  <input type="hidden" name={name} value={initialValue} data-uploader-value />
+
+  <div class={`uploader-preview uploader-preview--${aspect.replace(":", "x")}`} data-uploader-preview>
+    <div class="uploader-empty">
+      <ImageIcon class="ico" width="22" height="22" aria-hidden="true" />
+      <span>Sin foto</span>
+    </div>
+  </div>
+
+  <div class="uploader-copy">
+    <span class="field-label">{label}</span>
+    <div class="uploader-actions">
+      <label class="btn btn-secondary btn-sm">
+        <Upload class="ico" width="15" height="15" aria-hidden="true" />
+        Elegir {isGallery ? "fotos" : "foto"}
+        <input
+          type="file"
+          accept="image/*"
+          class="visually-hidden"
+          data-uploader-input
+          multiple={isGallery}
+        />
+      </label>
+      <button class="btn btn-ghost btn-sm" type="button" data-uploader-clear>Quitar</button>
+    </div>
+    <p class="hint">
+      {
+        hint ||
+          (isGallery
+            ? "Máximo 4 fotos. Se redimensionan a 1600 px antes de subirlas."
+            : "Se redimensiona a 1600 px y se comprime antes de subir a Cloudinary.")
+      }
+    </p>
+    <p class="uploader-status" data-uploader-status aria-live="polite"></p>
+
+    {
+      !isGallery && (
+        <div class="field">
+          <label for={altId}>Texto alternativo</label>
+          <input
+            id={altId}
+            type="text"
+            name={altName}
+            value={initialAlt}
+            placeholder="Retrato de Blas, un gato en adopción"
+            autocomplete="off"
+            data-uploader-alt-input
+          />
+          <p class="hint">Describe la foto para quien no puede verla.</p>
+        </div>
+      )
+    }
+  </div>
+
+  {isGallery && <div class="gallery-grid" data-uploader-gallery></div>}
+</div>
+
+<script>
+  import { actions } from "astro:actions";
+
+  const MAX_DIMENSION = 1600;
+  const QUALITY = 0.82;
+
+  type StoredImage = { publicId: string; url: string; width: number; height: number };
+  type StoredGalleryImage = StoredImage & { alt: string };
+
+  function thumbUrl(url: string, width: number, height: number): string {
+    return url.replace("/upload/", `/upload/c_fill,w_${width},h_${height},f_auto,q_auto/`);
+  }
+
+  async function prepareImage(file: File): Promise<{ blob: Blob; width: number; height: number }> {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, MAX_DIMENSION / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("No se ha podido procesar la imagen.");
+    context.drawImage(bitmap, 0, 0, width, height);
+    bitmap.close();
+
+    const blob = await new Promise<Blob | null>((resolve) => {
+      canvas.toBlob(resolve, "image/webp", QUALITY);
+    });
+    if (!blob) throw new Error("No se ha podido comprimir la imagen.");
+
+    return { blob, width, height };
+  }
+
+  async function uploadToCloudinary(
+    file: File,
+    scope: string,
+  ): Promise<StoredImage> {
+    const { blob, width, height } = await prepareImage(file);
+
+    const signed = await actions.media.signUpload({ scope: scope as "cats" | "posts" | "team" });
+    if (signed.error) throw new Error(signed.error.message);
+
+    const data = signed.data;
+    const body = new FormData();
+    body.append("file", blob, "upload.webp");
+    body.append("api_key", data.apiKey);
+    body.append("timestamp", String(data.timestamp));
+    body.append("public_id", data.publicId);
+    body.append("signature", data.signature);
+
+    const response = await fetch(data.uploadUrl, { method: "POST", body });
+    const payload = (await response.json().catch(() => ({}))) as {
+      public_id?: string;
+      secure_url?: string;
+      width?: number;
+      height?: number;
+      error?: { message?: string };
+    };
+
+    if (!response.ok || !payload.public_id || !payload.secure_url) {
+      throw new Error(payload.error?.message ?? "Cloudinary ha rechazado la subida.");
+    }
+
+    return {
+      publicId: payload.public_id,
+      url: payload.secure_url,
+      width: payload.width ?? width,
+      height: payload.height ?? height,
+    };
+  }
+
+  function initUploader(root: HTMLElement): void {
+    const variant = root.dataset.variant === "gallery" ? "gallery" : "single";
+    const scope = root.dataset.scope ?? "cats";
+    const max = Number.parseInt(root.dataset.max ?? "4", 10);
+    const aspect = root.dataset.aspect ?? "4:5";
+
+    const hidden = root.querySelector<HTMLInputElement>("[data-uploader-value]");
+    const altInput = root.querySelector<HTMLInputElement>("[data-uploader-alt-input]");
+    const fileInput = root.querySelector<HTMLInputElement>("[data-uploader-input]");
+    const preview = root.querySelector<HTMLElement>("[data-uploader-preview]");
+    const gallery = root.querySelector<HTMLElement>("[data-uploader-gallery]");
+    const status = root.querySelector<HTMLElement>("[data-uploader-status]");
+    const clearButton = root.querySelector<HTMLButtonElement>("[data-uploader-clear]");
+
+    if (!hidden || !preview || !fileInput) return;
+
+    let single: StoredImage | null = null;
+    let images: StoredGalleryImage[] = [];
+
+    try {
+      const parsed = hidden!.value ? JSON.parse(hidden!.value) : null;
+      if (variant === "single") {
+        single = parsed as StoredImage | null;
+      } else if (Array.isArray(parsed)) {
+        images = parsed as StoredGalleryImage[];
+      }
+    } catch {
+      single = null;
+      images = [];
+    }
+
+    function setStatus(message: string, isError = false): void {
+      if (!status) return;
+      status.textContent = message;
+      status.classList.toggle("is-error", isError);
+    }
+
+    function sync(): void {
+      if (variant === "single") {
+        hidden!.value = single ? JSON.stringify(single) : "";
+        if (altInput && single && !altInput.value.trim()) {
+          const name = root.closest("form")?.querySelector<HTMLInputElement>('input[name="name"]');
+          altInput.value = name?.value ? `Retrato de ${name.value}` : "";
+        }
+      } else {
+        hidden!.value = images.length ? JSON.stringify(images) : "";
+      }
+      root.dispatchEvent(new CustomEvent("uploader:change", { bubbles: true }));
+    }
+
+    function renderSingle(): void {
+      preview!.replaceChildren();
+      if (!single) {
+        const placeholder = document.createElement("div");
+        placeholder.className = "uploader-empty";
+        placeholder.innerHTML = '<span>Sin foto</span>';
+        preview!.append(placeholder);
+        if (clearButton) clearButton.hidden = true;
+        return;
+      }
+
+      const img = document.createElement("img");
+      const width = aspect === "16:9" ? 480 : 400;
+      const height = aspect === "16:9" ? 270 : aspect === "1:1" ? 400 : 500;
+      img.src = thumbUrl(single.url, width, height);
+      img.alt = "";
+      img.width = width;
+      img.height = height;
+      preview!.append(img);
+      if (clearButton) clearButton.hidden = false;
+    }
+
+    function renderGallery(): void {
+      if (!gallery) return;
+      gallery.replaceChildren();
+
+      images.forEach((image, index) => {
+        const item = document.createElement("div");
+        item.className = "gallery-item";
+
+        const img = document.createElement("img");
+        img.src = thumbUrl(image.url, 200, 200);
+        img.alt = "";
+        img.width = 200;
+        img.height = 200;
+
+        const alt = document.createElement("input");
+        alt.type = "text";
+        alt.value = image.alt;
+        alt.placeholder = "Texto alternativo";
+        alt.setAttribute("aria-label", `Texto alternativo de la foto ${index + 1}`);
+        alt.addEventListener("input", () => {
+          images[index] = { ...images[index], alt: alt.value };
+          sync();
+        });
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "gallery-remove";
+        remove.textContent = "Quitar";
+        remove.addEventListener("click", () => {
+          images.splice(index, 1);
+          sync();
+          renderGallery();
+        });
+
+        item.append(img, alt, remove);
+        gallery.append(item);
+      });
+
+      if (images.length < max) {
+        const add = document.createElement("button");
+        add.type = "button";
+        add.className = "gallery-add";
+        add.innerHTML = "<span>Añadir</span>";
+        add.addEventListener("click", () => fileInput!.click());
+        gallery.append(add);
+      }
+
+      if (clearButton) clearButton.hidden = images.length === 0;
+    }
+
+    function render(): void {
+      if (variant === "single") renderSingle();
+      else renderGallery();
+    }
+
+    fileInput.addEventListener("change", async () => {
+      const files = Array.from(fileInput.files ?? []);
+      if (files.length === 0) return;
+
+      fileInput.disabled = true;
+      setStatus("Subiendo foto a Cloudinary...");
+
+      try {
+        if (variant === "single") {
+          single = await uploadToCloudinary(files[0], scope);
+          setStatus("Foto lista.");
+        } else {
+          const room = max - images.length;
+          for (const file of files.slice(0, room)) {
+            const uploaded = await uploadToCloudinary(file, scope);
+            images.push({ ...uploaded, alt: "" });
+          }
+          setStatus("Fotos listas.");
+        }
+        sync();
+        render();
+      } catch (error) {
+        setStatus(error instanceof Error ? error.message : "No se ha podido subir la foto.", true);
+      } finally {
+        fileInput.disabled = false;
+        fileInput.value = "";
+      }
+    });
+
+    clearButton?.addEventListener("click", () => {
+      if (variant === "single") {
+        single = null;
+        if (altInput) altInput.value = "";
+      } else {
+        images = [];
+      }
+      setStatus("");
+      sync();
+      render();
+    });
+
+    altInput?.addEventListener("input", () => {
+      /* el alt viaja en el propio input con name */
+    });
+
+    root.closest("form")?.addEventListener("submit", () => {
+      if (variant === "single" && single && altInput && !altInput.value.trim()) {
+        const name = root.closest("form")?.querySelector<HTMLInputElement>('input[name="name"]');
+        if (name?.value) altInput.value = `Retrato de ${name.value}`;
+      }
+    });
+
+    render();
+    sync();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-uploader]").forEach(initUploader);
+</script>

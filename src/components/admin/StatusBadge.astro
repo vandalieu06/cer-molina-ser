@@ -1,0 +1,45 @@
+---
+import type { CatStatus } from "@lib/content/schemas";
+
+interface Props {
+  status?: CatStatus;
+  published?: boolean;
+  archived?: boolean;
+  label?: string;
+}
+
+const { status, published, archived, label } = Astro.props;
+
+const STATUS_TONES: Record<CatStatus, string> = {
+  available: "badge-sage",
+  adopted: "badge-neutral",
+  foster: "badge-gold",
+  memory: "badge-deep",
+};
+
+let text = label ?? "";
+let tone = "badge-neutral";
+
+if (archived) {
+  text = text || "Archivado";
+  tone = "badge-clay";
+} else if (status) {
+  text =
+    text ||
+    {
+      available: "En adopción",
+      adopted: "Adoptado",
+      foster: "En acogida",
+      memory: "Memoria",
+    }[status];
+  tone = STATUS_TONES[status];
+} else if (published === false) {
+  text = text || "Borrador";
+  tone = "badge-clay";
+} else if (published === true) {
+  text = text || "Publicado";
+  tone = "badge-sage";
+}
+---
+
+<span class={`badge ${tone}`}>{text}</span>

@@ -1,0 +1,73 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { Eye } from "@lucide/astro";
+
+import CatForm from "@components/admin/CatForm.astro";
+import StatusBadge from "@components/admin/StatusBadge.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import { getCat } from "@lib/content/cats";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const id = Astro.params.id ?? "";
+const cat = id ? await getCat(id) : null;
+
+if (!cat) {
+  return Astro.redirect(getPath("/admin/gatos?missing=1"), 303);
+}
+
+const archiveResult = Astro.getActionResult(actions.cats.archive);
+if (archiveResult?.data) {
+  return Astro.redirect(getPath("/admin/gatos?archived=1"), 303);
+}
+
+const updateResult = Astro.getActionResult(actions.cats.update);
+if (updateResult?.data) {
+  return Astro.redirect(getPath(`/admin/gatos/${cat.id}?saved=1`), 303);
+}
+
+const error = actionErrorMessage(archiveResult?.error ?? updateResult?.error);
+const params = Astro.url.searchParams;
+const notice =
+  params.get("created") === "1"
+    ? "Ficha creada."
+    : params.get("saved") === "1"
+      ? "Cambios guardados."
+      : "";
+---
+
+<AdminLayout
+  title={cat.name}
+  user={user}
+  active="gatos"
+  breadcrumbs={[
+    { label: "Panel", href: "/admin" },
+    { label: "Gatos", href: "/admin/gatos" },
+    { label: cat.name },
+  ]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Gatos</p>
+      <h1>{cat.name}</h1>
+      <p class="lead">
+        <StatusBadge status={cat.status} />
+        <span class="lead-sep">·</span>
+        {cat.slug}
+      </p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href={getPath("/admin/gatos")}>
+        <Eye class="ico" width="16" height="16" aria-hidden="true" />
+        Volver al listado
+      </a>
+      <button class="btn btn-primary" type="submit" form="cat-form">Guardar</button>
+    </div>
+  </div>
+
+  <CatForm mode="update" cat={cat} user={user} error={error} notice={notice} />
+</AdminLayout>
