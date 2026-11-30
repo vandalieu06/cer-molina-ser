@@ -1,5 +1,15 @@
 ---
-import { LayoutDashboard, PawPrint, Newspaper, Users, FolderOpen, ShieldCheck, LogOut, X } from "@lucide/astro";
+import {
+  LayoutDashboard,
+  PawPrint,
+  Newspaper,
+  Users,
+  FolderOpen,
+  ShieldCheck,
+  ScrollText,
+  LogOut,
+  X,
+} from "@lucide/astro";
 
 import type { NavCounts } from "@layouts/AdminLayout.astro";
 import type { SessionUser } from "@lib/auth/types";
@@ -23,6 +33,7 @@ const sections = [
 
 const system = [
   { key: "usuarios", label: "Usuarios", href: "/admin/usuarios", icon: ShieldCheck, count: counts?.users },
+  { key: "actividad", label: "Actividad", href: "/admin/actividad", icon: ScrollText, count: undefined },
 ];
 
 const initials = user.displayName

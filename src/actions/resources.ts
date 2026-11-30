@@ -112,7 +112,7 @@ export const resources = {
         collection: "resources",
         docId: input.id,
         actor: user,
-        summary: `Actualizado el recurso «${data.title}».`,
+        summary: `Actualizado el recurso «${data.title}» (${data.active ? "activo" : "inactivo"}).`,
       });
 
       return { id: input.id };

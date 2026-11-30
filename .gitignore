@@ -44,3 +44,6 @@ prototypes/cer-molina-segura-prototipo-netlify.zip
 # tooling de agentes dentro del prototipo
 prototypes/web/.claude/
 prototypes/web/.agents/
+
+# nota local de tareas (no se sube)
+TODO.md

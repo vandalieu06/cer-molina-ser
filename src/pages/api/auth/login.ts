@@ -2,6 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from "astro";
 
+import { recordAudit } from "@lib/admin/audit";
 import { resolveSessionUser } from "@lib/auth/guard";
 import { IdentityError, publicLoginMessage, signInWithPassword } from "@lib/auth/identity";
 import { createSessionCookie, setSessionCookie } from "@lib/auth/session";
@@ -84,6 +85,14 @@ export const POST: APIRoute = async ({ request, cookies, redirect, clientAddress
       .collection("users")
       .doc(user.uid)
       .set({ lastLoginAt: FieldValue.serverTimestamp() }, { merge: true });
+
+    await recordAudit({
+      action: "login",
+      collection: "users",
+      docId: user.uid,
+      actor: user,
+      summary: `Inicio de sesión de ${user.email}.`,
+    });
 
     attempts.delete(key);
     return redirect(getPath(next), 303);

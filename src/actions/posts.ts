@@ -165,7 +165,7 @@ export const posts = {
         collection: "posts",
         docId: input.id,
         actor: user,
-        summary: `Actualizada la noticia «${data.title}».`,
+        summary: `Actualizada la noticia «${data.title}» (${data.published ? "publicada" : "borrador"}).`,
       });
 
       return { id: input.id };

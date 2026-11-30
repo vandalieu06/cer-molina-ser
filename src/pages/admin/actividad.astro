@@ -1,0 +1,258 @@
+---
+export const prerender = false;
+
+import { Search } from "@lucide/astro";
+
+import DataTable from "@components/admin/DataTable.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import {
+  AUDIT_ACTION_LABELS,
+  AUDIT_COLLECTION_LABELS,
+  listAudit,
+  type AuditAction,
+  type AuditCollection,
+} from "@lib/admin/audit";
+import { requireUser } from "@lib/auth/guard";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const forbidden = user.role !== "admin";
+
+if (forbidden) Astro.response.status = 403;
+
+const params = Astro.url.searchParams;
+const collectionParam = params.get("collection") ?? "all";
+const collection = Object.hasOwn(AUDIT_COLLECTION_LABELS, collectionParam)
+  ? (collectionParam as AuditCollection)
+  : "all";
+const query = params.get("q")?.trim() ?? "";
+
+const entries = forbidden ? [] : await listAudit(300);
+
+const filtered = entries.filter((entry) => {
+  if (collection !== "all" && entry.collection !== collection) return false;
+  if (!query) return true;
+  const text = [
+    entry.summary,
+    entry.actorEmail,
+    entry.docId,
+    AUDIT_ACTION_LABELS[entry.action],
+    AUDIT_COLLECTION_LABELS[entry.collection],
+  ]
+    .join(" ")
+    .toLowerCase();
+  return text.includes(query.toLowerCase());
+});
+
+const perPage = 30;
+const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+const requestedPage = Number.parseInt(params.get("page") ?? "1", 10);
+const page = Math.min(Math.max(Number.isFinite(requestedPage) ? requestedPage : 1, 1), totalPages);
+const rows = filtered.slice((page - 1) * perPage, page * perPage);
+
+const ACTION_TONES: Record<AuditAction, string> = {
+  create: "badge-sage",
+  update: "badge-neutral",
+  archive: "badge-clay",
+  invite: "badge-gold",
+  role: "badge-gold",
+  deactivate: "badge-clay",
+  revoke: "badge-clay",
+  login: "badge-sage",
+};
+
+const countByCollection = (key: AuditCollection | "all") =>
+  key === "all" ? entries.length : entries.filter((entry) => entry.collection === key).length;
+
+const tabs: { key: AuditCollection | "all"; label: string }[] = [
+  { key: "all", label: "Todo" },
+  { key: "cats", label: "Gatos" },
+  { key: "posts", label: "Noticias" },
+  { key: "team", label: "Equipo" },
+  { key: "resources", label: "Recursos" },
+  { key: "users", label: "Usuarios" },
+];
+
+function listUrl(overrides: Record<string, string | undefined> = {}): string {
+  const next = new URLSearchParams();
+  const values = { collection, q: query, ...overrides };
+  for (const [key, value] of Object.entries(values)) {
+    if (!value || value === "all") continue;
+    next.set(key, value);
+  }
+  const search = next.toString();
+  return getPath(`/admin/actividad${search ? `?${search}` : ""}`);
+}
+
+function detailHref(entry: (typeof entries)[number]): string | null {
+  const base: Record<AuditCollection, string> = {
+    cats: "/admin/gatos",
+    posts: "/admin/noticias",
+    team: "/admin/equipo",
+    resources: "/admin/recursos",
+    users: "/admin/usuarios",
+  };
+  if (!entry.docId) return null;
+  return getPath(`${base[entry.collection]}/${entry.docId}`);
+}
+
+function formatDate(value: Date | null): string {
+  if (!value) return "Sin fecha";
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(value);
+}
+---
+
+<AdminLayout
+  title="Actividad"
+  user={user}
+  active="actividad"
+  breadcrumbs={[{ label: "Panel", href: "/admin" }, { label: "Actividad" }]}
+>
+  {
+    forbidden ? (
+      <section class="card empty-state">
+        <strong>Sin permisos</strong>
+        <p>Solo administración puede consultar el historial de actividad.</p>
+        <a class="btn btn-secondary" href={getPath("/admin")}>Volver al panel</a>
+      </section>
+    ) : (
+      <>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <p class="eyebrow">Sistema</p>
+            <h1>Actividad</h1>
+            <p class="lead">
+              Historial de lo que se ha creado, editado, publicado o archivado, y quién lo ha hecho.
+              Se guardan las últimas 300 acciones.
+            </p>
+          </div>
+        </div>
+
+        <div class="toolbar card">
+          <div class="seg" role="group" aria-label="Filtrar por tipo de contenido">
+            {tabs.map((tab) => (
+              <a
+                class:list={["seg-item", { "is-active": collection === tab.key }]}
+                href={listUrl({ collection: tab.key, page: undefined })}
+                aria-current={collection === tab.key ? "page" : undefined}
+              >
+                {tab.label}
+                <span class="count">{countByCollection(tab.key)}</span>
+              </a>
+            ))}
+          </div>
+
+          <form class="toolbar-row" method="get" action={getPath("/admin/actividad")}>
+            <input type="hidden" name="collection" value={collection} />
+            <div class="filter">
+              <label class="filter-label" for="audit-search">Buscar</label>
+              <div class="search">
+                <Search class="ico" width="16" height="16" aria-hidden="true" />
+                <input
+                  id="audit-search"
+                  name="q"
+                  type="search"
+                  value={query}
+                  placeholder="Persona, documento o detalle"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-secondary btn-sm" type="submit">Filtrar</button>
+              <a class="text-btn" href={getPath("/admin/actividad")}>Limpiar</a>
+            </div>
+          </form>
+        </div>
+
+        <p class="results-line" aria-live="polite">
+          {filtered.length === 0
+            ? "0 acciones"
+            : `Mostrando ${(page - 1) * perPage + 1} a ${Math.min(page * perPage, filtered.length)} de ${filtered.length} acciones`}
+        </p>
+
+        {filtered.length === 0 ? (
+          <div class="card empty-state">
+            <strong>
+              {entries.length === 0
+                ? "Todavía no hay actividad registrada"
+                : "No hay acciones con estos filtros"}
+            </strong>
+            <p>
+              {entries.length === 0
+                ? "Las acciones del panel aparecerán aquí en cuanto se creen, editen o archiven contenidos."
+                : "Prueba con otro tipo de contenido o borra la búsqueda."}
+            </p>
+            <a class="btn btn-secondary" href={getPath("/admin/actividad")}>Quitar filtros</a>
+          </div>
+        ) : (
+          <DataTable caption="Historial de actividad">
+            <thead slot="head">
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Acción</th>
+                <th scope="col">Contenido</th>
+                <th scope="col">Quién</th>
+                <th scope="col">Detalle</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((entry) => {
+                const href = detailHref(entry);
+                return (
+                  <tr>
+                    <td data-label="Fecha">
+                      <time datetime={entry.at?.toISOString()}>{formatDate(entry.at)}</time>
+                    </td>
+                    <td data-label="Acción">
+                      <span class={`badge ${ACTION_TONES[entry.action]}`}>
+                        {AUDIT_ACTION_LABELS[entry.action]}
+                      </span>
+                    </td>
+                    <td data-label="Contenido">
+                      {href ? (
+                        <a class="audit-link" href={href}>
+                          {AUDIT_COLLECTION_LABELS[entry.collection]}
+                        </a>
+                      ) : (
+                        AUDIT_COLLECTION_LABELS[entry.collection]
+                      )}
+                    </td>
+                    <td data-label="Quién">{entry.actorEmail}</td>
+                    <td data-label="Detalle">{entry.summary}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </DataTable>
+        )}
+
+        {totalPages > 1 && (
+          <nav class="pagination" aria-label="Paginación de actividad">
+            {page > 1 ? (
+              <a class="btn btn-secondary btn-sm" href={listUrl({ page: String(page - 1) })}>
+                Anterior
+              </a>
+            ) : (
+              <span class="btn btn-secondary btn-sm" aria-disabled="true">Anterior</span>
+            )}
+            <span>Página {page} de {totalPages}</span>
+            {page < totalPages ? (
+              <a class="btn btn-secondary btn-sm" href={listUrl({ page: String(page + 1) })}>
+                Siguiente
+              </a>
+            ) : (
+              <span class="btn btn-secondary btn-sm" aria-disabled="true">Siguiente</span>
+            )}
+          </nav>
+        )}
+      </>
+    )
+  }
+</AdminLayout>

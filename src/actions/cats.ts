@@ -173,7 +173,7 @@ export const cats = {
         collection: "cats",
         docId: input.id,
         actor: user,
-        summary: `Actualizada la ficha de ${data.name}.`,
+        summary: `Actualizada la ficha de ${data.name} (${data.published ? "publicada" : "oculta"}).`,
       });
 
       return { id: input.id };

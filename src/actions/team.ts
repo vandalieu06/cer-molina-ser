@@ -129,7 +129,7 @@ export const team = {
         collection: "team",
         docId: input.id,
         actor: user,
-        summary: `Actualizado el rol «${data.role}».`,
+        summary: `Actualizado el rol «${data.role}» (${data.published ? "publicado" : "oculto"}).`,
       });
 
       return { id: input.id };
