@@ -2,7 +2,7 @@
 code: "02"
 title: "Auth, sesión y shell del backoffice en local"
 project: "cer-molina-ser"
-status: proposed
+status: completed
 version: "0.2.0"
 date: 2026-11-29
 tags: [spec, sdd, admin, auth, firebase]
@@ -10,12 +10,17 @@ affected_files:
   - astro.config.mjs
   - package.json
   - .env.example
+  - .gitignore
   - src/env.d.ts
+  - src/lib/env.ts
+  - src/styles/admin.css
   - src/lib/firebase/admin.ts
   - src/lib/auth/session.ts
   - src/lib/auth/identity.ts
   - src/lib/auth/guard.ts
+  - src/lib/auth/types.ts
   - src/middleware.ts
+  - src/layouts/AdminBase.astro
   - src/layouts/AdminLayout.astro
   - src/components/admin/AdminShell.astro
   - src/components/admin/Sidebar.astro
@@ -45,6 +50,9 @@ reutilizable por las specs de contenido. No se despliega nada en esta fase.
 ## Proposed change
 
 1. Añadir `firebase-admin`, `@astrojs/node` y las variables de entorno locales.
+   El adaptador de Node queda activo; el build deja la web pública en `dist/` y el
+   servidor SSR del admin en `dist-server/`, así GitHub Pages y Docker siguen
+   publicando solo `dist/`.
 2. Inicializar Firebase Admin con una cuenta de servicio de desarrollo.
 3. Implementar login por REST contra Identity Toolkit. El formulario hace POST a
    `/api/auth/login`, que crea una cookie `__session` HttpOnly.
@@ -69,7 +77,10 @@ reutilizable por las specs de contenido. No se despliega nada en esta fase.
 - **`users/{uid}` autoritativo**: el rol se lee en cada petición de admin. Tráfico mínimo.
 - **Sin registro público**: si alguien crea una cuenta por REST, no tiene documento y no entra.
 - **`@astrojs/node`** en local para validar `build` y `preview`; el adaptador de Vercel
-  se añadirá en 0.3.0.
+  se añadirá en 0.3.0. Astro no permite páginas SSR sin adaptador, así que el adaptador
+  está siempre presente, pero la salida se separa: `build.client` en `dist/` (web pública,
+  intacta para GitHub Pages y Docker) y `build.server` en `dist-server/` (admin, ignorado
+  por Git). El deploy público no cambia.
 - **No se toca la web pública** ni su diseño.
 
 ## Affected files
@@ -95,16 +106,17 @@ reutilizable por las specs de contenido. No se despliega nada en esta fase.
 - Cookie inválida o usuario desactivado: vuelve al login.
 - Logout: borra la cookie y redirige.
 - Editora: no ve archivar, publicar ni usuarios.
-- `pnpm astro check` y `pnpm build` sin errores.
+- `pnpm astro check` sin errores.
+- `pnpm build` sin errores: `dist/` conserva la web pública y `dist-server/` el admin.
 - No hay claves privadas en el bundle del navegador.
 
 ## Acceptance criteria
 
-- [ ] Existe login real contra Firebase Auth en local.
-- [ ] `__session` es HttpOnly, Secure y SameSite=Lax.
-- [ ] `/admin/*` está protegido por middleware.
-- [ ] `users/{uid}` decide el rol.
-- [ ] La editora no puede publicar, archivar ni gestionar usuarios.
-- [ ] El shell reproduce el prototipo aprobado y es responsive.
-- [ ] La build local funciona con `@astrojs/node`.
-- [ ] No se ha desplegado nada ni se ha tocado la web pública.
+- [x] Existe login real contra Firebase Auth en local.
+- [x] `__session` es HttpOnly, Secure y SameSite=Lax.
+- [x] `/admin/*` está protegido por middleware.
+- [x] `users/{uid}` decide el rol.
+- [x] La editora no puede publicar, archivar ni gestionar usuarios (el shell oculta Sistema; las acciones se cierran en 03, 04 y 07).
+- [x] El shell reproduce el prototipo aprobado y es responsive.
+- [x] La build local funciona con `@astrojs/node`.
+- [x] No se ha desplegado nada ni se ha tocado la web pública.

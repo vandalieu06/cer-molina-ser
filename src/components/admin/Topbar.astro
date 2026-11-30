@@ -1,0 +1,51 @@
+---
+import { ExternalLink, Menu } from "@lucide/astro";
+
+import type { Crumb } from "@layouts/AdminLayout.astro";
+import type { SessionUser } from "@lib/auth/types";
+import { getPath } from "@utils/paths";
+
+interface Props {
+  user: SessionUser;
+  breadcrumbs: Crumb[];
+}
+
+const { user, breadcrumbs } = Astro.props;
+const roleLabel = user.role === "admin" ? "Administración" : "Editora";
+---
+
+<header class="topbar">
+  <button
+    class="icon-btn menu-btn"
+    id="admin-menu-button"
+    type="button"
+    aria-controls="sidebar"
+    aria-expanded="false"
+    aria-label="Abrir menú"
+  >
+    <Menu class="ico" aria-hidden="true" />
+  </button>
+
+  <nav class="breadcrumb" aria-label="Migas de pan">
+    {
+      breadcrumbs.map((crumb, index) => (
+        <>
+          {index > 0 && <span class="sep" aria-hidden="true">/</span>}
+          {crumb.href ? (
+            <a href={getPath(crumb.href)}>{crumb.label}</a>
+          ) : (
+            <strong aria-current="page">{crumb.label}</strong>
+          )}
+        </>
+      ))
+    }
+  </nav>
+
+  <div class="topbar-right">
+    <span class={`chip ${user.role === "admin" ? "chip-admin" : "chip-editor"}`}>{roleLabel}</span>
+    <a class="topbar-link" href={getPath("/")}>
+      Ver web
+      <ExternalLink width="15" height="15" aria-hidden="true" />
+    </a>
+  </div>
+</header>

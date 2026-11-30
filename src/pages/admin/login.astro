@@ -1,0 +1,136 @@
+---
+export const prerender = false;
+
+import { Image } from "astro:assets";
+
+import AdminBase from "@layouts/AdminBase.astro";
+import lila from "@assets/fichas_gatos/en_adopcion/lila.webp";
+import { getPath } from "@utils/paths";
+
+const params = Astro.url.searchParams;
+const errorCode = params.get("error") ?? "";
+const next = params.get("next") ?? "";
+
+const ERROR_MESSAGES: Record<string, string> = {
+  credentials: "Correo o contraseña incorrectos.",
+  inactive: "Esta cuenta no tiene acceso al panel. Habla con administración.",
+  rate: "Demasiados intentos seguidos. Espera unos minutos y vuelve a probar.",
+  invalid: "Escribe un correo y una contraseña válidos.",
+  session: "Tu sesión ha caducado. Vuelve a entrar.",
+  missing: "Falta configurar Firebase en el servidor. Revisa .env.",
+};
+
+const errorMessage = ERROR_MESSAGES[errorCode] ?? "";
+const title = "Entrar · CER Molina Segura";
+---
+
+<AdminBase title={title} description="Acceso interno al panel de gestión de CER Molina Segura.">
+  <main class="login-main">
+    <div class="login-shell">
+      <section class="login-media" aria-label="CER Molina Segura">
+        <Image
+          src={lila}
+          alt="Lila, una gata en adopción, mirando a cámara"
+          widths={[520, 1040]}
+          sizes="(max-width: 1080px) 100vw, 55vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="login-media-top">
+          <img class="login-logo" src={getPath("/logo.jpg")} alt="" width="46" height="46" />
+          <div>
+            <strong>CER Molina Segura</strong>
+            <span>Panel de gestión</span>
+          </div>
+        </div>
+        <div class="login-media-copy">
+          <h1>Cada ficha puede ser una casa.</h1>
+          <p>
+            El tablón interno para cuidar los gatos, las noticias, el equipo y los recursos de la
+            asociación.
+          </p>
+          <div class="login-media-meta">
+            <span>Gatos</span><span>Noticias</span><span>Equipo</span><span>Recursos</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="login-panel">
+        <div class="login-box">
+          <p class="eyebrow">Acceso interno</p>
+          <h2>El tablón de CER, por dentro.</h2>
+          <p class="lead">
+            Entra para preparar fichas, noticias y materiales. Si no tienes cuenta, pídesela a
+            administración.
+          </p>
+
+          <form class="login-form" method="post" action={getPath("/api/auth/login")}>
+            {
+              errorMessage && (
+                <p class="form-error" role="alert">
+                  <span>{errorMessage}</span>
+                </p>
+              )
+            }
+
+            <input type="hidden" name="next" value={next} />
+
+            <div class="field">
+              <label for="login-email">Correo</label>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                autocomplete="username"
+                placeholder="tu@email.com"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="login-password">Contraseña</label>
+              <div class="input-action">
+                <input
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Tu contraseña"
+                  required
+                />
+                <button
+                  class="btn btn-secondary btn-sm"
+                  type="button"
+                  id="toggle-password"
+                  aria-pressed="false"
+                >
+                  Mostrar
+                </button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Entrar</button>
+          </form>
+
+          <p class="login-note">
+            <strong>Acceso restringido.</strong> Solo cuentas creadas por administración pueden
+            entrar. No hay registro público.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+</AdminBase>
+
+<script>
+  const toggle = document.getElementById("toggle-password");
+  const password = document.getElementById("login-password");
+
+  toggle?.addEventListener("click", () => {
+    if (!(password instanceof HTMLInputElement)) return;
+    const show = password.type === "password";
+    password.type = show ? "text" : "password";
+    toggle.textContent = show ? "Ocultar" : "Mostrar";
+    toggle.setAttribute("aria-pressed", String(show));
+  });
+</script>

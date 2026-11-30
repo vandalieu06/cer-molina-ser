@@ -1,0 +1,119 @@
+---
+import { LayoutDashboard, PawPrint, Newspaper, Users, FolderOpen, ShieldCheck, LogOut, X } from "@lucide/astro";
+
+import type { NavCounts } from "@layouts/AdminLayout.astro";
+import type { SessionUser } from "@lib/auth/types";
+import { getPath } from "@utils/paths";
+
+interface Props {
+  user: SessionUser;
+  active: string;
+  counts?: NavCounts;
+}
+
+const { user, active, counts } = Astro.props;
+
+const sections = [
+  { key: "dashboard", label: "Panel", href: "/admin", icon: LayoutDashboard, count: undefined },
+  { key: "gatos", label: "Gatos", href: "/admin/gatos", icon: PawPrint, count: counts?.cats },
+  { key: "noticias", label: "Noticias", href: "/admin/noticias", icon: Newspaper, count: counts?.posts },
+  { key: "equipo", label: "Equipo", href: "/admin/equipo", icon: Users, count: counts?.team },
+  { key: "recursos", label: "Recursos", href: "/admin/recursos", icon: FolderOpen, count: counts?.resources },
+];
+
+const system = [
+  { key: "usuarios", label: "Usuarios", href: "/admin/usuarios", icon: ShieldCheck, count: counts?.users },
+];
+
+const initials = user.displayName
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((part) => part[0]?.toUpperCase() ?? "")
+  .join("");
+
+const roleLabel = user.role === "admin" ? "Administración" : "Editora";
+---
+
+<aside class="sidebar" id="sidebar" aria-label="Navegación del panel">
+  <div class="sidebar-head">
+    <a class="brand" href={getPath("/admin")}>
+      <img class="brand-logo" src={getPath("/logo.jpg")} alt="" width="44" height="44" />
+      <span class="brand-text">
+        <span class="brand-name">CER Molina Segura</span>
+        <span class="brand-sub">Panel de gestión</span>
+      </span>
+    </a>
+    <button
+      class="icon-btn drawer-close"
+      id="admin-drawer-close"
+      type="button"
+      aria-label="Cerrar menú"
+    >
+      <X class="ico" width="18" height="18" aria-hidden="true" />
+    </button>
+  </div>
+
+  <nav class="sidebar-nav" aria-label="Secciones del panel">
+    <div class="nav-group">
+      <p class="nav-label">Contenido</p>
+      {
+        sections.map((section) => {
+          const Icon = section.icon;
+          const isActive = active === section.key;
+          return (
+            <a
+              class:list={["nav-link", { "is-active": isActive }]}
+              href={getPath(section.href)}
+              aria-current={isActive ? "page" : undefined}
+            >
+              <Icon class="ico" aria-hidden="true" />
+              <span>{section.label}</span>
+              {typeof section.count === "number" && <span class="nav-count">{section.count}</span>}
+            </a>
+          );
+        })
+      }
+    </div>
+
+    {
+      user.role === "admin" && (
+        <div class="nav-group">
+          <p class="nav-label">Sistema</p>
+          {system.map((section) => {
+            const Icon = section.icon;
+            const isActive = active === section.key;
+            return (
+              <a
+                class:list={["nav-link", { "is-active": isActive }]}
+                href={getPath(section.href)}
+                aria-current={isActive ? "page" : undefined}
+              >
+                <Icon class="ico" aria-hidden="true" />
+                <span>{section.label}</span>
+                {typeof section.count === "number" && (
+                  <span class="nav-count">{section.count}</span>
+                )}
+              </a>
+            );
+          })}
+        </div>
+      )
+    }
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="account-card">
+      <span class="avatar" aria-hidden="true">{initials || "CE"}</span>
+      <div class="account-copy">
+        <strong>{user.displayName}</strong>
+        <span>{roleLabel}</span>
+      </div>
+      <form method="post" action={getPath("/api/auth/logout")}>
+        <button class="icon-btn" type="submit" aria-label="Cerrar sesión">
+          <LogOut class="ico" width="17" height="17" aria-hidden="true" />
+        </button>
+      </form>
+    </div>
+  </div>
+</aside>
