@@ -335,6 +335,76 @@ async function seedPosts(options: {
   );
 }
 
+const TEAM_ROLES = [
+  "Coordinación",
+  "Alimentación de colonias",
+  "Capturas y traslados",
+  "Adopciones",
+  "Casas de acogida",
+  "Carnets de alimentador",
+  "Redes sociales",
+  "Eventos y mercadillos",
+  "Documentación y censos",
+  "Formación de voluntariado",
+];
+
+async function seedTeam(options: { update: boolean; dryRun: boolean }): Promise<void> {
+  const db = getDb();
+  console.log(`\nEquipo: ${TEAM_ROLES.length} roles.`);
+
+  if (options.dryRun) {
+    for (const role of TEAM_ROLES) console.log(`  ${role}`);
+    return;
+  }
+
+  let created = 0;
+  let updated = 0;
+  let skipped = 0;
+
+  for (const [index, role] of TEAM_ROLES.entries()) {
+    const existing = await db.collection("team").where("role", "==", role).limit(1).get();
+    const current = existing.docs[0];
+
+    if (current && !options.update) {
+      skipped += 1;
+      continue;
+    }
+
+    const payload = {
+      name: "",
+      role,
+      bio: "",
+      photo: null,
+      alt: "",
+      published: true,
+      order: index,
+      archived: false,
+    };
+
+    if (current) {
+      await current.ref.set(
+        {
+          ...payload,
+          published: current.get("published") !== false,
+          archived: current.get("archived") === true,
+          updatedAt: FieldValue.serverTimestamp(),
+        },
+        { merge: true },
+      );
+      updated += 1;
+    } else {
+      const now = FieldValue.serverTimestamp();
+      await db.collection("team").add({ ...payload, createdAt: now, updatedAt: now });
+      created += 1;
+    }
+  }
+
+  const total = await db.collection("team").count().get();
+  console.log(
+    `Equipo sembrado. Creados: ${created}, actualizados: ${updated}, omitidos: ${skipped}. Total: ${total.data().count}.`,
+  );
+}
+
 async function main(): Promise<void> {
   const args = new Set(process.argv.slice(2));
   const update = args.has("--update");
@@ -348,6 +418,11 @@ async function main(): Promise<void> {
 
   if (only === "posts") {
     await seedPosts({ update, dryRun, limit });
+    return;
+  }
+
+  if (only === "team") {
+    await seedTeam({ update, dryRun });
     return;
   }
 
@@ -437,6 +512,7 @@ async function main(): Promise<void> {
 
   if (only === "all") {
     await seedPosts({ update, dryRun: false, limit: 0 });
+    await seedTeam({ update, dryRun: false });
   }
 }
 

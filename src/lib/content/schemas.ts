@@ -78,3 +78,16 @@ export const postSchema = z.object({
 
 export type PostTag = z.infer<typeof postTagSchema>;
 export type PostInput = z.infer<typeof postSchema>;
+
+export const teamSchema = z.object({
+  name: z.string().trim().max(120).default(""),
+  role: z.string().trim().min(1, "El rol es obligatorio").max(120),
+  bio: z.string().trim().max(600).default(""),
+  photo: imageRefSchema.nullable(),
+  alt: z.string().trim().max(200).default(""),
+  published: z.boolean().default(true),
+  order: z.number().int().min(0).default(0),
+  archived: z.boolean().default(false),
+});
+
+export type TeamInput = z.infer<typeof teamSchema>;

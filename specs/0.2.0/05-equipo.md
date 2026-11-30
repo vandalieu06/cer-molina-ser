@@ -2,19 +2,24 @@
 code: "05"
 title: "Gestión de miembros del equipo"
 project: "cer-molina-ser"
-status: proposed
+status: completed
 version: "0.2.0"
 date: 2026-11-29
 tags: [spec, sdd, admin, equipo, cloudinary]
 affected_files:
   - src/lib/content/schemas.ts
   - src/lib/content/team.ts
+  - src/lib/admin/audit.ts
+  - src/lib/admin/action-error.ts
   - src/actions/team.ts
+  - src/actions/index.ts
   - src/pages/admin/equipo/index.astro
   - src/pages/admin/equipo/nuevo.astro
   - src/pages/admin/equipo/[id].astro
+  - src/components/admin/TeamForm.astro
   - src/components/admin/ImageUploader.astro
-  - src/lib/admin/audit.ts
+  - src/components/admin/StatusBadge.astro
+  - src/styles/admin.css
   - scripts/seed-content.ts
 ---
 
@@ -83,9 +88,9 @@ preparada la sección pública de B sin tocar la web actual.
 
 ## Acceptance criteria
 
-- [ ] El listado muestra los diez roles reales.
-- [ ] Se puede añadir nombre, foto, bio y orden.
-- [ ] La tarjeta muestra Pendiente de CER cuando faltan datos.
-- [ ] No se ha importado ningún nombre inventado.
-- [ ] La web pública no ha cambiado.
-- [ ] La deuda de los tres nombres falsos queda anotada para 0.3.0.
+- [x] El listado muestra los diez roles reales.
+- [x] Se puede añadir nombre, foto, bio y orden.
+- [x] La tarjeta muestra Pendiente de CER cuando faltan datos.
+- [x] No se ha importado ningún nombre inventado.
+- [x] La web pública no ha cambiado.
+- [x] La deuda de los tres nombres falsos queda anotada para 0.3.0.

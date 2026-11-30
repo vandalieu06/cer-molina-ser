@@ -2308,3 +2308,63 @@ body.admin-body {
     min-height: 40px;
   }
 }
+
+/* ── tarjeta de equipo ─────────────────────────────────────── */
+
+.thumb-round {
+  border-radius: 50%;
+}
+
+.team-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.team-photo {
+  position: relative;
+  display: grid;
+  width: 96px;
+  height: 96px;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--adm-soft);
+}
+
+.team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-initials {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: var(--adm-gold-light);
+  color: var(--adm-deep);
+  font: 800 20px/1 "Montserrat", sans-serif;
+}
+
+.team-copy h3 {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.team-role {
+  margin-top: 2px;
+  font: 700 10px/1.3 "Montserrat", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adm-maroon);
+}
+
+.team-bio {
+  margin-top: 6px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--adm-muted);
+}
