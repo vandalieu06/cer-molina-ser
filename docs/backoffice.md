@@ -192,6 +192,10 @@ pnpm backup --restore ~/backups/cer-molina-segura/<archivo>.json --yes
 | `pnpm preview` | Sirve el build con el adaptador de Node |
 | `pnpm backup` | Copia de Firestore de desarrollo |
 
+El build local del admin inyecta las variables de `.env` en `dist-server/`. Ejecuta
+`pnpm build` con `.env` presente si vas a probar el admin con `pnpm preview`. El CI puede compilar
+sin credenciales porque solo valida la web pública.
+
 ## Errores frecuentes
 
 - **`FIREBASE_PRIVATE_KEY` inválida**: revisa que esté en una línea y con `\n` escapados.
