@@ -1358,8 +1358,24 @@ body.admin-body {
 }
 
 .filter {
-  flex: 1;
+  flex: 1 1 320px;
   min-width: 220px;
+  max-width: 520px;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.toolbar-actions .btn {
+  min-height: 44px;
+}
+
+.toolbar-actions .text-btn {
+  padding: 0 10px;
 }
 
 .filter-label {
@@ -2031,6 +2047,22 @@ body.admin-body {
   .toolbar-row > .btn,
   .toolbar-row > .text-btn {
     flex: 1;
+  }
+
+  .filter {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .toolbar-actions .btn,
+  .toolbar-actions .text-btn {
+    flex: 1;
+    justify-content: center;
   }
 }
 

@@ -152,8 +152,10 @@ const tabs = [
           <option value="" selected={sex === ""}>Sin dato</option>
         </select>
       </label>
-      <button class="btn btn-secondary btn-sm" type="submit">Filtrar</button>
-      <a class="text-btn" href={getPath("/admin/gatos")}>Limpiar</a>
+      <div class="toolbar-actions">
+        <button class="btn btn-secondary btn-sm" type="submit">Filtrar</button>
+        <a class="text-btn" href={getPath("/admin/gatos")}>Limpiar</a>
+      </div>
     </form>
   </div>
 

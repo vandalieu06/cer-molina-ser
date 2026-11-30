@@ -159,8 +159,10 @@ function listUrl(overrides: Record<string, string | undefined> = {}): string {
           />
         </div>
       </div>
-      <button class="btn btn-secondary btn-sm" type="submit">Filtrar</button>
-      <a class="text-btn" href={listUrl({ q: undefined })}>Limpiar</a>
+      <div class="toolbar-actions">
+        <button class="btn btn-secondary btn-sm" type="submit">Filtrar</button>
+        <a class="text-btn" href={listUrl({ q: undefined })}>Limpiar</a>
+      </div>
     </form>
   </div>
 
