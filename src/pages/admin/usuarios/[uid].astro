@@ -1,0 +1,200 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { ArrowLeft } from "@lucide/astro";
+
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import {
+  USER_ROLE_LABELS,
+  formatUserDate,
+  getUserDoc,
+  isLastActiveAdmin,
+  listUsers,
+} from "@lib/auth/users";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const forbidden = user.role !== "admin";
+
+if (forbidden) Astro.response.status = 403;
+
+const uid = Astro.params.uid ?? "";
+const target = forbidden ? null : await getUserDoc(uid);
+
+if (!forbidden && !target) {
+  return Astro.redirect(getPath("/admin/usuarios?missing=1"), 303);
+}
+
+const usersList = forbidden ? [] : await listUsers();
+const lastAdmin = target ? isLastActiveAdmin(target, usersList) : false;
+
+const roleResult = Astro.getActionResult(actions.users.updateRole);
+const activeResult = Astro.getActionResult(actions.users.setActive);
+const revokeResult = Astro.getActionResult(actions.users.revoke);
+
+const errors = [
+  actionErrorMessage(roleResult?.error),
+  actionErrorMessage(activeResult?.error),
+  actionErrorMessage(revokeResult?.error),
+].filter(Boolean);
+
+const notice = roleResult?.data
+  ? "Rol actualizado y sesiones revocadas."
+  : activeResult?.data
+    ? activeResult.data.active
+      ? "Cuenta activada."
+      : "Cuenta desactivada y sesiones revocadas."
+    : revokeResult?.data
+      ? "Sesiones revocadas."
+      : "";
+---
+
+<AdminLayout
+  title="Cuenta"
+  user={user}
+  active="usuarios"
+  breadcrumbs={[
+    { label: "Panel", href: "/admin" },
+    { label: "Usuarios", href: "/admin/usuarios" },
+    { label: target?.email ?? "Cuenta" },
+  ]}
+>
+  {
+    forbidden || !target ? (
+      <section class="card empty-state">
+        <strong>Sin permisos</strong>
+        <p>Solo administración puede gestionar cuentas.</p>
+        <a class="btn btn-secondary" href={getPath("/admin")}>Volver al panel</a>
+      </section>
+    ) : (
+      <>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <p class="eyebrow">Sistema</p>
+            <h1>{target.displayName || target.email}</h1>
+            <p class="lead">{target.email}</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href={getPath("/admin/usuarios")}>
+              <ArrowLeft class="ico" width="16" height="16" aria-hidden="true" />
+              Volver a usuarios
+            </a>
+          </div>
+        </div>
+
+        {errors.map((message) => (
+          <p class="form-error" role="alert">
+            <span>{message}</span>
+          </p>
+        ))}
+        {notice && (
+          <p class="form-notice" role="status">
+            <span>{notice}</span>
+          </p>
+        )}
+
+        <div class="dashboard-grid">
+          <section class="card form-card" aria-labelledby="account-role-title">
+            <div class="section-head">
+              <div>
+                <h2 id="account-role-title">Rol y acceso</h2>
+                <p>El rol se lee de users/ en cada petición. Al cambiarlo se revocan las sesiones.</p>
+              </div>
+            </div>
+
+            <form class="detail-form" method="post" action={actions.users.updateRole}>
+              <input type="hidden" name="uid" value={target.uid} />
+              <div class="field">
+                <label for="detail-role">Rol</label>
+                <select id="detail-role" name="role" disabled={lastAdmin}>
+                  <option value="admin" selected={target.role === "admin"}>Administración</option>
+                  <option value="editor" selected={target.role === "editor"}>Editora</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" type="submit" disabled={lastAdmin}>
+                Guardar rol
+              </button>
+              {lastAdmin && (
+                <p class="field-hint">
+                  Es la única cuenta de administración activa: no se puede degradar.
+                </p>
+              )}
+            </form>
+
+            <form class="detail-form" method="post" action={actions.users.setActive}>
+              <input type="hidden" name="uid" value={target.uid} />
+              <input type="hidden" name="active" value={target.active ? "false" : "true"} />
+              <button
+                class={target.active ? "btn btn-danger" : "btn btn-primary"}
+                type="submit"
+                disabled={lastAdmin && target.active}
+                data-confirm={
+                  target.active
+                    ? `¿Desactivar la cuenta de ${target.email}? Perderá el acceso.`
+                    : `¿Activar la cuenta de ${target.email}?`
+                }
+              >
+                {target.active ? "Desactivar cuenta" : "Activar cuenta"}
+              </button>
+              <p class="field-hint">
+                {target.active
+                  ? "Al desactivar se revocan las sesiones y la cookie deja de valer."
+                  : "La cuenta está desactivada: no puede entrar aunque tenga la contraseña."}
+              </p>
+            </form>
+
+            <form class="detail-form" method="post" action={actions.users.revoke}>
+              <input type="hidden" name="uid" value={target.uid} />
+              <button
+                class="btn btn-secondary"
+                type="submit"
+                data-confirm={`¿Revocar las sesiones de ${target.email}?`}
+              >
+                Revocar sesiones
+              </button>
+              <p class="field-hint">Invalida las cookies activas sin cambiar el rol.</p>
+            </form>
+          </section>
+
+          <section class="card form-card" aria-labelledby="account-meta-title">
+            <div class="section-head">
+              <div>
+                <h2 id="account-meta-title">Datos</h2>
+                <p>Información de la cuenta y de su documento en Firestore.</p>
+              </div>
+            </div>
+            <dl class="meta-list">
+              <div>
+                <dt>Correo</dt>
+                <dd>{target.email}</dd>
+              </div>
+              <div>
+                <dt>Rol</dt>
+                <dd>{USER_ROLE_LABELS[target.role]}</dd>
+              </div>
+              <div>
+                <dt>Estado</dt>
+                <dd>{target.active ? "Activa" : "Desactivada"}</dd>
+              </div>
+              <div>
+                <dt>Última sesión</dt>
+                <dd>{formatUserDate(target.lastLoginAt)}</dd>
+              </div>
+              <div>
+                <dt>Creada</dt>
+                <dd>{formatUserDate(target.createdAt)}</dd>
+              </div>
+              <div>
+                <dt>UID</dt>
+                <dd><code>{target.uid}</code></dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </>
+    )
+  }
+</AdminLayout>

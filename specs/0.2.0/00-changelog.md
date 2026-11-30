@@ -9,3 +9,4 @@
 | 2026-11-30 | 04 | CRUD de noticias, EasyMDE con barra B, markdown seguro, portada y seed de las 4 entradas |
 | 2026-11-30 | 05 | CRUD de equipo con los 10 roles reales, foto 1:1 y estado pendiente |
 | 2026-11-30 | 06 | CRUD de recursos y voluntariado con enlaces externos, iconos y seed de 7 documentos |
+| 2026-11-30 | 07 | Usuarios: invitaciones, roles, desactivación, revocación y último admin protegido |

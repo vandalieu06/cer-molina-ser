@@ -120,3 +120,15 @@ export const resourceSchema = z.object({
 export type ResourceSection = z.infer<typeof resourceSectionSchema>;
 export type ResourceIcon = z.infer<typeof resourceIconSchema>;
 export type ResourceInput = z.infer<typeof resourceSchema>;
+
+export const userRoleSchema = z.enum(["admin", "editor"]);
+
+export const userDocSchema = z.object({
+  email: z.string().trim().email(),
+  displayName: z.string().trim().max(120).default(""),
+  role: userRoleSchema,
+  active: z.boolean().default(true),
+});
+
+export type UserRole = z.infer<typeof userRoleSchema>;
+export type UserDocInput = z.infer<typeof userDocSchema>;
