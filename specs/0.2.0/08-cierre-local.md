@@ -2,19 +2,22 @@
 code: "08"
 title: "Cierre local, tests y documentación del backoffice"
 project: "cer-molina-ser"
-status: proposed
+status: completed
 version: "0.2.0"
 date: 2026-11-29
 tags: [spec, sdd, admin, tests, documentacion, cierre]
 affected_files:
   - package.json
   - vitest.config.ts
+  - tests/
   - .github/workflows/ci.yml
+  - scripts/backup-firestore.ts
   - docs/backoffice.md
   - docs/arquitectura.md
   - docs/next-setps.md
   - README.md
   - AGENTS.md
+  - src/lib/auth/roles.ts
   - specs/0.2.0/00-changelog.md
 ---
 
@@ -96,10 +99,10 @@ y sin tocar la web pública.
 
 ## Acceptance criteria
 
-- [ ] Existe `pnpm test` y los tests cubren esquemas, slugs, markdown y permisos.
-- [ ] CI ejecuta check, test y build sin desplegar.
-- [ ] `docs/backoffice.md` permite montar el entorno local desde cero.
-- [ ] La documentación ya no describe Firebase Storage ni `output: hybrid`.
-- [ ] El changelog de 0.2.0 está cerrado.
-- [ ] La deuda de 0.3.0 está listada.
-- [ ] No se ha desplegado nada ni se ha tocado la web pública.
+- [x] Existe `pnpm test` y los tests cubren esquemas, slugs, markdown y permisos.
+- [x] CI ejecuta check, test y build sin desplegar.
+- [x] `docs/backoffice.md` permite montar el entorno local desde cero.
+- [x] La documentación ya no describe Firebase Storage ni `output: hybrid`.
+- [x] El changelog de 0.2.0 está cerrado.
+- [x] La deuda de 0.3.0 está listada.
+- [x] No se ha desplegado nada ni se ha tocado la web pública.

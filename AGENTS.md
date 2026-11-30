@@ -4,8 +4,9 @@ Agents working in this repo must follow the SDD workflow at the bottom of this f
 
 ## Project
 Static website for **CER Molina Segura**, a Spanish cat-protection nonprofit (colonias felinas,
-adopciones, voluntariado, donaciones). Content/copy is in **Spanish**. Site is served from the
-GitHub Pages subpath `/cer-molina-ser`.
+adopciones, voluntariado, donaciones). Content/copy is in **Spanish**. The public site is served
+from the GitHub Pages subpath `/cer-molina-ser`. Since 0.2.0 the repo also contains a **local
+backoffice** at `/admin` (Firebase Auth + Firestore + Cloudinary) that is not deployed.
 
 ## Stack
 - **Astro 7** (static SSG, Vite 8 / Rolldown) + **TypeScript** (`astro/tsconfigs/strict`; pin
@@ -16,15 +17,21 @@ GitHub Pages subpath `/cer-molina-ser`.
 - `@lucide/astro` 1.x (icons), `sharp` 0.35 + `astro:assets` (image optimization)
 - Astro **content collections** in `src/content/blog` (schema + `glob()` loader in
   `src/content.config.ts`)
+- **Backoffice**: `@astrojs/node` (local SSR), `firebase-admin`, Firestore, Firebase Auth and
+  Cloudinary; `easymde` + `markdown-it` for the news editor
 - Deploy: GitHub Actions (`withastro/action@v6`) → GitHub Pages on push to `main`
 
 ## Commands
 - `pnpm install` — deps (not committed; `node_modules` absent on fresh checkout)
-- `pnpm dev` — dev server at `localhost:4321`
-- `pnpm build` — build to `dist/`
-- `pnpm preview` — preview the build
-- `pnpm astro check` — typecheck (needs `@astrojs/check` + `typescript` devDeps); there is no lint,
-  test, or format script
+- `pnpm dev` — dev server at `localhost:4321` (admin at `/cer-molina-ser/admin`)
+- `pnpm build` — public site in `dist/` and admin server in `dist-server/`
+- `pnpm preview` — preview the build with the Node adapter
+- `pnpm astro check` — typecheck (needs `@astrojs/check` + `typescript` devDeps)
+- `pnpm test` / `pnpm test:watch` — Vitest (pure tests)
+- `pnpm env:check` — diagnose `.env`, Firebase and Cloudinary
+- `pnpm user:create --email ... --name ... --role admin|editor` — create an account
+- `pnpm seed [--update] [--only=cats|posts|team|resources] [--dry-run]` — real content to Firestore
+- `pnpm backup [--restore <file> --yes]` — Firestore dev backup outside the repo
 
 ## Critical conventions & gotchas
 - **Always route internal links/assets through `getPath()`** from `@utils/paths`. The site uses
@@ -53,6 +60,24 @@ GitHub Pages subpath `/cer-molina-ser`.
   `astro:assets` (`formats`/`widths`, y `fallbackFormat="webp"`), no como CSS `background`.
   Pipeline y estándar de nombres: `pnpm images:optimize`, ver `docs/images.md`.
 - `docs/structure.md` is the site's content outline/spec. `.agents/` is gitignored.
+- **Backoffice (0.2.0, local)**: pages under `src/pages/admin/**` use `prerender = false` and
+  `AdminLayout`; mutations live in `src/actions/*` (Astro Actions) and read/write Firestore with the
+  Admin SDK (`src/lib/firebase/admin.ts`). Never import `firebase-admin` in client code.
+- **Roles**: `users/{uid}` is the source of truth (`admin` / `editor`). Middleware verifies the
+  `__session` cookie and loads the user on every `/admin` request. The last active admin cannot be
+  demoted or deactivated. Editors cannot publish, archive or open `/admin/usuarios`.
+- **Cloudinary** is the only media store. Folder root comes from `CLOUDINARY_FOLDER_PREFIX`
+  (`dev/cer-molina-segura` in dev); uploads are signed server-side in `src/lib/cloudinary/sign.ts`.
+  Never expose the API secret. No Firebase Storage.
+- **Firestore rules** are deny-all for clients: everything goes through the server. Do not add
+  client SDK reads/writes.
+- **Build output**: `dist/` is the public site (GitHub Pages and Docker publish only this);
+  `dist-server/` is the local admin server and is gitignored. The Node adapter is always enabled
+  because Astro needs it for `prerender = false`.
+- **Public site must stay static and unchanged in 0.2.0**: no Firestore reads, no redesign, no new
+  cat/blog routes until 0.3.0.
+- **Secrets**: `.env` (gitignored) holds Firebase and Cloudinary keys. `.env.example` documents
+  them. Run `pnpm env:check` after changing them.
 
 ## Imágenes (delegación a modelo visor)
 

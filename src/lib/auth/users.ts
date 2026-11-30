@@ -1,5 +1,8 @@
 import { userRoleSchema, type UserRole } from "@lib/content/schemas";
+import { USER_ROLE_LABELS, isLastActiveAdmin } from "@lib/auth/roles";
 import { getDb } from "@lib/firebase/admin";
+
+export { USER_ROLE_LABELS, isLastActiveAdmin };
 
 export interface UserRecord {
   uid: string;
@@ -12,10 +15,7 @@ export interface UserRecord {
   lastLoginAt: Date | null;
 }
 
-export const USER_ROLE_LABELS: Record<UserRole, string> = {
-  admin: "Administración",
-  editor: "Editora",
-};
+export const USER_ROLE_LABELS_ALIAS = undefined;
 
 function toDate(value: unknown): Date | null {
   if (value instanceof Date) return value;
@@ -63,12 +63,8 @@ export async function countActiveAdmins(): Promise<number> {
 
 /**
  * El último administrador activo no puede degradarse ni desactivarse.
+ * La lógica vive en @lib/auth/roles (pura y testeable).
  */
-export function isLastActiveAdmin(target: UserRecord, users: UserRecord[]): boolean {
-  if (target.role !== "admin" || !target.active) return false;
-  const activeAdmins = users.filter((user) => user.role === "admin" && user.active);
-  return activeAdmins.length === 1;
-}
 
 export function formatUserDate(value: Date | null): string {
   if (!value) return "Nunca";
