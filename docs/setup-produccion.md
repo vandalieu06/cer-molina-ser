@@ -4,6 +4,15 @@ Runbook para pasar de local a Vercel y de Firebase dev a Firebase prod. Aún no 
 para saber qué falta y en qué orden. Nada de esto se hace hasta que las specs de 0.3.0 estén
 aprobadas.
 
+## Estado actual
+
+- Proyecto dev: `cer-molina-web-dev`, Production Branch `develop`.
+- URL de la app dev: `https://cer-molina-web-dev-three.vercel.app/`.
+- Deployment Protection: activo.
+- Variables de entorno: pendientes de configurar.
+- CLI de Vercel: no instalado.
+- Producción: no creada todavía.
+
 ## 0. Antes de conectar Vercel
 
 El proyecto actual compila con `@astrojs/node` porque el admin tiene páginas SSR. Para Vercel hace
@@ -51,6 +60,17 @@ falta:
    - Prod: Firebase prod, Cloudinary prod, `BASE_PATH=/`, `SITE_URL=https://<dominio>`,
      `ADMIN_INSECURE_COOKIE=0`.
 6. Primer despliegue de cada proyecto y revisar logs.
+
+### Protección y pruebas del proyecto dev
+
+- Deployment Protection está activo. No lo desactives si puedes evitarlo.
+- Crear un **Protection Bypass for Automation** en Vercel > Settings > Deployment Protection.
+- Guardar el secreto en `.env` local como `VERCEL_AUTOMATION_BYPASS_SECRET`. No se commitea.
+- Para pruebas automatizadas, enviar la cabecera `x-vercel-protection-bypass` con ese valor.
+- Para una persona sin cuenta de Vercel, usar un enlace con
+  `?x-vercel-protection-bypass=<token>&x-vercel-set-bypass-cookie=true` o añadirla como Viewer al
+  equipo de Vercel. El token da acceso a todo el deployment, así que se rota al terminar las
+  pruebas.
 
 ### Dominio
 
