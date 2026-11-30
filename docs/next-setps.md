@@ -1,5 +1,7 @@
 # Próximos pasos
 
+Plan detallado de la integración web: [`docs/brief-web-0.3.0.md`](./brief-web-0.3.0.md).
+
 ## Estado
 
 La versión **0.2.0** deja el backoffice funcionando en local: login, roles, gatos, noticias,
