@@ -80,7 +80,11 @@ Fechas editoriales en string `YYYY-MM-DD`. Marcas de tiempo del sistema con `Tim
 - Cambiar rol, desactivar o revocar invalida las sesiones con `revokeRefreshTokens`.
 - La última administración activa no puede degradarse ni desactivarse.
 - El admin responde con `Cache-Control: private, no-store` y `X-Frame-Options: DENY`.
-- Los secretos viven en `.env`, ignorado por Git.
+- Los secretos viven en `.env`, ignorado por Git, y se leen en **tiempo de ejecución**. El build no
+  los inyecta: `dist/` y `dist-server/` no contienen claves.
+- El navegador solo recibe la API Key pública de Cloudinary, el timestamp, la firma y el
+  `public_id` de la subida. El API secret y la cuenta de servicio de Firebase nunca salen del
+  servidor.
 
 ## Build y despliegue
 

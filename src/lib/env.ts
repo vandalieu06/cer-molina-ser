@@ -1,40 +1,38 @@
 /**
  * Acceso centralizado a variables de entorno del backoffice.
  *
- * En Astro (`dev` y `build`) las variables llegan por `import.meta.env`, pero Vite 8
- * exige acceso estático (`import.meta.env.NAME`), no dinámico. En los scripts de Node
- * (`tsx --env-file=.env`) llegan por `process.env`. `process.env` tiene prioridad para
- * permitir overrides en runtime. Nunca se imprimen valores.
+ * Los secretos se leen en tiempo de ejecución, nunca en tiempo de compilación:
+ * `process.env` tiene prioridad y, si falta, se lee `.env` desde la raíz del
+ * proyecto. Así `dist-server/` no contiene claves y el build de CI no necesita
+ * credenciales. En producción (0.3.0) las variables llegarán por `process.env`.
+ *
+ * Nunca se imprimen valores.
  */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { parseEnv } from "node:util";
 
 type EnvSource = Record<string, string | undefined>;
 
-/**
- * Mapa estático: Vite sustituye cada acceso en tiempo de compilación. En Node puro
- * (`tsx`) `import.meta.env` no existe y el try devuelve un objeto vacío.
- */
-function readBuildEnv(): EnvSource {
-  try {
-    return {
-      FIREBASE_PROJECT_ID: import.meta.env.FIREBASE_PROJECT_ID,
-      FIREBASE_CLIENT_EMAIL: import.meta.env.FIREBASE_CLIENT_EMAIL,
-      FIREBASE_PRIVATE_KEY: import.meta.env.FIREBASE_PRIVATE_KEY,
-      FIREBASE_WEB_API_KEY: import.meta.env.FIREBASE_WEB_API_KEY,
-      CLOUDINARY_CLOUD_NAME: import.meta.env.CLOUDINARY_CLOUD_NAME,
-      CLOUDINARY_API_KEY: import.meta.env.CLOUDINARY_API_KEY,
-      CLOUDINARY_API_SECRET: import.meta.env.CLOUDINARY_API_SECRET,
-      CLOUDINARY_FOLDER_PREFIX: import.meta.env.CLOUDINARY_FOLDER_PREFIX,
-      ADMIN_INSECURE_COOKIE: import.meta.env.ADMIN_INSECURE_COOKIE,
-    };
-  } catch {
-    return {};
+let dotEnv: EnvSource | null = null;
+
+function readDotEnv(): EnvSource {
+  if (dotEnv) return dotEnv;
+
+  dotEnv = {};
+  for (const file of [".env.local", ".env"]) {
+    try {
+      Object.assign(dotEnv, parseEnv(readFileSync(resolve(process.cwd(), file), "utf8")));
+    } catch {
+      // El archivo no existe o no se puede leer: se ignora.
+    }
   }
+
+  return dotEnv;
 }
 
-const BUILD_ENV = readBuildEnv();
-
 function readEnv(name: string): string | undefined {
-  return process.env[name] || BUILD_ENV[name] || undefined;
+  return process.env[name] || readDotEnv()[name] || undefined;
 }
 
 /** Devuelve una variable obligatoria o lanza un error accionable. */
