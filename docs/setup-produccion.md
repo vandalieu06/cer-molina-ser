@@ -12,33 +12,59 @@ falta:
 - `@astrojs/vercel` como adaptador de producción y `@astrojs/node` en local, seleccionados por
   configuración o variable de entorno.
 - `BASE_PATH="/"` y `SITE_URL` con la URL de Vercel. `getPath()` absorbe el cambio.
-- Snapshot público generado con `pnpm sync:public` y versionado.
+- Datos públicos generados por entorno con `pnpm sync:public`. No se commitean.
 - `/privacidad` creada y enlazada.
 - `/admin` con `noindex` y rate limit revisado antes de exponerlo.
 - `pnpm astro check`, `pnpm test` y `pnpm build` en verde.
 
 ## 1. Vercel
 
-### Crear el proyecto
+### Dos proyectos
 
-1. Importar el repositorio `vandalieu06/cer-molina-ser` en Vercel.
-2. Framework: **Astro**. Root: la raíz del repo. Build: `pnpm build`. Install: `pnpm install`.
-3. No configurar salida manual: la gestiona el adaptador de Vercel.
-4. Variables de entorno (Production y Preview): las de Firebase prod y Cloudinary, más
-   `BASE_PATH=/`, `SITE_URL=https://<proyecto>.vercel.app` y `ADMIN_INSECURE_COOKIE=0`.
-5. Primer despliegue y revisar logs.
+| | Desarrollo | Producción |
+| --- | --- | --- |
+| Proyecto | `cer-molina-web-dev` | `cer-molina-web-prod` |
+| Rama de producción | `develop` | `main` |
+| Firebase | proyecto dev | proyecto prod |
+| Cloudinary | `dev/cer-molina-segura` | `prod/cer-molina-segura` |
+| URL | `*.vercel.app` | dominio de CER |
+| Admin | pruebas, protegido | real, acceso limitado |
+
+- Cada proyecto tiene su propia build y sus propias variables. Nunca se cruzan.
+- Build en ambos: `pnpm sync:public && pnpm build`.
+- En desarrollo, activar **Deployment Protection** para que el admin no quede abierto.
+- En producción, el admin usa Auth real y solo las cuentas autorizadas.
+- Crear un **Deploy Hook** por proyecto. El admin podrá disparar el redeploy del entorno que
+  corresponda después de publicar.
+- Vercel crea previews por rama. Limitar las del proyecto de producción para no duplicar builds.
+
+### Crear los proyectos
+
+1. Importar `vandalieu06/cer-molina-ser` dos veces en Vercel.
+2. Proyecto dev: Production Branch `develop`. Proyecto prod: Production Branch `main`.
+3. Framework: **Astro**. Root: la raíz. Install: `pnpm install --frozen-lockfile`. Build:
+   `pnpm sync:public && pnpm build`.
+4. No configurar salida manual: la gestiona el adaptador de Vercel.
+5. Variables por proyecto:
+   - Dev: Firebase dev, Cloudinary dev, `BASE_PATH=/`, `SITE_URL=https://<dev>.vercel.app`,
+     `ADMIN_INSECURE_COOKIE=0`.
+   - Prod: Firebase prod, Cloudinary prod, `BASE_PATH=/`, `SITE_URL=https://<dominio>`,
+     `ADMIN_INSECURE_COOKIE=0`.
+6. Primer despliegue de cada proyecto y revisar logs.
 
 ### Dominio
 
-- Añadir el dominio de CER en Vercel > Settings > Domains.
+- Solo para el proyecto de producción. Añadir el dominio de CER en Vercel > Settings > Domains.
 - Copiar los registros DNS que indique Vercel y aplicarlos en el proveedor del dominio.
 - Actualizar `SITE_URL` al dominio final y redesplegar.
 - Verificar HTTPS y que las cookies del admin funcionan en el dominio real.
+- El proyecto de desarrollo se queda en la URL `*.vercel.app`.
 
 ### Después del despliegue
 
 - Web pública: portada, galería, ficha, noticias, equipo, recursos y privacidad.
 - Admin: login, panel, contenido y actividad.
+- Repetir en dev con datos de desarrollo y en prod con datos reales.
 - `robots.txt` y `noindex` en `/admin`.
 - Comprobar que no hay secretos en el bundle público.
 
@@ -146,7 +172,8 @@ cuando el dominio esté en Vercel.
 - [ ] Equipo con «Pendiente de CER» cuando falte nombre.
 - [ ] Recursos sin URL ocultos.
 - [ ] `/privacidad` revisada y enlazada.
-- [ ] Proyecto Vercel, dominio y variables configurados.
+- [ ] Dos proyectos Vercel (dev y prod) con ramas y variables separadas.
+- [ ] Dominio configurado en producción.
 - [ ] Firebase prod con reglas, Auth y primer admin.
 - [ ] Cloudinary prod con prefijo `prod/` y clave de solo subida.
 - [ ] Admin accesible solo para las cuentas autorizadas y fuera de buscadores.

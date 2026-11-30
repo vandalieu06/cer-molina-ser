@@ -67,6 +67,10 @@ descartado para esta fase.
     mantiene solo para PRs a `main`.
 14. **Invitaciones:** enlace manual hasta configurar SMTP de Google Workspace o un proveedor
     transaccional con el dominio de CER.
+15. **Dos proyectos Vercel**: `cer-molina-web-dev` para `develop` con Firebase dev y Cloudinary
+    `dev/`, y `cer-molina-web-prod` para `main` con Firebase prod y Cloudinary `prod/`.
+16. **Datos públicos por entorno**: el snapshot se genera en cada build con las credenciales del
+    proyecto correspondiente. No se commitea y no se comparte entre desarrollo y producción.
 
 ## Reglas que no cambian
 
@@ -81,7 +85,7 @@ descartado para esta fase.
 
 ## Arquitectura propuesta
 
-### Snapshot público versionado
+### Capa de datos pública
 
 - Script `scripts/sync-public.ts` con el Admin SDK.
 - Lee **solo contenido público**:
@@ -89,14 +93,17 @@ descartado para esta fase.
   - `posts` con `published: true` y `archived: false`.
   - `team` con `published: true` y `archived: false`.
   - `resources` con `active: true`, `archived: false` y URL `http/https`.
-- Nunca lee `users` ni `audit`. El snapshot no contiene correos ni datos personales.
-- Escribe JSON en `src/data/public/`: `cats.json`, `posts.json`, `team.json`, `resources.json` y
+- Nunca lee `users` ni `audit`. Los datos generados no contienen correos ni datos personales.
+- Genera JSON en `src/data/public/`: `cats.json`, `posts.json`, `team.json`, `resources.json` y
   `meta.json` con `generatedAt`.
 - Tipos y validación en `src/lib/public/content.ts` con Zod, reutilizando los esquemas actuales.
-- `pnpm sync:public` actualiza el snapshot en local.
-- El snapshot se commitea: es contenido público, hace el build reproducible y permite compilar sin
-  credenciales en CI.
-- Las páginas públicas leen el snapshot, nunca Firestore.
+- **No se commitea**: cada entorno genera sus datos con sus credenciales.
+- En local: `pnpm sync:public` con el `.env` de desarrollo.
+- En Vercel: cada proyecto ejecuta `pnpm sync:public && pnpm build`. El proyecto de desarrollo lee
+  Firebase dev; el de producción, Firebase prod.
+- Para CI sin secretos: `astro check` y `test`. El build real lo valida Vercel con su entorno. Si se
+  quiere compilar en CI, usar un fixture pequeño de datos públicos.
+- Las páginas públicas leen los JSON generados, nunca Firestore.
 
 ### Flujo local (ahora)
 
@@ -105,25 +112,27 @@ descartado para esta fase.
 3. `pnpm dev` y revisar la web en `http://localhost:4321/cer-molina-ser`.
 4. Ajustar textos y comportamientos con CER.
 
-### Flujo Vercel
+### Dos proyectos Vercel
 
-- **Un solo proyecto** y una sola build para web y backoffice, con `@astrojs/vercel`.
-- La web pública se prerenderiza con el snapshot. El admin se renderiza bajo demanda en el mismo
-  proyecto.
-- En Vercel el sitio va en la raíz: `BASE_PATH="/"` y `SITE_URL` con la URL de Vercel. `getPath()`
-  ya cubre el cambio; no se escriben rutas absolutas a mano.
-- El proyecto de Vercel necesita las variables de Firebase Admin y Cloudinary para el admin. La web
-  pública no las necesita porque lee el snapshot.
-- Adaptador: `@astrojs/node` en local y `@astrojs/vercel` en Vercel, seleccionado por configuración
-  o variable de entorno. Se concreta en la spec de despliegue.
-- Cada actualización de contenido: `pnpm sync:public`, commit y push. Vercel despliega.
-- Más adelante, Deploy Hook o revalidación bajo demanda para publicar desde el admin sin tocar Git.
-- Antes de conectar Vercel: HTTPS, cookies `Secure`, rate limit persistente y revisar que `/admin`
-  no quede indexado.
+- **Desarrollo** (`cer-molina-web-dev`): rama `develop`, Firebase dev, Cloudinary
+  `dev/cer-molina-segura`, URL `*.vercel.app`. Admin de pruebas.
+- **Producción** (`cer-molina-web-prod`): rama `main`, Firebase prod, Cloudinary
+  `prod/cer-molina-segura`, dominio de CER. Admin real.
+- Cada proyecto tiene su propia build y sus variables. Nunca se cruzan datos.
+- Build: `pnpm sync:public && pnpm build` con `@astrojs/vercel`.
+- `BASE_PATH="/"` y `SITE_URL` distinto en cada proyecto.
+- Admin: en desarrollo, Deployment Protection o cuentas de prueba; en producción, Auth real y acceso
+  limitado.
+- Deploy Hooks por proyecto: el admin puede disparar el redeploy del entorno que corresponda después
+  de publicar.
+- Vercel crea previews por rama. Limitar las previews del proyecto de producción para no duplicar
+  builds.
+- Antes de conectar Vercel: HTTPS, cookies `Secure`, rate limit persistente y `/admin` fuera de
+  buscadores.
 
 ### Imágenes
 
-- Guardar en el snapshot `publicId`, URL, `width`, `height` y `alt`.
+- Guardar en los datos públicos `publicId`, URL, `width`, `height` y `alt`.
 - Servir con transformaciones de Cloudinary: `f_auto,q_auto` y anchos en `srcset`.
 - No descargar originales al build. No duplicar optimización con `astro:assets`.
 - `alt` obligatorio.
@@ -180,8 +189,8 @@ Visibilidad:
 
 ### Fase 1 · Capa de datos pública
 
-- Esquemas, snapshot, `sync-public.ts` y tests.
-- Sustituir las fuentes locales por el snapshot sin cambiar todavía el diseño.
+- Esquemas, `sync-public.ts` y tests.
+- Sustituir las fuentes locales por los datos generados sin cambiar todavía el diseño.
 - Verificar 118 gatos, 4 noticias, 10 roles y 7 recursos, y que no se filtra nada no publicado.
 
 ### Fase 2 · Galería, adoptados y ficha
@@ -205,9 +214,9 @@ Visibilidad:
 
 ### Fase 5 · Publicación y Vercel
 
-- Un solo proyecto Vercel con web y admin en la misma build.
+- Dos proyectos Vercel (dev y prod), cada uno con web y admin en la misma build.
 - Configurar `@astrojs/vercel`, `BASE_PATH="/"`, `SITE_URL` y las variables del admin.
-- Probar el build con el snapshot y el login del admin en la URL de Vercel.
+- Probar el build con los datos del entorno y el login del admin en la URL de Vercel.
 - Revisar HTTPS, cookies, rate limit y que `/admin` no se indexe.
 - Documentar `sync:public` + commit + push y dejar preparado un Deploy Hook.
 
@@ -223,22 +232,22 @@ Visibilidad:
 ## Tests y aceptación
 
 - `pnpm astro check`, `pnpm test` y `pnpm build` en verde.
-- Tests del snapshot: solo contenido público, sin `users` ni `audit`, sin archivados.
+- Tests del sync: solo contenido público, sin `users` ni `audit`, sin archivados.
 - Tests de markdown con `html: false`.
 - La web no importa `firebase-admin` ni el SDK cliente de Firebase.
-- Galería, adoptados paginados de 20 en 20, ficha, blog, equipo y recursos muestran datos del snapshot.
+- Galería, adoptados paginados de 20 en 20, ficha, blog, equipo y recursos muestran los datos del entorno.
 - Equipo sin nombre muestra «Pendiente de CER».
 - Recursos sin URL no aparecen.
 - `/privacidad` existe y está enlazada.
 - Las URLs actuales siguen funcionando o redirigen.
 - Cero scroll horizontal a 390, 768 y 1440; un `h1`; alt en imágenes.
 - El admin sigue funcionando igual.
-- CI compila sin secretos usando el snapshot versionado.
+- CI ejecuta check y test; el build real lo valida Vercel con el entorno correspondiente.
 - El flujo local y el de Vercel están documentados en `docs/setup-produccion.md`.
 
 ## Riesgos
 
-- **Snapshot corrupto**: validar con Zod en el build.
+- **Datos de build**: si Firestore falla o el sync genera un JSON inválido, el build falla. Validar con Zod y usar un fixture en CI.
 - **Filtrado de contenido**: filtrar en el sync, no en las páginas.
 - **Imágenes**: no duplicar optimización entre Cloudinary y Astro.
 - **Slugs**: cambiarlos rompe enlaces. Mantener los actuales.
