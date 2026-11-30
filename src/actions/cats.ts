@@ -117,7 +117,6 @@ export const cats = {
       await assertSlugFree(data.slug);
 
       if (user.role !== "admin") {
-        data.published = false;
         data.featured = false;
       }
 
@@ -152,7 +151,6 @@ export const cats = {
       await assertSlugFree(data.slug, input.id);
 
       if (user.role !== "admin") {
-        data.published = existing.published;
         data.featured = existing.featured;
       }
 

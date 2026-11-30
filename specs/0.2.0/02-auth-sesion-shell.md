@@ -105,7 +105,7 @@ reutilizable por las specs de contenido. No se despliega nada en esta fase.
 - Cookie válida: `/admin` responde 200 y muestra la cuenta.
 - Cookie inválida o usuario desactivado: vuelve al login.
 - Logout: borra la cookie y redirige.
-- Editora: no ve archivar, publicar ni usuarios.
+- Editora: puede publicar/despublicar y activar recursos; no archiva ni gestiona usuarios.
 - `pnpm astro check` sin errores.
 - `pnpm build` sin errores: `dist/` conserva la web pública y `dist-server/` el admin.
 - No hay claves privadas en el bundle del navegador.
@@ -116,7 +116,7 @@ reutilizable por las specs de contenido. No se despliega nada en esta fase.
 - [x] `__session` es HttpOnly, Secure y SameSite=Lax.
 - [x] `/admin/*` está protegido por middleware.
 - [x] `users/{uid}` decide el rol.
-- [x] La editora no puede publicar, archivar ni gestionar usuarios (el shell oculta Sistema; las acciones se cierran en 03, 04 y 07).
+- [x] La editora puede publicar/despublicar y activar recursos; no puede archivar ni gestionar usuarios (Sistema solo aparece para administración).
 - [x] El shell reproduce el prototipo aprobado y es responsive.
 - [x] La build local funciona con `@astrojs/node`.
 - [x] No se ha desplegado nada ni se ha tocado la web pública.

@@ -52,7 +52,8 @@ pnpm dev
 # http://localhost:4321/cer-molina-ser/admin
 ```
 
-- Roles: **administración** (todo) y **editora** (contenido, sin publicar, archivar ni usuarios).
+- Roles: **administración** (todo) y **editora** (contenido, publica y despublica, activa recursos;
+  sin archivar ni usuarios).
 - La web pública no lee Firestore todavía: sigue con `src/content/blog` y `src/assets/fichas_gatos`.
 - El build separa `dist/` (web pública, lo que se despliega) y `dist-server/` (admin local).
 - Guía completa: [`docs/backoffice.md`](./docs/backoffice.md).

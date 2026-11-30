@@ -79,7 +79,8 @@ Una cuenta de Auth sin documento en `users/{uid}` no puede entrar, y una cuenta 
 
 - URL local: `http://localhost:4321/cer-molina-ser/admin`.
 - **Administración**: todo, incluidos usuarios, publicación y archivado.
-- **Editora**: crea y edita contenido, pero no publica, no archiva y no entra en Usuarios.
+- **Editora**: crea y edita contenido, publica y despublica, y activa recursos. No archiva y no
+  entra en Usuarios ni en Actividad.
 - El rol se lee en cada petición. Al cambiarlo se revocan los tokens y la sesión anterior deja de
   valer por `checkRevoked`.
 - La última cuenta de administración activa no puede degradarse ni desactivarse, ni desde la UI

@@ -99,7 +99,7 @@ no técnico, manteniendo markdown como formato de contenido y sin tocar el blog 
 - `html: false` escapa un `<script>` introducido en el contenido.
 - No se puede publicar sin contenido o portada.
 - Slug único y conservado en las cuatro entradas actuales.
-- Editora guarda borradores; no publica.
+- Editora guarda borradores y puede publicar o despublicar; no archiva.
 - `pnpm astro check` y `pnpm build`.
 
 ## Acceptance criteria

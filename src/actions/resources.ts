@@ -63,8 +63,6 @@ export const resources = {
       const user = requireActorAction(context.locals);
       const data = buildResource(input);
 
-      if (user.role !== "admin") data.active = false;
-
       const now = FieldValue.serverTimestamp();
       const reference = await getDb()
         .collection("resources")
@@ -93,8 +91,6 @@ export const resources = {
       }
 
       const data = buildResource(input);
-      if (user.role !== "admin") data.active = existing.active;
-
       await getDb()
         .collection("resources")
         .doc(input.id)

@@ -107,10 +107,6 @@ export const posts = {
       data.authorUid = user.uid;
       data.authorName = user.displayName;
 
-      if (user.role !== "admin") {
-        data.published = false;
-      }
-
       const now = FieldValue.serverTimestamp();
       const reference = await getDb()
         .collection("posts")
@@ -143,10 +139,6 @@ export const posts = {
 
       data.authorUid = existing.authorUid || user.uid;
       data.authorName = existing.authorName || user.displayName;
-
-      if (user.role !== "admin") {
-        data.published = existing.published;
-      }
 
       await getDb()
         .collection("posts")

@@ -160,7 +160,6 @@ const today = new Date().toISOString().slice(0, 10);
             name="published"
             type="checkbox"
             checked={post?.published ?? false}
-            disabled={!isAdmin}
           />
           <span class="switch-track"></span>
           <span class="switch-thumb"></span>
@@ -182,8 +181,8 @@ const today = new Date().toISOString().slice(0, 10);
         !isAdmin && (
           <div class="editor-role-note">
             <span>
-              Estás en el panel como editora. Puedes guardar borradores, pero solo administración
-              publica o archiva.
+              Estás en el panel como editora. Puedes guardar borradores y publicar o despublicar
+              noticias. Archivar queda en administración.
             </span>
           </div>
         )

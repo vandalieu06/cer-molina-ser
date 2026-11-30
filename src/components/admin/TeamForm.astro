@@ -137,7 +137,6 @@ const isAdmin = user.role === "admin";
             name="published"
             type="checkbox"
             checked={member?.published ?? true}
-            disabled={!isAdmin}
           />
           <span class="switch-track"></span>
           <span class="switch-thumb"></span>
@@ -148,8 +147,8 @@ const isAdmin = user.role === "admin";
         !isAdmin && (
           <div class="editor-role-note">
             <span>
-              Estás en el panel como editora. Puedes guardar cambios, pero solo administración
-              publica o archiva.
+              Estás en el panel como editora. Puedes publicar u ocultar roles. Archivar queda en
+              administración.
             </span>
           </div>
         )

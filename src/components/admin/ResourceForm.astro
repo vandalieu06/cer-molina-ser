@@ -169,7 +169,6 @@ const ICONS: { key: ResourceIcon; Icon: typeof BookOpen }[] = [
             name="active"
             type="checkbox"
             checked={resource?.active ?? false}
-            disabled={!isAdmin}
           />
           <span class="switch-track"></span>
           <span class="switch-thumb"></span>
@@ -180,8 +179,8 @@ const ICONS: { key: ResourceIcon; Icon: typeof BookOpen }[] = [
         !isAdmin && (
           <div class="editor-role-note">
             <span>
-              Estás en el panel como editora. Puedes guardar cambios, pero solo administración
-              activa o archiva.
+              Estás en el panel como editora. Puedes activar o desactivar recursos. Archivar queda en
+              administración.
             </span>
           </div>
         )

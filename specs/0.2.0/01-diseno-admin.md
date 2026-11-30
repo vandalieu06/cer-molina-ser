@@ -95,3 +95,7 @@ tarjetas de papel.
 - [x] La editora no puede publicar, archivar ni gestionar usuarios.
 - [x] Los estados vacío, carga, error, 403 y sesión están representados.
 - [x] La verificación y las capturas están documentadas.
+
+> Nota (2026-11-30): el prototipo ocultaba publicar a la editora. En la implementación real de
+> 0.2.0 la editora puede publicar/despublicar y activar recursos; archivar y gestionar usuarios
+> siguen reservados a administración.

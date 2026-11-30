@@ -65,7 +65,8 @@ backoffice** at `/admin` (Firebase Auth + Firestore + Cloudinary) that is not de
   Admin SDK (`src/lib/firebase/admin.ts`). Never import `firebase-admin` in client code.
 - **Roles**: `users/{uid}` is the source of truth (`admin` / `editor`). Middleware verifies the
   `__session` cookie and loads the user on every `/admin` request. The last active admin cannot be
-  demoted or deactivated. Editors cannot publish, archive or open `/admin/usuarios`.
+  demoted or deactivated. Editors can publish/unpublish and activate resources; they cannot archive
+  or open `/admin/usuarios` or `/admin/actividad`.
 - **Cloudinary** is the only media store. Folder root comes from `CLOUDINARY_FOLDER_PREFIX`
   (`dev/cer-molina-segura` in dev). The account uses **dynamic folders**: sign and send `folder`
   and `public_id` separately so the asset lands in the real folder. Uploads are signed server-side

@@ -224,7 +224,6 @@ const statusOptions = [
             name="published"
             type="checkbox"
             checked={cat?.published ?? false}
-            disabled={!isAdmin}
           />
           <span class="switch-track"></span>
           <span class="switch-thumb"></span>
@@ -266,8 +265,8 @@ const statusOptions = [
         !isAdmin && (
           <div class="editor-role-note">
             <span>
-              Estás en el panel como editora. Puedes guardar cambios, pero solo administración
-              publica o archiva.
+              Estás en el panel como editora. Puedes publicar o despublicar fichas. Destacar,
+              archivar y gestionar usuarios queda en administración.
             </span>
           </div>
         )

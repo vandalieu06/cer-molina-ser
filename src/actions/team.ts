@@ -78,8 +78,6 @@ export const team = {
       const data = buildMember(input);
       await assertRoleFree(data.role);
 
-      if (user.role !== "admin") data.published = false;
-
       const now = FieldValue.serverTimestamp();
       const reference = await getDb()
         .collection("team")
@@ -109,8 +107,6 @@ export const team = {
 
       const data = buildMember(input);
       await assertRoleFree(data.role, input.id);
-
-      if (user.role !== "admin") data.published = existing.published;
 
       await getDb()
         .collection("team")

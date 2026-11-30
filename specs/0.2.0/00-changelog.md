@@ -12,6 +12,7 @@
 | 2026-11-30 | 07 | Usuarios: invitaciones, roles, desactivación, revocación y último admin protegido |
 | 2026-11-30 | 08 | Cierre local: Vitest, CI, `docs/backoffice.md`, backups y documentación actualizada |
 | 2026-11-30 | 03-04 | Corrección: Cloudinary usa dynamic folders; assets migrados a carpetas reales con `folder` + `public_id` |
+| 2026-11-30 | 02-04 | Cambio de permisos: la editora puede publicar/despublicar y activar recursos; archivar y usuarios siguen en administración |
 
 ## Cierre de 0.2.0
 
