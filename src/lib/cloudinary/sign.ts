@@ -29,27 +29,35 @@ export interface SignedUpload {
   cloudName: string;
   apiKey: string;
   uploadUrl: string;
+  /** Carpeta real de Cloudinary (dynamic folders). */
+  folder: string;
+  /** Nombre del asset dentro de la carpeta. Se envía como public_id. */
   publicId: string;
+  /** public_id completo que devolverá Cloudinary: carpeta/nombre. */
+  fullPublicId: string;
   timestamp: number;
   signature: string;
 }
 
 /**
- * Firma una subida directa a Cloudinary. El secreto nunca sale del servidor:
- * el navegador solo recibe timestamp, api_key y la firma. La carpeta va dentro
- * de public_id para que Cloudinary no la duplique.
+ * Firma una subida directa a Cloudinary.
+ *
+ * La cuenta usa dynamic folders: el `public_id` por sí solo no crea carpetas.
+ * Se firman `folder` y `public_id` por separado para que el asset quede dentro
+ * de dev/cer-molina-segura/<scope> y el panel de Cloudinary lo muestre ahí.
  */
-export function signUpload(scope: MediaScope, publicId?: string): SignedUpload {
+export function signUpload(scope: MediaScope, assetName?: string): SignedUpload {
   const folder = cloudinaryFolder(scope);
-  const id = publicId ?? `${folder}/${randomUUID()}`;
+  const publicId = (assetName ?? randomUUID()).trim();
 
-  if (!id.startsWith(`${folder}/`) || !/^[a-z0-9][a-z0-9/_-]*$/i.test(id)) {
-    throw new Error("El public_id no pertenece a la carpeta permitida.");
+  if (!/^[a-z0-9][a-z0-9_-]*$/i.test(publicId)) {
+    throw new Error("El nombre del asset no es válido.");
   }
 
   const timestamp = Math.floor(Date.now() / 1000);
   const params: Record<string, string> = {
-    public_id: id,
+    folder,
+    public_id: publicId,
     timestamp: String(timestamp),
   };
 
@@ -66,7 +74,9 @@ export function signUpload(scope: MediaScope, publicId?: string): SignedUpload {
     cloudName: env("CLOUDINARY_CLOUD_NAME"),
     apiKey: env("CLOUDINARY_API_KEY"),
     uploadUrl: `https://api.cloudinary.com/v1_1/${env("CLOUDINARY_CLOUD_NAME")}/image/upload`,
-    publicId: id,
+    folder,
+    publicId,
+    fullPublicId: `${folder}/${publicId}`,
     timestamp,
     signature,
   };

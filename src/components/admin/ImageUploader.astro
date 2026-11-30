@@ -150,6 +150,7 @@ const isGallery = variant === "gallery";
     body.append("file", blob, "upload.webp");
     body.append("api_key", data.apiKey);
     body.append("timestamp", String(data.timestamp));
+    body.append("folder", data.folder);
     body.append("public_id", data.publicId);
     body.append("signature", data.signature);
 

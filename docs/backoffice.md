@@ -133,13 +133,16 @@ automático. Si el correo ya existe, la invitación se rechaza.
 
 ## Cloudinary
 
-- Raíz de desarrollo: `dev/cer-molina-segura/`.
-- Subcarpetas: `cats/`, `posts/`, `team/`.
+- La cuenta usa **dynamic folders**, así que el `public_id` por sí solo no crea carpetas. El
+  servidor firma y envía `folder` y `public_id` por separado.
+- Raíz de desarrollo: `dev/cer-molina-segura/`, visible como carpeta real en el Media Library.
+- Subcarpetas reales: `cats/`, `posts/`, `team/`.
 - La subida es directa desde el navegador con una firma generada en el servidor. El secreto no
   sale del servidor.
 - El navegador redimensiona a un máximo de 1600 px y comprime a WebP antes de subir.
 - Las miniaturas usan transformaciones `c_fill` y `f_auto,q_auto`.
-- Los `public_id` del seed son deterministas, así que repetir el seed no duplica imágenes.
+- Los `public_id` del seed son deterministas, así que repetir el seed sobrescribe el mismo asset
+  dentro de su carpeta y no duplica imágenes.
 
 ## Seed
 

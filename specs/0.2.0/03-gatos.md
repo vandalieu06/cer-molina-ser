@@ -75,7 +75,9 @@ con imagen en Cloudinary y vista previa B. La web pública no se modifica en 0.2
 
 ## Technical decision
 
-- **Cloudinary firmado y subida directa** para no pasar archivos por el servidor.
+- **Cloudinary firmado y subida directa** para no pasar archivos por el servidor. La cuenta usa
+  dynamic folders: se firman `folder` y `public_id` por separado para que el asset quede en la
+  carpeta real `dev/cer-molina-segura/<scope>`.
 - **Firestore Admin** en el servidor. Reglas de cliente en deny total.
 - **Slug estable**: se puede cambiar, pero la URL pública llegará en 0.3.0.
 - **Archivar, no borrar**: la ficha se conserva y se puede restaurar en una fase posterior.

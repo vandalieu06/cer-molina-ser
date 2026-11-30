@@ -17,7 +17,7 @@ import { basename, join, resolve } from "node:path";
 
 import { FieldValue } from "firebase-admin/firestore";
 
-import { signUpload } from "../src/lib/cloudinary/sign";
+import { cloudinaryFolder, signUpload } from "../src/lib/cloudinary/sign";
 import { POST_TAGS, postSchema } from "../src/lib/content/schemas";
 import { getDb } from "../src/lib/firebase/admin";
 
@@ -168,6 +168,7 @@ async function uploadAsset(
   body.append("file", new Blob([file], { type: "image/webp" }), `${label}.webp`);
   body.append("api_key", signed.apiKey);
   body.append("timestamp", String(signed.timestamp));
+  body.append("folder", signed.folder);
   body.append("public_id", signed.publicId);
   body.append("signature", signed.signature);
 
@@ -189,18 +190,18 @@ async function uploadAsset(
 }
 
 async function uploadImage(cat: SeedCat, force: boolean, dryRun: boolean) {
-  const publicId = `dev/cer-molina-segura/cats/${cat.slug}`;
+  const expectedId = `${cloudinaryFolder("cats")}/${cat.slug}`;
   if (dryRun) return null;
 
   const existing = await getDb().collection("cats").where("slug", "==", cat.slug).limit(1).get();
   const current = existing.docs[0]?.data();
   const currentImage = current?.mainImage as { publicId?: string } | undefined;
 
-  if (!force && currentImage?.publicId === publicId) {
+  if (!force && currentImage?.publicId === expectedId) {
     return currentImage;
   }
 
-  return uploadAsset("cats", publicId, cat.imagePath, cat.slug);
+  return uploadAsset("cats", cat.slug, cat.imagePath, cat.slug);
 }
 
 function parseFrontmatter(raw: string): { fields: Record<string, string>; body: string } {
@@ -287,12 +288,7 @@ async function seedPosts(options: {
     let cover = covers.get(post.imagePath);
     if (!cover) {
       const assetName = basename(post.imagePath).replace(/\.webp$/i, "");
-      cover = await uploadAsset(
-        "posts",
-        `dev/cer-molina-segura/posts/${assetName}`,
-        post.imagePath,
-        assetName,
-      );
+      cover = await uploadAsset("posts", assetName, post.imagePath, assetName);
       covers.set(post.imagePath, cover);
     }
 

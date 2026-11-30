@@ -52,11 +52,12 @@ No se instala el SDK cliente de Firebase, ni React, ni un editor WYSIWYG.
 
 1. El navegador redimensiona a 1600 px y comprime a WebP.
 2. Pide una firma a la acción `media.signUpload` (requiere sesión).
-3. Sube el archivo directamente a Cloudinary con `api_key`, `timestamp`, `public_id` y firma.
+3. Sube el archivo directamente a Cloudinary con `api_key`, `timestamp`, `folder`, `public_id` y firma.
 4. Guarda `public_id`, URL, dimensiones y texto alternativo en el documento.
 
-El secreto de Cloudinary nunca sale del servidor. La raíz de desarrollo es
-`dev/cer-molina-segura/` y el servidor rechaza cualquier `public_id` fuera de ella.
+La cuenta usa dynamic folders: `folder` y `public_id` se firman por separado para que el asset
+quede en la carpeta real `dev/cer-molina-segura/<scope>`. El secreto de Cloudinary nunca sale del
+servidor y el servidor rechaza cualquier carpeta o nombre fuera de la raíz de desarrollo.
 
 ## Modelo de datos
 

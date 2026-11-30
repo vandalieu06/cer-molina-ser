@@ -67,8 +67,9 @@ backoffice** at `/admin` (Firebase Auth + Firestore + Cloudinary) that is not de
   `__session` cookie and loads the user on every `/admin` request. The last active admin cannot be
   demoted or deactivated. Editors cannot publish, archive or open `/admin/usuarios`.
 - **Cloudinary** is the only media store. Folder root comes from `CLOUDINARY_FOLDER_PREFIX`
-  (`dev/cer-molina-segura` in dev); uploads are signed server-side in `src/lib/cloudinary/sign.ts`.
-  Never expose the API secret. No Firebase Storage.
+  (`dev/cer-molina-segura` in dev). The account uses **dynamic folders**: sign and send `folder`
+  and `public_id` separately so the asset lands in the real folder. Uploads are signed server-side
+  in `src/lib/cloudinary/sign.ts`. Never expose the API secret. No Firebase Storage.
 - **Firestore rules** are deny-all for clients: everything goes through the server. Do not add
   client SDK reads/writes.
 - **Build output**: `dist/` is the public site (GitHub Pages and Docker publish only this);
