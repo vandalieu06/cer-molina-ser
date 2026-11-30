@@ -4,6 +4,8 @@ Rama de trabajo: **`feat/web-publica-0.3.0`**.
 Estado: **brief pendiente de aprobación**. No es una spec. Antes de escribir código hay que crear
 las specs de `specs/0.3.0/` y esperar el OK del usuario, como marca `AGENTS.md`.
 
+Runbook de puesta en marcha: [`docs/setup-produccion.md`](./setup-produccion.md).
+
 ## Versión
 
 Este trabajo es **0.3.0**, no 0.2.0. El backoffice 0.2.0 está cerrado, probado y fusionado en
@@ -53,6 +55,18 @@ descartado para esta fase.
    `docs/cer-molina-cer` y en la copia local de CER.
 7. **El backoffice también se publica en Vercel** en la misma build. Eso exige variables de
    entorno, HTTPS y revisar el rate limit antes de exponerlo.
+8. **Cloudinary de producción en la misma cuenta**, con prefijo `prod/cer-molina-segura`. El guard
+   de `src/lib/cloudinary/sign.ts` debe aceptar `dev/` y `prod/`, nunca otra raíz.
+9. **Sin analítica ni cookies de seguimiento.** La política de privacidad lo refleja.
+10. **Equipo:** de momento solo **Jhonny · Desarrollo web y apoyo informático**. Los diez roles
+    anteriores se han borrado del Firestore de desarrollo; `pnpm seed --only=team` puede recrearlos.
+11. **Firebase de producción separado.** No se lanza con el proyecto `-dev`.
+12. **Backups de producción** con el mismo script JSON, programados fuera de Vercel y guardados
+    cifrados fuera del repo.
+13. **GitHub Pages eliminado.** El workflow de Pages ya no existe; Vercel es el destino. El CI se
+    mantiene solo para PRs a `main`.
+14. **Invitaciones:** enlace manual hasta configurar SMTP de Google Workspace o un proveedor
+    transaccional con el dominio de CER.
 
 ## Reglas que no cambian
 
@@ -220,7 +234,7 @@ Visibilidad:
 - Cero scroll horizontal a 390, 768 y 1440; un `h1`; alt en imágenes.
 - El admin sigue funcionando igual.
 - CI compila sin secretos usando el snapshot versionado.
-- El flujo local y el de Vercel están documentados.
+- El flujo local y el de Vercel están documentados en `docs/setup-produccion.md`.
 
 ## Riesgos
 
@@ -238,11 +252,15 @@ Visibilidad:
 
 ## Preguntas que quedan
 
-1. ¿Quién tiene acceso al proyecto de Vercel y con qué cuenta?
-2. ¿Cuándo se conecta el dominio propio?
+1. ¿Nombre del proyecto Vercel y cuenta con la que se crea?
+2. ¿Cuándo se conecta el dominio propio y quién tiene acceso al DNS?
 3. ¿CER confirma los datos de la plantilla de privacidad (NIF, domicilio, plazos y proveedores)?
-4. ¿Se mantiene el workflow de GitHub Pages hasta conectar Vercel o se desactiva ya?
-5. ¿Se mantiene Docker/Dokploy para la web o se retira con Vercel?
+4. ¿Nombre del proyecto Firebase de producción?
+5. ¿SMTP de Google Workspace, proveedor transaccional o enlace manual de momento?
+6. ¿Dónde se guardan los backups de producción?
+7. ¿Se mantiene el CI de GitHub para PRs a `main` o se quita también?
+8. ¿Se conservan los gatos, noticias y recursos sembrados o se vacía la base para que CER llene
+   desde cero?
 
 ## Prompt para la nueva sesión
 
