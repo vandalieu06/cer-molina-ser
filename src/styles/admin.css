@@ -90,7 +90,7 @@ body.admin-body {
   letter-spacing: -0.025em;
 }
 
-.admin-body p {
+.admin-body :where(p) {
   margin: 0;
   text-wrap: pretty;
 }
@@ -307,6 +307,16 @@ body.admin-body {
 
 .login-form .field + .field {
   margin-top: 14px;
+}
+
+.admin-body .login-error {
+  margin: 0 0 20px;
+  align-items: center;
+}
+
+.admin-body .login-error .ico {
+  flex: none;
+  color: var(--adm-danger);
 }
 
 .login-form .btn[type="submit"] {
@@ -1181,6 +1191,16 @@ body.admin-body {
     min-height: 300px;
   }
 
+  .login-media::after {
+    background: linear-gradient(
+      180deg,
+      rgba(51, 6, 6, 0.04) 0%,
+      rgba(51, 6, 6, 0.2) 45%,
+      rgba(51, 6, 6, 0.62) 72%,
+      rgba(51, 6, 6, 0.94) 100%
+    );
+  }
+
   .login-media-copy h1 {
     font-size: clamp(1.7rem, 6vw, 2.2rem);
   }
@@ -1227,11 +1247,21 @@ body.admin-body {
   }
 
   .login-media {
-    min-height: 240px;
+    min-height: 260px;
   }
 
   .login-media > img {
-    object-position: 50% 22%;
+    object-position: 50% 35%;
+  }
+
+  .login-media::after {
+    background: linear-gradient(
+      180deg,
+      rgba(51, 6, 6, 0.02) 0%,
+      rgba(51, 6, 6, 0.14) 42%,
+      rgba(51, 6, 6, 0.55) 70%,
+      rgba(51, 6, 6, 0.94) 100%
+    );
   }
 
   .login-media-copy {

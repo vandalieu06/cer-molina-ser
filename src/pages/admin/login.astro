@@ -2,9 +2,10 @@
 export const prerender = false;
 
 import { Image } from "astro:assets";
+import { CircleAlert } from "@lucide/astro";
 
 import AdminBase from "@layouts/AdminBase.astro";
-import lila from "@assets/fichas_gatos/en_adopcion/lila.webp";
+import loginPhoto from "@assets/photos_cer_molina/img-5353.webp";
 import { getPath } from "@utils/paths";
 
 const params = Astro.url.searchParams;
@@ -29,8 +30,8 @@ const title = "Entrar · CER Molina Segura";
     <div class="login-shell">
       <section class="login-media" aria-label="CER Molina Segura">
         <Image
-          src={lila}
-          alt="Lila, una gata en adopción, mirando a cámara"
+          src={loginPhoto}
+          alt="Gato blanco y negro con ojos ámbar mirando a la cámara en un terreno exterior"
           widths={[520, 1040]}
           sizes="(max-width: 1080px) 100vw, 55vw"
           loading="eager"
@@ -67,7 +68,8 @@ const title = "Entrar · CER Molina Segura";
           <form class="login-form" method="post" action={getPath("/api/auth/login")}>
             {
               errorMessage && (
-                <p class="form-error" role="alert">
+                <p class="form-error login-error" role="alert">
+                  <CircleAlert class="ico" width="18" height="18" aria-hidden="true" />
                   <span>{errorMessage}</span>
                 </p>
               )
