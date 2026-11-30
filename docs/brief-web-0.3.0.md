@@ -36,27 +36,31 @@ descartado para esta fase.
 
 ## Decisiones ya tomadas
 
-1. **Vercel, no GitHub Pages.** La web pública y, más adelante, el admin irán a Vercel. Ahora solo
-   se trabaja en local; no se conecta Vercel hasta que el front esté listo.
+1. **Vercel, no GitHub Pages.** La web pública y el backoffice irán al **mismo proyecto y la misma
+   build** de Vercel. De momento solo se prueba en localhost; la URL de Vercel se usará para las
+   pruebas y más adelante se conectará un dominio propio.
 2. **Equipo pendiente visible.** Los roles sin nombre o sin foto se muestran como «Pendiente de
    CER». No se inventan personas.
 3. **Recursos sin URL ocultos.** Solo se publican recursos activos con enlace `http` o `https`.
-4. **Gatos: 14 en adopción y un apartado de adoptados.** La sección principal muestra las 14 fichas
-   en adopción. Los 103 adoptados tienen su propio apartado de historial. Ernes (memoria) va en un
-   bloque aparte de memoria, no mezclado con adopciones.
+4. **Gatos: 14 en adopción, historial de adoptados y memoria separada.** La galería principal
+   muestra las 14 fichas en adopción. Los 103 adoptados van en un apartado propio, **paginado de 20
+   en 20**. Ernes (memoria) va en un bloque aparte, no mezclado con adopciones.
 5. **Privacidad antes de lanzar.** Hay que crear `/privacidad` y enlazarla desde el pie antes de
-   publicar la web.
+   publicar. La plantilla está en `docs/privacidad-borrador.md` para que CER la corrija y complete.
 6. **Los assets locales de gatos no se borran todavía.** `src/assets/fichas_gatos` sigue siendo la
    fuente de la galería actual y del seed. Se eliminará en la fase final, cuando la web lea
    Cloudinary y el seed ya no dependa de esos archivos. Los originales están en
    `docs/cer-molina-cer` y en la copia local de CER.
+7. **El backoffice también se publica en Vercel** en la misma build. Eso exige variables de
+   entorno, HTTPS y revisar el rate limit antes de exponerlo.
 
 ## Reglas que no cambian
 
 - La web pública es **estática**. El navegador no habla con Firestore.
 - Firestore sigue siendo la fuente de verdad; el backoffice escribe con el Admin SDK.
 - Cloudinary es la única media. No se usa Firebase Storage.
-- `getPath()` para enlaces y assets internos. El `base` no se toca.
+- `getPath()` para enlaces y assets internos. En local se mantiene `/cer-molina-ser`; en Vercel se
+  usará `/` y `getPath()` absorbe el cambio.
 - Copy en español, sin em dash. Un solo `h1` por página, alt en imágenes, foco visible.
 - No se rompe el backoffice ni sus tests.
 - Las URLs actuales que ya funcionan se conservan o se redirigen.
@@ -87,18 +91,21 @@ descartado para esta fase.
 3. `pnpm dev` y revisar la web en `http://localhost:4321/cer-molina-ser`.
 4. Ajustar textos y comportamientos con CER.
 
-### Flujo Vercel (después)
+### Flujo Vercel
 
-- Proyecto Vercel para la web pública, build `pnpm build`, salida `dist/`.
-- El snapshot va en el repo, así que el build de Vercel no necesita Firestore ni secretos.
+- **Un solo proyecto** y una sola build para web y backoffice, con `@astrojs/vercel`.
+- La web pública se prerenderiza con el snapshot. El admin se renderiza bajo demanda en el mismo
+  proyecto.
+- En Vercel el sitio va en la raíz: `BASE_PATH="/"` y `SITE_URL` con la URL de Vercel. `getPath()`
+  ya cubre el cambio; no se escriben rutas absolutas a mano.
+- El proyecto de Vercel necesita las variables de Firebase Admin y Cloudinary para el admin. La web
+  pública no las necesita porque lee el snapshot.
+- Adaptador: `@astrojs/node` en local y `@astrojs/vercel` en Vercel, seleccionado por configuración
+  o variable de entorno. Se concreta en la spec de despliegue.
 - Cada actualización de contenido: `pnpm sync:public`, commit y push. Vercel despliega.
-- Cuando el admin esté desplegado, se puede añadir un Deploy Hook o revalidación bajo demanda para
-  publicar sin tocar Git.
-- **Decisión pendiente antes de conectar Vercel**: el proyecto actual usa `@astrojs/node` porque el
-  admin tiene páginas SSR. Para Vercel hay que elegir:
-  - desplegar web y admin juntos con `@astrojs/vercel`, o
-  - separar un build público sin el admin y dejar el admin en local o en otro proyecto.
-  No se decide en este brief; se resuelve en la spec de despliegue.
+- Más adelante, Deploy Hook o revalidación bajo demanda para publicar desde el admin sin tocar Git.
+- Antes de conectar Vercel: HTTPS, cookies `Secure`, rate limit persistente y revisar que `/admin`
+  no quede indexado.
 
 ### Imágenes
 
@@ -119,7 +126,7 @@ descartado para esta fase.
 | --- | --- | --- | --- |
 | Inicio | destacados, noticias recientes | `/` | `/` |
 | Galería de gatos | 14 en adopción | `/adopciones/gatos` | igual |
-| Adoptados | 103 adoptados | muestra actual en la misma página | apartado propio de historial |
+| Adoptados | 103 adoptados | muestra actual en la misma página | apartado propio, 20 por página |
 | Memoria | Ernes | bloque actual | bloque propio de memoria |
 | Ficha de gato | `cats` por slug | no existe | `/adopciones/gatos/[slug]` |
 | Blog | `posts` | `/noticias` y `/noticias/[...slug]` | iguales, con slug de Firestore |
@@ -178,16 +185,17 @@ Visibilidad:
 
 ### Fase 4 · Privacidad y textos legales
 
-- Crear `/privacidad` con el texto que aporte CER.
+- Crear `/privacidad` a partir de `docs/privacidad-borrador.md`, con el texto revisado por CER.
 - Enlazarla desde el pie antes de publicar.
 - Revisar aviso de cookies solo si se añaden analíticas; hoy no hay.
 
 ### Fase 5 · Publicación y Vercel
 
-- Decidir la configuración de Vercel (web sola o web + admin).
-- Conectar el proyecto y probar el build con el snapshot.
-- Documentar el flujo `sync:public` + commit + push.
-- Dejar preparado un Deploy Hook o revalidación para cuando el admin esté online.
+- Un solo proyecto Vercel con web y admin en la misma build.
+- Configurar `@astrojs/vercel`, `BASE_PATH="/"`, `SITE_URL` y las variables del admin.
+- Probar el build con el snapshot y el login del admin en la URL de Vercel.
+- Revisar HTTPS, cookies, rate limit y que `/admin` no se indexe.
+- Documentar `sync:public` + commit + push y dejar preparado un Deploy Hook.
 
 ### Fase 6 · Limpieza y cierre
 
@@ -204,7 +212,7 @@ Visibilidad:
 - Tests del snapshot: solo contenido público, sin `users` ni `audit`, sin archivados.
 - Tests de markdown con `html: false`.
 - La web no importa `firebase-admin` ni el SDK cliente de Firebase.
-- Galería, adoptados, ficha, blog, equipo y recursos muestran datos del snapshot.
+- Galería, adoptados paginados de 20 en 20, ficha, blog, equipo y recursos muestran datos del snapshot.
 - Equipo sin nombre muestra «Pendiente de CER».
 - Recursos sin URL no aparecen.
 - `/privacidad` existe y está enlazada.
@@ -222,24 +230,25 @@ Visibilidad:
 - **Slugs**: cambiarlos rompe enlaces. Mantener los actuales.
 - **Equipo**: los nombres reales deben venir de CER; no inventar.
 - **Privacy**: el texto legal debe aportarlo CER; no inventar cláusulas.
-- **Vercel y admin**: el adaptador actual es Node para SSR. Separar web y admin o desplegar ambos
-  es una decisión de la spec de despliegue.
+- **Vercel y admin**: un solo proyecto con `@astrojs/vercel`. El admin queda expuesto en la misma
+  URL; hay que revisar login, rate limit, cookies y variables antes de publicar.
+- **Base**: en Vercel el sitio va en `/`; hay que probar `getPath()` y las rutas de imágenes.
 - **Alcance**: rediseño + datos + ficha + Vercel es grande. No mezclar con cambios del admin salvo
   integración mínima.
 
 ## Preguntas que quedan
 
-1. ¿Proyecto Vercel único para web y admin, o dos proyectos separados?
-2. ¿Dominio propio desde el primer despliegue o URL de Vercel mientras se prueba?
-3. ¿Texto de privacidad lo aporta CER o se prepara una plantilla para revisar?
-4. ¿Se publican las 103 fichas de adoptados con sus nombres actuales derivados del archivo?
-5. ¿La memoria de Ernes va en el historial de adoptados o en un bloque aparte?
+1. ¿Quién tiene acceso al proyecto de Vercel y con qué cuenta?
+2. ¿Cuándo se conecta el dominio propio?
+3. ¿CER confirma los datos de la plantilla de privacidad (NIF, domicilio, plazos y proveedores)?
+4. ¿Se mantiene el workflow de GitHub Pages hasta conectar Vercel o se desactiva ya?
+5. ¿Se mantiene Docker/Dokploy para la web o se retira con Vercel?
 
 ## Prompt para la nueva sesión
 
 > Actúa como desarrollador senior full-stack en `/home/jhonnyc/Dev/projects/personal-works/cer-molina-ser`,
 > rama `feat/web-publica-0.3.0`. Lee `AGENTS.md`, `docs/brief-web-0.3.0.md`, `docs/arquitectura.md`,
-> `docs/backoffice.md`, `DESIGN.md` y `prototypes/web/`. El backoffice 0.2.0 está en `develop` y no
+> `docs/backoffice.md`, `docs/privacidad-borrador.md`, `DESIGN.md` y `prototypes/web/`. El backoffice 0.2.0 está en `develop` y no
 > se toca salvo lo imprescindible. El objetivo es conectar la web pública al contenido de Firestore,
 > aplicar el diseño B, crear la ficha pública y preparar Vercel, probando todo en localhost. Sigue
 > el flujo SDD: crea las specs de 0.3.0 que correspondan a este brief, déjalas en `proposed` y
