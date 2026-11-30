@@ -39,6 +39,10 @@ falta:
 | URL | `*.vercel.app` | dominio de CER |
 | Admin | pruebas, protegido | real, acceso limitado |
 
+- En el proyecto dev, el entorno **Production** de Vercel corresponde a la rama `develop` y usa
+  datos de desarrollo. El nombre «Production» no significa datos reales.
+- Las previews de otras ramas son opcionales. Si no se usan, se pueden desactivar; si se usan, hay
+  que añadir las mismas variables de dev al entorno Preview.
 - Cada proyecto tiene su propia build y sus propias variables. Nunca se cruzan.
 - Build en ambos: `pnpm sync:public && pnpm build`.
 - En desarrollo, activar **Deployment Protection** para que el admin no quede abierto.
