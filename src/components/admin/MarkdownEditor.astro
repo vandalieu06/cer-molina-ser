@@ -1,0 +1,189 @@
+---
+import "easymde/dist/easymde.min.css";
+
+interface Props {
+  name?: string;
+  id?: string;
+  value?: string;
+  label?: string;
+}
+
+const { name = "content", id = "post-content", value = "", label = "Contenido en markdown" } = Astro.props;
+---
+
+<div class="md" data-markdown-editor>
+  <div class="md-head">
+    <div class="md-tabs" role="group" aria-label="Editor de contenido">
+      <button type="button" class="md-tab is-active" data-md-tab="write" aria-pressed="true">
+        Escribir
+      </button>
+      <button type="button" class="md-tab" data-md-tab="preview" aria-pressed="false">
+        Vista previa
+      </button>
+    </div>
+    <span class="md-count" data-md-count>0 palabras</span>
+  </div>
+
+  <div data-md-write>
+    <div class="md-toolbar" role="group" aria-label="Formato de markdown">
+      <button type="button" class="md-tool" data-md-action="undo" title="Deshacer" aria-label="Deshacer">
+        Deshacer
+      </button>
+      <button type="button" class="md-tool" data-md-action="redo" title="Rehacer" aria-label="Rehacer">
+        Rehacer
+      </button>
+      <span class="md-sep" aria-hidden="true"></span>
+      <button type="button" class="md-tool" data-md-action="bold" title="Negrita" aria-label="Negrita">
+        <strong>B</strong>
+      </button>
+      <button type="button" class="md-tool" data-md-action="italic" title="Cursiva" aria-label="Cursiva">
+        <em>I</em>
+      </button>
+      <button type="button" class="md-tool" data-md-action="h2" title="Subtítulo" aria-label="Subtítulo">
+        H2
+      </button>
+      <button type="button" class="md-tool" data-md-action="list" title="Lista" aria-label="Lista">
+        Lista
+      </button>
+      <button type="button" class="md-tool" data-md-action="link" title="Enlace" aria-label="Enlace">
+        Enlace
+      </button>
+      <button type="button" class="md-tool" data-md-action="image" title="Imagen" aria-label="Imagen">
+        Imagen
+      </button>
+    </div>
+
+    <textarea
+      id={id}
+      name={name}
+      aria-label={label}
+      placeholder="Escribe la noticia en markdown. Puedes usar **negrita**, listas y enlaces."
+    >{value}</textarea>
+  </div>
+
+  <div class="md-preview" data-md-preview hidden></div>
+
+  <details class="md-help">
+    <summary>Guía rápida para escribir</summary>
+    <div class="md-help-body">
+      <ul>
+        <li><strong>Negrita:</strong> <code>**texto**</code>. Cursiva: <code>*texto*</code>.</li>
+        <li><strong>Subtítulo:</strong> empieza la línea con <code>## </code>.</li>
+        <li><strong>Lista:</strong> empieza cada línea con <code>- </code>.</li>
+        <li><strong>Enlace:</strong> <code>[texto](https://...)</code>.</li>
+        <li>
+          <strong>Deshacer y rehacer:</strong> botones de la barra o <code>Ctrl+Z</code> /
+          <code>Ctrl+Shift+Z</code>. En Mac, <code>Cmd</code>.
+        </li>
+        <li>Los botones insertan el código. La pestaña <strong>Vista previa</strong> muestra el resultado.</li>
+        <li>No se permite HTML crudo: el texto se escapa por seguridad.</li>
+      </ul>
+    </div>
+  </details>
+</div>
+
+<script>
+  import EasyMDE from "easymde";
+  import MarkdownIt from "markdown-it";
+
+  const root = document.querySelector<HTMLElement>("[data-markdown-editor]");
+
+  if (root) {
+    const textarea = root.querySelector<HTMLTextAreaElement>("[data-md-input], textarea");
+    const writePane = root.querySelector<HTMLElement>("[data-md-write]");
+    const previewPane = root.querySelector<HTMLElement>("[data-md-preview]");
+    const count = root.querySelector<HTMLElement>("[data-md-count]");
+    const form = root.closest("form");
+
+    if (textarea && writePane && previewPane) {
+      const markdown = new MarkdownIt({ html: false, linkify: true, breaks: false });
+
+      const editor = new EasyMDE({
+        element: textarea,
+        autoDownloadFontAwesome: false,
+        spellChecker: false,
+        status: false,
+        toolbar: false,
+        minHeight: "320px",
+        lineWrapping: true,
+        indentWithTabs: false,
+        placeholder:
+          "Escribe la noticia en markdown. Puedes usar **negrita**, listas y enlaces.",
+      });
+
+      const inputField = editor.codemirror.getInputField();
+      inputField?.setAttribute("aria-label", textarea.getAttribute("aria-label") ?? "Contenido");
+
+      function countWords(value: string): number {
+        return value.trim() ? value.trim().split(/\s+/).length : 0;
+      }
+
+      function updateCount(): void {
+        if (count) count.textContent = `${countWords(editor.value())} palabras`;
+      }
+
+      function syncValue(): void {
+        textarea!.value = editor.value();
+        updateCount();
+        root!.dispatchEvent(new CustomEvent("markdown:change", { bubbles: true }));
+      }
+
+      editor.codemirror.on("change", syncValue);
+      syncValue();
+
+      form?.addEventListener("submit", () => {
+        textarea!.value = editor.value();
+      });
+
+      const actions: Record<string, () => void> = {
+        undo: () => EasyMDE.undo(editor),
+        redo: () => EasyMDE.redo(editor),
+        bold: () => EasyMDE.toggleBold(editor),
+        italic: () => EasyMDE.toggleItalic(editor),
+        h2: () => EasyMDE.toggleHeading2(editor),
+        list: () => EasyMDE.toggleUnorderedList(editor),
+        link: () => EasyMDE.drawLink(editor),
+        image: () => EasyMDE.drawImage(editor),
+      };
+
+      root.querySelectorAll<HTMLButtonElement>("[data-md-action]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const action = actions[button.dataset.mdAction ?? ""];
+          if (!action) return;
+          action();
+          editor.codemirror.focus();
+        });
+      });
+
+      const tabs = root.querySelectorAll<HTMLButtonElement>("[data-md-tab]");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.mdTab;
+          const isPreview = target === "preview";
+
+          tabs.forEach((other) => {
+            const active = other === tab;
+            other.classList.toggle("is-active", active);
+            other.setAttribute("aria-pressed", String(active));
+          });
+
+          writePane.hidden = isPreview;
+          previewPane.hidden = !isPreview;
+
+          if (isPreview) {
+            previewPane.innerHTML = markdown.render(editor.value());
+          } else {
+            editor.codemirror.focus();
+          }
+        });
+      });
+
+      // Mantiene la vista previa al día si se vuelve a ella tras editar.
+      editor.codemirror.on("change", () => {
+        if (!previewPane.hidden) {
+          previewPane.innerHTML = markdown.render(editor.value());
+        }
+      });
+    }
+  }
+</script>

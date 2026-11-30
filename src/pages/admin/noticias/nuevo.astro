@@ -1,0 +1,48 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { Eye } from "@lucide/astro";
+
+import PostForm from "@components/admin/PostForm.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const result = Astro.getActionResult(actions.posts.create);
+
+if (result?.data) {
+  return Astro.redirect(getPath(`/admin/noticias/${result.data.id}?created=1`), 303);
+}
+
+const error = actionErrorMessage(result?.error);
+---
+
+<AdminLayout
+  title="Nueva noticia"
+  user={user}
+  active="noticias"
+  breadcrumbs={[
+    { label: "Panel", href: "/admin" },
+    { label: "Noticias", href: "/admin/noticias" },
+    { label: "Nueva noticia" },
+  ]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Noticias</p>
+      <h1>Nueva noticia</h1>
+      <p class="lead">Escribe en markdown, añade una portada y revisa la tarjeta B.</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href={getPath("/admin/noticias")}>
+        <Eye class="ico" width="16" height="16" aria-hidden="true" />
+        Volver al listado
+      </a>
+    </div>
+  </div>
+
+  <PostForm mode="create" user={user} error={error} />
+</AdminLayout>

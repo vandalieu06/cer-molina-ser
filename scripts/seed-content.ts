@@ -13,11 +13,12 @@
  * repetir el seed no duplica assets.
  */
 import { readFileSync, readdirSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, join, resolve } from "node:path";
 
 import { FieldValue } from "firebase-admin/firestore";
 
 import { signUpload } from "../src/lib/cloudinary/sign";
+import { POST_TAGS, postSchema } from "../src/lib/content/schemas";
 import { getDb } from "../src/lib/firebase/admin";
 
 interface SourceCat {
@@ -45,6 +46,7 @@ interface SeedCat {
 const ROOT = process.cwd();
 const CATS_JSON = join(ROOT, "prototypes/data/cats.json");
 const IMAGES = join(ROOT, "src/assets/fichas_gatos");
+const BLOG_DIR = join(ROOT, "src/content/blog");
 
 const ACCENTS: Record<string, string> = {
   ambar: "Ámbar",
@@ -149,6 +151,43 @@ interface CloudinaryUpload {
   height: number;
 }
 
+async function uploadAsset(
+  scope: "cats" | "posts" | "team",
+  publicId: string,
+  filePath: string,
+  label: string,
+): Promise<{
+  publicId: string;
+  url: string;
+  width: number;
+  height: number;
+}> {
+  const signed = signUpload(scope, publicId);
+  const file = readFileSync(filePath);
+  const body = new FormData();
+  body.append("file", new Blob([file], { type: "image/webp" }), `${label}.webp`);
+  body.append("api_key", signed.apiKey);
+  body.append("timestamp", String(signed.timestamp));
+  body.append("public_id", signed.publicId);
+  body.append("signature", signed.signature);
+
+  const response = await fetch(signed.uploadUrl, { method: "POST", body });
+  const payload = (await response.json().catch(() => ({}))) as CloudinaryUpload & {
+    error?: { message?: string };
+  };
+
+  if (!response.ok || !payload.public_id) {
+    throw new Error(`Cloudinary rechazó ${label}: ${payload.error?.message ?? response.status}`);
+  }
+
+  return {
+    publicId: payload.public_id,
+    url: payload.secure_url,
+    width: payload.width,
+    height: payload.height,
+  };
+}
+
 async function uploadImage(cat: SeedCat, force: boolean, dryRun: boolean) {
   const publicId = `dev/cer-molina-segura/cats/${cat.slug}`;
   if (dryRun) return null;
@@ -161,30 +200,139 @@ async function uploadImage(cat: SeedCat, force: boolean, dryRun: boolean) {
     return currentImage;
   }
 
-  const signed = signUpload("cats", publicId);
-  const file = readFileSync(cat.imagePath);
-  const body = new FormData();
-  body.append("file", new Blob([file], { type: "image/webp" }), `${cat.slug}.webp`);
-  body.append("api_key", signed.apiKey);
-  body.append("timestamp", String(signed.timestamp));
-  body.append("public_id", signed.publicId);
-  body.append("signature", signed.signature);
+  return uploadAsset("cats", publicId, cat.imagePath, cat.slug);
+}
 
-  const response = await fetch(signed.uploadUrl, { method: "POST", body });
-  const payload = (await response.json().catch(() => ({}))) as CloudinaryUpload & {
-    error?: { message?: string };
-  };
+function parseFrontmatter(raw: string): { fields: Record<string, string>; body: string } {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) throw new Error("Frontmatter no encontrado");
 
-  if (!response.ok || !payload.public_id) {
-    throw new Error(`Cloudinary rechazó ${cat.slug}: ${payload.error?.message ?? response.status}`);
+  const fields: Record<string, string> = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    const entry = line.match(/^([A-Za-z_]+):\s*"?(.*?)"?\s*$/);
+    if (entry) fields[entry[1]] = entry[2];
   }
 
-  return {
-    publicId: payload.public_id,
-    url: payload.secure_url,
-    width: payload.width,
-    height: payload.height,
-  };
+  return { fields, body: match[2].trim() };
+}
+
+interface SeedPost {
+  slug: string;
+  title: string;
+  date: string;
+  tag: string;
+  excerpt: string;
+  content: string;
+  imagePath: string;
+}
+
+function buildPostPlan(): SeedPost[] {
+  return readdirSync(BLOG_DIR)
+    .filter((file) => file.endsWith(".md"))
+    .sort()
+    .map((file) => {
+      const raw = readFileSync(join(BLOG_DIR, file), "utf8");
+      const { fields, body } = parseFrontmatter(raw);
+      const slug = basename(file, ".md");
+
+      if (!fields.image) throw new Error(`${file}: falta la imagen de portada`);
+      if (!POST_TAGS.includes(fields.tag as (typeof POST_TAGS)[number])) {
+        throw new Error(`${file}: etiqueta no permitida (${fields.tag})`);
+      }
+
+      return {
+        slug,
+        title: fields.title ?? slug,
+        date: fields.date ?? "",
+        tag: fields.tag,
+        excerpt: fields.excerpt ?? "",
+        content: body,
+        imagePath: resolve(BLOG_DIR, fields.image),
+      };
+    });
+}
+
+async function seedPosts(options: {
+  update: boolean;
+  dryRun: boolean;
+  limit: number;
+}): Promise<void> {
+  const db = getDb();
+  const plan = buildPostPlan();
+  const selected = options.limit > 0 ? plan.slice(0, options.limit) : plan;
+
+  console.log(`\nNoticias: ${selected.length} entradas (${plan.length} en total).`);
+
+  if (options.dryRun) {
+    for (const post of selected) {
+      console.log(`  ${post.date}  ${post.slug.padEnd(20)} ${post.tag}`);
+    }
+    return;
+  }
+
+  const covers = new Map<string, { publicId: string; url: string; width: number; height: number }>();
+  let created = 0;
+  let updated = 0;
+  let skipped = 0;
+
+  for (const post of selected) {
+    const existing = await db.collection("posts").where("slug", "==", post.slug).limit(1).get();
+    const current = existing.docs[0];
+
+    if (current && !options.update) {
+      skipped += 1;
+      continue;
+    }
+
+    let cover = covers.get(post.imagePath);
+    if (!cover) {
+      const assetName = basename(post.imagePath).replace(/\.webp$/i, "");
+      cover = await uploadAsset(
+        "posts",
+        `dev/cer-molina-segura/posts/${assetName}`,
+        post.imagePath,
+        assetName,
+      );
+      covers.set(post.imagePath, cover);
+    }
+
+    const payload = postSchema.parse({
+      title: post.title,
+      slug: post.slug,
+      excerpt: post.excerpt,
+      tag: post.tag,
+      date: post.date,
+      content: post.content,
+      cover,
+      coverAlt: `Portada de la noticia «${post.title}»`,
+      published: true,
+      authorUid: "seed",
+      authorName: "CER Molina Segura",
+      archived: false,
+    });
+
+    if (current) {
+      await current.ref.set(
+        {
+          ...payload,
+          published: current.get("published") !== false,
+          archived: current.get("archived") === true,
+          updatedAt: FieldValue.serverTimestamp(),
+        },
+        { merge: true },
+      );
+      updated += 1;
+    } else {
+      const now = FieldValue.serverTimestamp();
+      await db.collection("posts").add({ ...payload, createdAt: now, updatedAt: now });
+      created += 1;
+    }
+  }
+
+  const total = await db.collection("posts").count().get();
+  console.log(
+    `Noticias sembradas. Creadas: ${created}, actualizadas: ${updated}, omitidas: ${skipped}. Total: ${total.data().count}.`,
+  );
 }
 
 async function main(): Promise<void> {
@@ -194,6 +342,14 @@ async function main(): Promise<void> {
   const dryRun = args.has("--dry-run");
   const limitArg = process.argv.find((arg) => arg.startsWith("--limit="));
   const limit = limitArg ? Number.parseInt(limitArg.split("=")[1] ?? "0", 10) : 0;
+
+  const onlyArg = process.argv.find((arg) => arg.startsWith("--only="));
+  const only = onlyArg?.split("=")[1] ?? "all";
+
+  if (only === "posts") {
+    await seedPosts({ update, dryRun, limit });
+    return;
+  }
 
   const plan = buildPlan();
   const selected = limit > 0 ? plan.slice(0, limit) : plan;
@@ -278,6 +434,10 @@ async function main(): Promise<void> {
   console.log(
     `\nSeed terminado. Creadas: ${created}, actualizadas: ${updated}, omitidas: ${skipped}. Total en Firestore: ${total.data().count}.`,
   );
+
+  if (only === "all") {
+    await seedPosts({ update, dryRun: false, limit: 0 });
+  }
 }
 
 main().catch((error) => {

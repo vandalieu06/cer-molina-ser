@@ -6,9 +6,10 @@ interface Props {
   published?: boolean;
   archived?: boolean;
   label?: string;
+  tone?: string;
 }
 
-const { status, published, archived, label } = Astro.props;
+const { status, published, archived, label, tone: toneProp } = Astro.props;
 
 const STATUS_TONES: Record<CatStatus, string> = {
   available: "badge-sage",
@@ -40,6 +41,8 @@ if (archived) {
   text = text || "Publicado";
   tone = "badge-sage";
 }
+
+if (toneProp) tone = toneProp;
 ---
 
 <span class={`badge ${tone}`}>{text}</span>

@@ -211,12 +211,20 @@ const isGallery = variant === "gallery";
       status.classList.toggle("is-error", isError);
     }
 
+    function suggestedAlt(): string {
+      const formEl = root.closest("form");
+      const title = formEl?.querySelector<HTMLInputElement>('input[name="title"]')?.value.trim();
+      if (title) return `Portada de «${title}»`;
+      const name = formEl?.querySelector<HTMLInputElement>('input[name="name"]')?.value.trim();
+      if (name) return `Retrato de ${name}`;
+      return "";
+    }
+
     function sync(): void {
       if (variant === "single") {
         hidden!.value = single ? JSON.stringify(single) : "";
         if (altInput && single && !altInput.value.trim()) {
-          const name = root.closest("form")?.querySelector<HTMLInputElement>('input[name="name"]');
-          altInput.value = name?.value ? `Retrato de ${name.value}` : "";
+          altInput.value = suggestedAlt();
         }
       } else {
         hidden!.value = images.length ? JSON.stringify(images) : "";
@@ -348,8 +356,7 @@ const isGallery = variant === "gallery";
 
     root.closest("form")?.addEventListener("submit", () => {
       if (variant === "single" && single && altInput && !altInput.value.trim()) {
-        const name = root.closest("form")?.querySelector<HTMLInputElement>('input[name="name"]');
-        if (name?.value) altInput.value = `Retrato de ${name.value}`;
+        altInput.value = suggestedAlt();
       }
     });
 

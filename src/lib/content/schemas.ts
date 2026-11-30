@@ -46,3 +46,35 @@ export const catSchema = z.object({
 export type CatStatus = z.infer<typeof catStatusSchema>;
 export type CatSex = z.infer<typeof catSexSchema>;
 export type CatInput = z.infer<typeof catSchema>;
+
+export const POST_TAGS = [
+  "Campaña",
+  "Éxito",
+  "Adopción",
+  "Legal",
+  "Voluntariado",
+  "Eventos",
+] as const;
+
+export const postTagSchema = z.enum(POST_TAGS);
+
+export const postSchema = z.object({
+  title: z.string().trim().min(1, "El título es obligatorio").max(140),
+  slug: slugSchema,
+  excerpt: z.string().trim().max(300, "El extracto es demasiado largo").default(""),
+  tag: postTagSchema,
+  date: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "La fecha debe ser YYYY-MM-DD"),
+  content: z.string().trim().min(1, "El contenido es obligatorio").max(50000),
+  cover: imageRefSchema.nullable(),
+  coverAlt: z.string().trim().max(200).default(""),
+  published: z.boolean().default(false),
+  authorUid: z.string().default(""),
+  authorName: z.string().default(""),
+  archived: z.boolean().default(false),
+});
+
+export type PostTag = z.infer<typeof postTagSchema>;
+export type PostInput = z.infer<typeof postSchema>;

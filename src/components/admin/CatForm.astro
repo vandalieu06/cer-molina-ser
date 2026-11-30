@@ -45,6 +45,9 @@ const statusOptions = [
         </p>
       )
     }
+    <p class="form-error" role="alert" data-client-error hidden>
+      <span></span>
+    </p>
 
     <section class="card form-card" aria-labelledby="cat-identity-title">
       <div class="section-head">
@@ -434,6 +437,32 @@ const statusOptions = [
     form.addEventListener("input", updatePreview);
     form.addEventListener("change", updatePreview);
     form.addEventListener("uploader:change", updatePreview);
+
+    const clientError = form.querySelector<HTMLElement>("[data-client-error]");
+
+    form.addEventListener("submit", (event) => {
+      if (!nameInput?.value.trim()) {
+        event.preventDefault();
+        const span = clientError?.querySelector("span");
+        if (span) span.textContent = "El nombre es obligatorio.";
+        if (clientError) {
+          clientError.hidden = false;
+          clientError.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+        return;
+      }
+
+      const image = imageInput?.value ?? "";
+      if (image) {
+        const alt = form.querySelector<HTMLInputElement>("#mainImage-alt");
+        if (alt && !alt.value.trim() && nameInput.value.trim()) {
+          alt.value = `Retrato de ${nameInput.value.trim()}`;
+        }
+      }
+
+      if (clientError) clientError.hidden = true;
+    });
+
     updatePreview();
   }
 </script>

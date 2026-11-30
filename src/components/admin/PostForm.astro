@@ -1,0 +1,391 @@
+---
+import { actions } from "astro:actions";
+import { Archive, Save } from "@lucide/astro";
+
+import ImageUploader from "@components/admin/ImageUploader.astro";
+import MarkdownEditor from "@components/admin/MarkdownEditor.astro";
+import type { SessionUser } from "@lib/auth/types";
+import type { PostRecord } from "@lib/content/posts";
+import { POST_TAGS } from "@lib/content/schemas";
+import { getPath } from "@utils/paths";
+
+interface Props {
+  post?: PostRecord | null;
+  mode: "create" | "update";
+  user: SessionUser;
+  error?: string;
+  notice?: string;
+}
+
+const { post = null, mode, user, error = "", notice = "" } = Astro.props;
+const formAction = mode === "create" ? actions.posts.create : actions.posts.update;
+const isAdmin = user.role === "admin";
+const today = new Date().toISOString().slice(0, 10);
+---
+
+<form method="post" action={formAction} class="editor" id="post-form">
+  {post && <input type="hidden" name="id" value={post.id} />}
+
+  <div class="editor-main">
+    {
+      error && (
+        <p class="form-error" role="alert">
+          <span>{error}</span>
+        </p>
+      )
+    }
+    {
+      notice && (
+        <p class="form-notice" role="status">
+          <span>{notice}</span>
+        </p>
+      )
+    }
+    <p class="form-error" role="alert" data-client-error hidden>
+      <span></span>
+    </p>
+
+    <section class="card form-card" aria-labelledby="post-head-title">
+      <div class="section-head">
+        <div>
+          <h2 id="post-head-title">Titular</h2>
+          <p>Lo que se lee en el listado y en la tarjeta.</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="post-title">Título <span class="req">*</span></label>
+          <input
+            id="post-title"
+            name="title"
+            type="text"
+            value={post?.title ?? ""}
+            placeholder="Campaña de invierno: refugios que salvan vidas"
+            required
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="post-slug">Slug</label>
+          <div class="input-action">
+            <input
+              id="post-slug"
+              name="slug"
+              type="text"
+              value={post?.slug ?? ""}
+              placeholder="campana-invierno"
+              autocomplete="off"
+            />
+            <button class="btn btn-secondary btn-sm" type="button" id="post-slug-button">
+              Generar
+            </button>
+          </div>
+          <p class="field-hint">Conserva los slugs actuales para no romper enlaces.</p>
+        </div>
+        <div class="field">
+          <label for="post-tag">Etiqueta</label>
+          <select id="post-tag" name="tag">
+            <option value="" selected={!post}>Sin etiqueta</option>
+            {
+              POST_TAGS.map((tag) => (
+                <option value={tag} selected={post?.tag === tag}>
+                  {tag}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="post-date">Fecha de publicación</label>
+          <input id="post-date" name="date" type="date" value={post?.date ?? today} />
+        </div>
+        <div class="field full">
+          <label for="post-excerpt">Extracto</label>
+          <textarea
+            id="post-excerpt"
+            name="excerpt"
+            placeholder="Una o dos frases que resumen la noticia."
+          >{post?.excerpt ?? ""}</textarea>
+          <p class="field-hint">Se usa en la tarjeta del listado y en el resumen público.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card form-card" aria-labelledby="post-content-title">
+      <div class="section-head">
+        <div>
+          <h2 id="post-content-title">Contenido</h2>
+          <p>Markdown sencillo, sin HTML crudo.</p>
+        </div>
+      </div>
+      <MarkdownEditor name="content" id="post-content" value={post?.content ?? ""} />
+    </section>
+
+    <section class="card form-card" aria-labelledby="post-cover-title">
+      <div class="section-head">
+        <div>
+          <h2 id="post-cover-title">Portada</h2>
+          <p>Formato horizontal 16:9.</p>
+        </div>
+      </div>
+      <ImageUploader
+        scope="posts"
+        name="cover"
+        altName="coverAlt"
+        aspect="16:9"
+        initial={post?.cover ?? null}
+        initialAlt={post?.coverAlt ?? ""}
+        label="Portada"
+        hint="Se redimensiona a 1600 px y se comprime antes de subir a Cloudinary."
+      />
+    </section>
+  </div>
+
+  <aside class="editor-side">
+    <section class="card form-card" aria-labelledby="post-publish-title">
+      <div class="section-head">
+        <div>
+          <h2 id="post-publish-title">Publicación</h2>
+        </div>
+      </div>
+
+      <div class="switch-row">
+        <div class="switch-copy">
+          <strong>Publicada</strong>
+          <span>La noticia aparece en el blog público en 0.3.0.</span>
+        </div>
+        <label class="switch">
+          <input
+            id="post-published"
+            name="published"
+            type="checkbox"
+            checked={post?.published ?? false}
+            disabled={!isAdmin}
+          />
+          <span class="switch-track"></span>
+          <span class="switch-thumb"></span>
+        </label>
+      </div>
+
+      <dl class="meta-list">
+        <div>
+          <dt>Autor</dt>
+          <dd>{post?.authorName || user.displayName}</dd>
+        </div>
+        <div>
+          <dt>Etiqueta</dt>
+          <dd id="post-meta-tag">{post?.tag ?? "Sin etiqueta"}</dd>
+        </div>
+      </dl>
+
+      {
+        !isAdmin && (
+          <div class="editor-role-note">
+            <span>
+              Estás en el panel como editora. Puedes guardar borradores, pero solo administración
+              publica o archiva.
+            </span>
+          </div>
+        )
+      }
+    </section>
+
+    <section class="card form-card" aria-labelledby="post-preview-title" id="preview">
+      <div class="section-head">
+        <div>
+          <h2 id="post-preview-title">Vista previa B</h2>
+        </div>
+      </div>
+      <div class="preview-panel">
+        <div class="preview-label"><span>Tarjeta pública</span><span>Borrador</span></div>
+        <article class="post-preview">
+          <div class="post-preview-cover" id="post-preview-cover">
+            <div class="uploader-empty"><span>Portada</span></div>
+          </div>
+          <div class="post-preview-copy">
+            <span class="badge badge-gold" id="post-preview-tag">Campaña</span>
+            <h3 id="post-preview-title">Título de la noticia</h3>
+            <p id="post-preview-excerpt">El extracto aparecerá aquí.</p>
+            <span class="post-preview-date" id="post-preview-date">Fecha pendiente</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    {
+      isAdmin && post && (
+        <section class="card form-card" aria-labelledby="post-archive-title">
+          <div class="section-head">
+            <div>
+              <h2 id="post-archive-title">Archivar</h2>
+              <p>La noticia dejará de aparecer en el panel. No se borra.</p>
+            </div>
+          </div>
+          <button
+            class="btn btn-danger"
+            type="submit"
+            formaction={actions.posts.archive}
+            name="id"
+            value={post.id}
+            data-confirm={`¿Archivar la noticia «${post.title}»? Dejará de aparecer en el panel.`}
+          >
+            <Archive class="ico" width="16" height="16" aria-hidden="true" />
+            Archivar noticia
+          </button>
+        </section>
+      )
+    }
+  </aside>
+
+  <div class="save-bar">
+    <p>
+      <strong>{mode === "create" ? "Noticia nueva" : "Editando noticia"}</strong>
+      Los cambios se guardan en Firestore de desarrollo.
+    </p>
+    <div class="save-actions">
+      <a class="btn btn-ghost" href={getPath("/admin/noticias")}>Cancelar</a>
+      <button class="btn btn-primary" type="submit">
+        <Save class="ico" width="16" height="16" aria-hidden="true" />
+        Guardar
+      </button>
+    </div>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById("post-form");
+
+  if (form instanceof HTMLFormElement) {
+    const titleInput = form.querySelector<HTMLInputElement>("#post-title");
+    const slugInput = form.querySelector<HTMLInputElement>("#post-slug");
+    const slugButton = form.querySelector<HTMLButtonElement>("#post-slug-button");
+    const tagInput = form.querySelector<HTMLSelectElement>("#post-tag");
+    const dateInput = form.querySelector<HTMLInputElement>("#post-date");
+    const excerptInput = form.querySelector<HTMLTextAreaElement>("#post-excerpt");
+    const coverInput = form.querySelector<HTMLInputElement>('input[name="cover"]');
+
+    const previewTitle = document.getElementById("post-preview-title");
+    const previewExcerpt = document.getElementById("post-preview-excerpt");
+    const previewTag = document.getElementById("post-preview-tag");
+    const previewDate = document.getElementById("post-preview-date");
+    const previewCover = document.getElementById("post-preview-cover");
+    const metaTag = document.getElementById("post-meta-tag");
+
+    function slugify(value: string): string {
+      return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function formatDate(value: string): string {
+      if (!value) return "Fecha pendiente";
+      const parsed = new Date(`${value}T00:00:00`);
+      if (Number.isNaN(parsed.getTime())) return value;
+      return new Intl.DateTimeFormat("es-ES", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      }).format(parsed);
+    }
+
+    function updatePreview(): void {
+      if (previewTitle && titleInput) {
+        previewTitle.textContent = titleInput.value.trim() || "Título de la noticia";
+      }      if (previewExcerpt && excerptInput) {
+        previewExcerpt.textContent =
+          excerptInput.value.trim() || "El extracto aparecerá aquí.";
+      }
+      if (previewTag && tagInput) {
+        const tag = tagInput.value || "Sin etiqueta";
+        previewTag.textContent = tag;
+        if (metaTag) metaTag.textContent = tag;
+      }
+      if (previewDate && dateInput) {
+        previewDate.textContent = formatDate(dateInput.value);
+      }
+
+      if (previewCover) {
+        let cover: { url: string } | null = null;
+        try {
+          cover = coverInput?.value ? JSON.parse(coverInput.value) : null;
+        } catch {
+          cover = null;
+        }
+
+        previewCover.replaceChildren();
+        if (cover?.url) {
+          const img = document.createElement("img");
+          img.src = cover.url.replace("/upload/", "/upload/c_fill,w_480,h_270,f_auto,q_auto/");
+          img.alt = "";
+          img.width = 480;
+          img.height = 270;
+          previewCover.append(img);
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "uploader-empty";
+          placeholder.innerHTML = "<span>Portada</span>";
+          previewCover.append(placeholder);
+        }
+      }
+    }
+
+    slugButton?.addEventListener("click", () => {
+      if (slugInput && titleInput) slugInput.value = slugify(titleInput.value);
+    });
+
+    titleInput?.addEventListener("input", () => {
+      if (slugInput && !slugInput.value.trim()) slugInput.value = slugify(titleInput.value);
+    });
+
+    form.addEventListener("input", updatePreview);
+    form.addEventListener("change", updatePreview);
+    form.addEventListener("uploader:change", updatePreview);
+    form.addEventListener("markdown:change", updatePreview);
+
+    const clientError = form.querySelector<HTMLElement>("[data-client-error]");
+    const publishedInput = form.querySelector<HTMLInputElement>("#post-published");
+    const contentInput = form.querySelector<HTMLTextAreaElement>("#post-content");
+
+    function showClientError(message: string): void {
+      if (!clientError) return;
+      const span = clientError.querySelector("span");
+      if (span) span.textContent = message;
+      clientError.hidden = false;
+      clientError.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+
+    form.addEventListener("submit", (event) => {
+      const issues: string[] = [];
+
+      if (!titleInput?.value.trim()) issues.push("El título es obligatorio.");
+      if (!contentInput?.value.trim()) issues.push("El contenido es obligatorio.");
+      if (!tagInput?.value) issues.push("Elige una etiqueta.");
+
+      const coverRaw = coverInput?.value ?? "";
+      if (coverRaw) {
+        const alt = form.querySelector<HTMLInputElement>("#cover-alt");
+        if (alt && !alt.value.trim() && titleInput?.value.trim()) {
+          alt.value = `Portada de «${titleInput.value.trim()}»`;
+        }
+      }
+
+      if (publishedInput?.checked) {
+        if (!dateInput?.value) issues.push("Una noticia publicada necesita fecha.");
+        if (!coverRaw) issues.push("Una noticia publicada necesita portada.");
+      }
+
+      if (issues.length > 0) {
+        event.preventDefault();
+        showClientError(issues[0]);
+        return;
+      }
+
+      if (clientError) clientError.hidden = true;
+    });
+
+    updatePreview();
+  }
+</script>

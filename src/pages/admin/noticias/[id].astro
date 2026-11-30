@@ -1,0 +1,68 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { Eye } from "@lucide/astro";
+
+import PostForm from "@components/admin/PostForm.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import { getPost } from "@lib/content/posts";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const id = Astro.params.id ?? "";
+const post = id ? await getPost(id) : null;
+
+if (!post) {
+  return Astro.redirect(getPath("/admin/noticias?missing=1"), 303);
+}
+
+const archiveResult = Astro.getActionResult(actions.posts.archive);
+if (archiveResult?.data) {
+  return Astro.redirect(getPath("/admin/noticias?archived=1"), 303);
+}
+
+const updateResult = Astro.getActionResult(actions.posts.update);
+if (updateResult?.data) {
+  return Astro.redirect(getPath(`/admin/noticias/${post.id}?saved=1`), 303);
+}
+
+const error = actionErrorMessage(archiveResult?.error ?? updateResult?.error);
+const params = Astro.url.searchParams;
+const notice =
+  params.get("created") === "1"
+    ? "Noticia creada."
+    : params.get("saved") === "1"
+      ? "Cambios guardados."
+      : "";
+---
+
+<AdminLayout
+  title={post.title}
+  user={user}
+  active="noticias"
+  breadcrumbs={[
+    { label: "Panel", href: "/admin" },
+    { label: "Noticias", href: "/admin/noticias" },
+    { label: post.title },
+  ]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Noticias</p>
+      <h1>{post.title}</h1>
+      <p class="lead">{post.slug}</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href={getPath("/admin/noticias")}>
+        <Eye class="ico" width="16" height="16" aria-hidden="true" />
+        Volver al listado
+      </a>
+      <button class="btn btn-primary" type="submit" form="post-form">Guardar</button>
+    </div>
+  </div>
+
+  <PostForm mode="update" post={post} user={user} error={error} notice={notice} />
+</AdminLayout>

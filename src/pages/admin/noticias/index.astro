@@ -1,0 +1,253 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { Plus, Search } from "@lucide/astro";
+
+import DataTable from "@components/admin/DataTable.astro";
+import StatusBadge from "@components/admin/StatusBadge.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import { cloudinaryThumb } from "@lib/content/cats";
+import { filterPosts, formatPostDate, listPosts } from "@lib/content/posts";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const params = Astro.url.searchParams;
+
+const statusParam = params.get("status") ?? "all";
+const status =
+  statusParam === "published" || statusParam === "drafts" ? statusParam : "all";
+const query = params.get("q")?.trim() ?? "";
+const archivedNotice = params.get("archived") === "1";
+const missingNotice = params.get("missing") === "1";
+
+const allPosts = await listPosts();
+const filtered = filterPosts(allPosts, { status, query });
+
+const perPage = 25;
+const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+const requestedPage = Number.parseInt(params.get("page") ?? "1", 10);
+const page = Math.min(Math.max(Number.isFinite(requestedPage) ? requestedPage : 1, 1), totalPages);
+const rows = filtered.slice((page - 1) * perPage, page * perPage);
+
+const archiveResult = Astro.getActionResult(actions.posts.archive);
+if (archiveResult?.data) {
+  return Astro.redirect(getPath("/admin/noticias?archived=1"), 303);
+}
+const archiveError = actionErrorMessage(
+  archiveResult?.error,
+  "No se ha podido archivar la noticia.",
+);
+
+function listUrl(overrides: Record<string, string | undefined> = {}): string {
+  const next = new URLSearchParams();
+  const values = { status, q: query, ...overrides };
+  for (const [key, value] of Object.entries(values)) {
+    if (!value || value === "all") continue;
+    next.set(key, value);
+  }
+  const search = next.toString();
+  return getPath(`/admin/noticias${search ? `?${search}` : ""}`);
+}
+
+const tabs = [
+  { value: "all", label: "Todas", count: allPosts.length },
+  { value: "published", label: "Publicadas", count: allPosts.filter((p) => p.published).length },
+  { value: "drafts", label: "Borradores", count: allPosts.filter((p) => !p.published).length },
+];
+---
+
+<AdminLayout
+  title="Noticias"
+  user={user}
+  active="noticias"
+  breadcrumbs={[{ label: "Panel", href: "/admin" }, { label: "Noticias" }]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Contenido</p>
+      <h1>Noticias</h1>
+      <p class="lead">
+        Entradas del blog actual. La web pública sigue leyendo los archivos markdown hasta la fase
+        0.3.0.
+      </p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-primary" href={getPath("/admin/noticias/nuevo")}>
+        <Plus class="ico" width="16" height="16" aria-hidden="true" />
+        Nueva noticia
+      </a>
+    </div>
+  </div>
+
+  {
+    archivedNotice && (
+      <p class="form-notice" role="status">
+        <span>Noticia archivada. Deja de aparecer en el listado, pero no se ha borrado.</span>
+      </p>
+    )
+  }
+  {
+    missingNotice && (
+      <p class="form-error" role="alert">
+        <span>Esa noticia no existe o se ha archivado.</span>
+      </p>
+    )
+  }
+  {
+    archiveError && (
+      <p class="form-error" role="alert">
+        <span>{archiveError}</span>
+      </p>
+    )
+  }
+
+  <div class="toolbar card">
+    <div class="seg" role="group" aria-label="Filtrar por estado">
+      {
+        tabs.map((tab) => (
+          <a
+            class:list={["seg-item", { "is-active": status === tab.value }]}
+            href={listUrl({ status: tab.value, page: undefined })}
+            aria-current={status === tab.value ? "page" : undefined}
+          >
+            {tab.label}
+            <span class="count">{tab.count}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <form class="toolbar-row" method="get" action={getPath("/admin/noticias")}>
+      <input type="hidden" name="status" value={status} />
+      <div class="filter">
+        <label class="filter-label" for="post-search">Buscar</label>
+        <div class="search">
+          <Search class="ico" width="16" height="16" aria-hidden="true" />
+          <input
+            id="post-search"
+            name="q"
+            type="search"
+            value={query}
+            placeholder="Título, slug o extracto"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" type="submit">Filtrar</button>
+      <a class="text-btn" href={getPath("/admin/noticias")}>Limpiar</a>
+    </form>
+  </div>
+
+  <p class="results-line" aria-live="polite">
+    {filtered.length === 0
+      ? "0 noticias"
+      : `Mostrando ${(page - 1) * perPage + 1} a ${Math.min(page * perPage, filtered.length)} de ${filtered.length} noticias`}
+  </p>
+
+  {
+    filtered.length === 0 ? (
+      <div class="card empty-state">
+        <strong>{allPosts.length === 0 ? "Todavía no hay noticias" : "No hay noticias con estos filtros"}</strong>
+        <p>
+          {allPosts.length === 0
+            ? "Ejecuta pnpm seed para cargar las cuatro entradas reales del blog, o escribe la primera."
+            : "Prueba con otro estado o borra la búsqueda."}
+        </p>
+        <a class="btn btn-secondary" href={getPath("/admin/noticias")}>Quitar filtros</a>
+      </div>
+    ) : (
+      <DataTable caption="Noticias">
+        <thead slot="head">
+          <tr>
+            <th scope="col">Noticia</th>
+            <th scope="col">Etiqueta</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Estado</th>
+            <th scope="col" class="col-actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((post) => (
+            <tr>
+              <td data-label="Noticia">
+                <div class="cell-cat">
+                  {post.cover ? (
+                    <img
+                      class="thumb thumb-wide"
+                      src={cloudinaryThumb(post.cover.url, 64, 40)}
+                      alt=""
+                      width="64"
+                      height="40"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span class="thumb thumb-wide thumb-empty" aria-hidden="true">?</span>
+                  )}
+                  <span class="cell-copy">
+                    <strong>{post.title}</strong>
+                    <span>{post.slug}</span>
+                  </span>
+                </div>
+              </td>
+              <td data-label="Etiqueta">
+                <span class="badge badge-gold">{post.tag}</span>
+              </td>
+              <td data-label="Fecha">
+                <time datetime={post.date}>{formatPostDate(post.date)}</time>
+              </td>
+              <td data-label="Estado">
+                <StatusBadge
+                  label={post.published ? "Publicada" : "Borrador"}
+                  tone={post.published ? "badge-sage" : "badge-clay"}
+                />
+              </td>
+              <td data-label="Acciones" class="col-actions">
+                <div class="row-actions">
+                  <a class="row-action" href={getPath(`/admin/noticias/${post.id}#preview`)}>Ver</a>
+                  <a class="row-action" href={getPath(`/admin/noticias/${post.id}`)}>Editar</a>
+                  {user.role === "admin" && (
+                    <form method="post" action={actions.posts.archive}>
+                      <input type="hidden" name="id" value={post.id} />
+                      <button
+                        class="row-action"
+                        type="submit"
+                        data-confirm={`¿Archivar la noticia «${post.title}»? Dejará de aparecer en el panel.`}
+                      >
+                        Archivar
+                      </button>
+                    </form>
+                  )}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </DataTable>
+    )
+  }
+
+  {
+    totalPages > 1 && (
+      <nav class="pagination" aria-label="Paginación de noticias">
+        {page > 1 ? (
+          <a class="btn btn-secondary btn-sm" href={listUrl({ page: String(page - 1) })}>
+            Anterior
+          </a>
+        ) : (
+          <span class="btn btn-secondary btn-sm" aria-disabled="true">Anterior</span>
+        )}
+        <span>Página {page} de {totalPages}</span>
+        {page < totalPages ? (
+          <a class="btn btn-secondary btn-sm" href={listUrl({ page: String(page + 1) })}>
+            Siguiente
+          </a>
+        ) : (
+          <span class="btn btn-secondary btn-sm" aria-disabled="true">Siguiente</span>
+        )}
+      </nav>
+    )
+  }
+</AdminLayout>

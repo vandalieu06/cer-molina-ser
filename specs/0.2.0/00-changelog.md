@@ -6,3 +6,4 @@
 | 2026-11-29 | 02-08 | Specs propuestas, pendientes de aprobación |
 | 2026-11-30 | 02 | Auth por Identity Toolkit, cookie `__session`, middleware, shell B, primer admin y entorno local validado |
 | 2026-11-30 | 03 | CRUD de gatos, Cloudinary firmado, seed de 118 fichas reales y vista previa B |
+| 2026-11-30 | 04 | CRUD de noticias, EasyMDE con barra B, markdown seguro, portada y seed de las 4 entradas |
