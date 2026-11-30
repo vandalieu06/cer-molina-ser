@@ -15,7 +15,8 @@ Sitio web estático de **CER Molina Segura**, protectora de gatos sin ánimo de 
 - **pnpm** (ver `packageManager` en `package.json`)
 - `@lucide/astro` (iconos) y `sharp` + `astro:assets` (optimización de imágenes)
 - **Content collections** en `src/content/blog` (loader `glob()` en `src/content.config.ts`)
-- Despliegue: GitHub Actions (`withastro/action`) → GitHub Pages al hacer push a `main`
+- **Backoffice**: Firebase Auth + Firestore + Cloudinary, con `@astrojs/node` en local
+- Despliegue público: GitHub Actions (`withastro/action`) → GitHub Pages al hacer push a `main`
 
 ## Requisitos
 
@@ -31,8 +32,31 @@ Sitio web estático de **CER Molina Segura**, protectora de gatos sin ánimo de 
 | `pnpm build`       | Genera el sitio de producción en `./dist/`                    |
 | `pnpm preview`     | Previsualiza el build localmente                              |
 | `pnpm astro check` | Comprobación de tipos (requiere `@astrojs/check` + `typescript`) |
+| `pnpm test`        | Tests puros con Vitest                                        |
+| `pnpm env:check`   | Diagnóstico de Firebase y Cloudinary                          |
+| `pnpm user:create` | Crea una cuenta del backoffice                                |
+| `pnpm seed`        | Carga el contenido real en Firestore de desarrollo            |
+| `pnpm backup`      | Copia Firestore de desarrollo fuera del repo                  |
 
-No hay script de lint, test ni formato.
+## Backoffice (0.2.0)
+
+El panel interno vive en `/cer-molina-ser/admin` y **solo se ejecuta en local**:
+
+```sh
+pnpm install
+cp .env.example .env   # Firebase dev + Cloudinary dev
+pnpm env:check
+pnpm user:create --email persona@ejemplo.com --name "Nombre Apellido" --role admin
+pnpm seed
+pnpm dev
+# http://localhost:4321/cer-molina-ser/admin
+```
+
+- Roles: **administración** (todo) y **editora** (contenido, publica y despublica, activa recursos;
+  sin archivar ni usuarios).
+- La web pública no lee Firestore todavía: sigue con `src/content/blog` y `src/assets/fichas_gatos`.
+- El build separa `dist/` (web pública, lo que se despliega) y `dist-server/` (admin local).
+- Guía completa: [`docs/backoffice.md`](./docs/backoffice.md).
 
 ## Despliegue con Docker
 
@@ -78,15 +102,25 @@ No hay variables de runtime: `nginx` solo sirve ficheros.
 │   ├── assets/                 # imágenes (galería, heroes, blog...)
 │   │   └── fichas_gatos/       # galería de gatos, basada en carpetas
 │   ├── components/
+│   │   ├── admin/              # shell, tablas y formularios del backoffice
 │   │   ├── icons/              # iconos de marca propios (SVG)
 │   │   └── <seccion>/          # secciones: home, adopciones, contacto...
+│   ├── actions/                # Astro Actions del admin (cats, posts, team...)
 │   ├── content/blog/           # posts del blog (.md)
 │   ├── content.config.ts       # esquema de la colección blog
 │   ├── data/pages.ts           # fuente de verdad de la navegación
-│   ├── layouts/Layout.astro    # layout base (Header + Footer)
-│   ├── pages/                  # páginas (composición de componentes)
-│   ├── styles/global.css       # tokens de diseño (@theme)
+│   ├── layouts/                # Layout público y AdminLayout
+│   ├── lib/
+│   │   ├── auth/               # sesión, guardias, usuarios y roles
+│   │   ├── cloudinary/         # firma de subidas
+│   │   ├── content/            # esquemas y acceso a contenido
+│   │   └── firebase/           # Admin SDK (servidor)
+│   ├── middleware.ts           # protege /admin y las acciones
+│   ├── pages/                  # páginas públicas + admin/
+│   ├── styles/                 # global.css (web) y admin.css (panel)
 │   └── utils/paths.ts          # helper getPath() para el subpath base
+├── scripts/                    # create-user, seed, backup, env:check
+├── tests/                      # Vitest (esquemas, slugs, markdown, permisos)
 ├── AGENTS.md                   # guía para agentes + flujo SDD
 ├── Dockerfile                  # imagen de producción (Node + pnpm → nginx)
 ├── docker-compose.yml          # despliegue en Dokploy / pruebas locales
@@ -104,6 +138,11 @@ No hay variables de runtime: `nginx` solo sirve ficheros.
   archivo se usa como nombre visible.
 - Para **publicar una noticia**, añade un `.md` en `src/content/blog` con frontmatter
   `title`/`date`/`tag`/`excerpt`/`image`.
+- En el **admin**, las páginas de `src/pages/admin` van con `prerender = false`, usan
+  `AdminLayout` y llaman a las acciones de `src/actions`. No se conecta la web pública a Firestore
+  en 0.2.0.
+- Los cambios de contenido de la asociación se preparan en el panel; la web pública se conectará
+  en 0.3.0.
 
 Las convenciones completas y el flujo **Spec-Driven Development (SDD)** obligatorio están en
 [`AGENTS.md`](./AGENTS.md).

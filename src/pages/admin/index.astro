@@ -1,0 +1,249 @@
+---
+export const prerender = false;
+
+import { Image } from "astro:assets";
+import { PawPrint, Newspaper, Users, FolderOpen } from "@lucide/astro";
+
+import welcomePhoto from "@assets/bg-home-welcome.webp";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { requireUser } from "@lib/auth/guard";
+import { getDb } from "@lib/firebase/admin";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const firstName = user.displayName.split(/\s+/)[0] ?? user.displayName;
+
+interface Stats {
+  catsTotal: number;
+  catsAvailable: number;
+  postsTotal: number;
+  postsDrafts: number;
+  teamTotal: number;
+  teamPending: number;
+  resourcesTotal: number;
+  resourcesPending: number;
+  usersTotal: number;
+}
+
+let stats: Stats = {
+  catsTotal: 0,
+  catsAvailable: 0,
+  postsTotal: 0,
+  postsDrafts: 0,
+  teamTotal: 0,
+  teamPending: 0,
+  resourcesTotal: 0,
+  resourcesPending: 0,
+  usersTotal: 0,
+};
+let loadError = false;
+
+if (user.role === "admin") {
+  try {
+    const db = getDb();
+    const [catsTotal, catsAvailable, postsTotal, postsDrafts, team, resources, usersTotal] =
+      await Promise.all([
+        db.collection("cats").count().get(),
+        db.collection("cats").where("status", "==", "available").count().get(),
+        db.collection("posts").count().get(),
+        db.collection("posts").where("published", "==", false).count().get(),
+        db.collection("team").get(),
+        db.collection("resources").get(),
+        db.collection("users").count().get(),
+      ]);
+
+    stats = {
+      catsTotal: catsTotal.data().count,
+      catsAvailable: catsAvailable.data().count,
+      postsTotal: postsTotal.data().count,
+      postsDrafts: postsDrafts.data().count,
+      teamTotal: team.size,
+      teamPending: team.docs.filter((doc) => !String(doc.get("name") ?? "").trim()).length,
+      resourcesTotal: resources.size,
+      resourcesPending: resources.docs.filter((doc) => !String(doc.get("url") ?? "").trim()).length,
+      usersTotal: usersTotal.data().count,
+    };
+  } catch (error) {
+    loadError = true;
+    console.error("[admin] No se han podido leer los contadores", error);
+  }
+} else {
+  try {
+    const db = getDb();
+    const [catsTotal, postsTotal, team, resources] = await Promise.all([
+      db.collection("cats").count().get(),
+      db.collection("posts").count().get(),
+      db.collection("team").get(),
+      db.collection("resources").get(),
+    ]);
+
+    stats = {
+      ...stats,
+      catsTotal: catsTotal.data().count,
+      postsTotal: postsTotal.data().count,
+      teamTotal: team.size,
+      teamPending: team.docs.filter((doc) => !String(doc.get("name") ?? "").trim()).length,
+      resourcesTotal: resources.size,
+      resourcesPending: resources.docs.filter((doc) => !String(doc.get("url") ?? "").trim()).length,
+    };
+  } catch (error) {
+    loadError = true;
+    console.error("[admin] No se han podido leer los contadores", error);
+  }
+}
+
+const counts = {
+  cats: stats.catsTotal,
+  posts: stats.postsTotal,
+  team: stats.teamTotal,
+  resources: stats.resourcesTotal,
+  ...(user.role === "admin" ? { users: stats.usersTotal } : {}),
+};
+
+const quickLinks = [
+  { label: "Añadir un gato", href: "/admin/gatos/nuevo", icon: PawPrint },
+  { label: "Escribir una noticia", href: "/admin/noticias/nuevo", icon: Newspaper },
+  { label: "Añadir un rol", href: "/admin/equipo/nuevo", icon: Users },
+  { label: "Añadir un documento", href: "/admin/recursos/nuevo", icon: FolderOpen },
+];
+---
+
+<AdminLayout
+  title="Panel"
+  user={user}
+  active="dashboard"
+  breadcrumbs={[{ label: "Panel" }]}
+  counts={counts}
+>
+  <section class="card welcome">
+    <div class="welcome-copy">
+      <p class="eyebrow">Bienvenida</p>
+      <h1>Hola, {firstName}.</h1>
+      <p class="lead">
+        Este es el tablón interno de la asociación. Desde aquí preparas fichas, noticias, equipo y
+        recursos. La web pública se conectará en la siguiente fase.
+      </p>
+      <div class="welcome-actions">
+        <a class="btn btn-primary" href={getPath("/admin/gatos/nuevo")}>Añadir un gato</a>
+        <a class="btn btn-secondary" href={getPath("/admin/noticias/nuevo")}>
+          Escribir una noticia
+        </a>
+      </div>
+    </div>
+    <figure class="welcome-media">
+      <Image
+        src={welcomePhoto}
+        alt=""
+        widths={[480, 960]}
+        sizes="(max-width: 760px) 100vw, 46vw"
+        loading="eager"
+      />
+      <figcaption>
+        <div>
+          <strong>CER Molina Segura</strong>
+          <span>Colonias felinas, adopciones y voluntariado</span>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+
+  {
+    loadError && (
+      <p class="notice" role="alert">
+        <strong>No se ha podido leer Firestore.</strong> Revisa las credenciales de .env y consulta
+        docs/backoffice.md.
+      </p>
+    )
+  }
+
+  {
+    !loadError && stats.catsTotal === 0 && (
+      <p class="notice">
+        <strong>Aún no hay contenido en Firestore.</strong> Ejecuta <code>pnpm seed</code> para
+        cargar las fichas y los textos reales del repositorio.
+      </p>
+    )
+  }
+
+  <div class="stat-grid">
+    <a class="stat" href={getPath("/admin/gatos")}>
+      <span class="stat-num">{stats.catsTotal}</span>
+      <span class="stat-label">Gatos</span>
+      <span class="stat-note">{stats.catsAvailable} en adopción</span>
+    </a>
+    <a class="stat" href={getPath("/admin/noticias")}>
+      <span class="stat-num">{stats.postsTotal}</span>
+      <span class="stat-label">Noticias</span>
+      <span class="stat-note">{stats.postsDrafts} en borrador</span>
+    </a>
+    <a class="stat" href={getPath("/admin/equipo")}>
+      <span class="stat-num">{stats.teamTotal}</span>
+      <span class="stat-label">Equipo</span>
+      <span class="stat-note">{stats.teamPending} pendientes de nombre</span>
+    </a>
+    <a class="stat" href={getPath("/admin/recursos")}>
+      <span class="stat-num">{stats.resourcesTotal}</span>
+      <span class="stat-label">Recursos</span>
+      <span class="stat-note">{stats.resourcesPending} sin enlace</span>
+    </a>
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="card card-pad">
+      <div class="section-head">
+        <div>
+          <h2>Pendientes</h2>
+          <p>Lo que aún necesita una mano antes de que la web lo muestre.</p>
+        </div>
+      </div>
+      <ul class="pending-list">
+        <li>
+          <span class="pending-mark" aria-hidden="true">{stats.teamPending}</span>
+          <div class="pending-copy">
+            <strong>Roles del equipo sin nombre</strong>
+            <span>Los diez roles están creados; faltan las personas y las fotos.</span>
+          </div>
+          <a class="pending-link" href={getPath("/admin/equipo")}>Revisar</a>
+        </li>
+        <li>
+          <span class="pending-mark" aria-hidden="true">{stats.resourcesPending}</span>
+          <div class="pending-copy">
+            <strong>Documentos sin enlace</strong>
+            <span>Enlaces a PDF o formularios que todavía no han llegado.</span>
+          </div>
+          <a class="pending-link" href={getPath("/admin/recursos")}>Revisar</a>
+        </li>
+        <li>
+          <span class="pending-mark" aria-hidden="true">{stats.postsDrafts}</span>
+          <div class="pending-copy">
+            <strong>Noticias en borrador</strong>
+            <span>Textos que no se publican hasta revisarlos.</span>
+          </div>
+          <a class="pending-link" href={getPath("/admin/noticias")}>Revisar</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card card-pad">
+      <div class="section-head">
+        <div>
+          <h2>Atajos</h2>
+          <p>Crear contenido sin pasar por el listado.</p>
+        </div>
+      </div>
+      <div class="quick-grid">
+        {
+          quickLinks.map((link) => {
+            const Icon = link.icon;
+            return (
+              <a class="quick-link" href={getPath(link.href)}>
+                <Icon class="ico" width="18" height="18" aria-hidden="true" />
+                {link.label}
+              </a>
+            );
+          })
+        }
+      </div>
+    </section>
+  </div>
+</AdminLayout>

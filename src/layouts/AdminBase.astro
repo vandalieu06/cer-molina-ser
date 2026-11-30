@@ -1,0 +1,34 @@
+---
+import "@css/global.css";
+import "@css/admin.css";
+import { getPath } from "@utils/paths";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Panel de gestión interno de CER Molina Segura." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={getPath("/logo.jpg")} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="admin-body">
+    <slot />
+  </body>
+</html>

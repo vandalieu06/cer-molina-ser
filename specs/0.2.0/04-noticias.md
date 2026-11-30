@@ -2,7 +2,7 @@
 code: "04"
 title: "Gestión de noticias y editor EasyMDE"
 project: "cer-molina-ser"
-status: proposed
+status: completed
 version: "0.2.0"
 date: 2026-11-29
 tags: [spec, sdd, admin, noticias, markdown, easymde, cloudinary]
@@ -10,14 +10,21 @@ affected_files:
   - package.json
   - src/lib/content/schemas.ts
   - src/lib/content/posts.ts
-  - src/lib/content/markdown.ts
+  - src/lib/content/slug.ts
+  - src/lib/admin/audit.ts
+  - src/lib/admin/action-error.ts
+  - src/lib/cloudinary/sign.ts
   - src/actions/posts.ts
+  - src/actions/media.ts
+  - src/actions/guard.ts
+  - src/actions/index.ts
   - src/pages/admin/noticias/index.astro
   - src/pages/admin/noticias/nuevo.astro
   - src/pages/admin/noticias/[id].astro
   - src/components/admin/MarkdownEditor.astro
+  - src/components/admin/PostForm.astro
   - src/components/admin/ImageUploader.astro
-  - src/lib/admin/audit.ts
+  - src/styles/admin.css
   - scripts/seed-content.ts
 ---
 
@@ -51,7 +58,8 @@ no técnico, manteniendo markdown como formato de contenido y sin tocar el blog 
    - Guía rápida en español para personal no técnico.
    - Borrador o publicado y vista previa B de la tarjeta.
 6. Subida de portada a Cloudinary con el mismo flujo firmado de 03.
-7. Seed de las cuatro entradas actuales conservando sus slugs.
+7. Seed de las cuatro entradas actuales conservando sus slugs. El seed las deja
+   publicadas, que es el estado real del blog; los borradores se prueban editando.
 8. Render markdown con `markdown-it` y `html: false` en el admin y en 0.3.0.
 9. Auditoría de create, update y archive.
 
@@ -91,15 +99,15 @@ no técnico, manteniendo markdown como formato de contenido y sin tocar el blog 
 - `html: false` escapa un `<script>` introducido en el contenido.
 - No se puede publicar sin contenido o portada.
 - Slug único y conservado en las cuatro entradas actuales.
-- Editora guarda borradores; no publica.
+- Editora guarda borradores y puede publicar o despublicar; no archiva.
 - `pnpm astro check` y `pnpm build`.
 
 ## Acceptance criteria
 
-- [ ] Se puede crear una noticia con título, portada y contenido.
-- [ ] Se puede guardar como borrador y publicar después.
-- [ ] EasyMDE funciona con la barra B y undo/redo.
-- [ ] La guía rápida está visible y es útil para personal no técnico.
-- [ ] La vista previa B muestra la tarjeta actualizada.
-- [ ] El markdown crudo no ejecuta HTML.
-- [ ] La web pública no ha cambiado.
+- [x] Se puede crear una noticia con título, portada y contenido.
+- [x] Se puede guardar como borrador y publicar después.
+- [x] EasyMDE funciona con la barra B y undo/redo.
+- [x] La guía rápida está visible y es útil para personal no técnico.
+- [x] La vista previa B muestra la tarjeta actualizada.
+- [x] El markdown crudo no ejecuta HTML.
+- [x] La web pública no ha cambiado.

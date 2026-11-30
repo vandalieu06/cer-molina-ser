@@ -1,0 +1,267 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { Plus, Search } from "@lucide/astro";
+
+import DataTable from "@components/admin/DataTable.astro";
+import StatusBadge from "@components/admin/StatusBadge.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { requireUser } from "@lib/auth/guard";
+import {
+  CAT_SEX_LABELS,
+  cloudinaryThumb,
+  countByStatus,
+  filterCats,
+  listCats,
+} from "@lib/content/cats";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { catStatusSchema } from "@lib/content/schemas";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const params = Astro.url.searchParams;
+
+const statusParsed = catStatusSchema.safeParse(params.get("status"));
+const status = statusParsed.success ? statusParsed.data : "all";
+const sexParam = params.get("sex") ?? "all";
+const sex = sexParam === "m" || sexParam === "h" || sexParam === "" ? sexParam : "all";
+const query = params.get("q")?.trim() ?? "";
+const archivedNotice = params.get("archived") === "1";
+const missingNotice = params.get("missing") === "1";
+
+const allCats = await listCats();
+const counts = countByStatus(allCats);
+const filtered = filterCats(allCats, { status, sex, query });
+
+const perPage = 25;
+const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+const requestedPage = Number.parseInt(params.get("page") ?? "1", 10);
+const page = Math.min(Math.max(Number.isFinite(requestedPage) ? requestedPage : 1, 1), totalPages);
+const rows = filtered.slice((page - 1) * perPage, page * perPage);
+
+const archiveResult = Astro.getActionResult(actions.cats.archive);
+if (archiveResult?.data) {
+  return Astro.redirect(getPath("/admin/gatos?archived=1"), 303);
+}
+const archiveError = actionErrorMessage(archiveResult?.error, "No se ha podido archivar la ficha.");
+
+function listUrl(overrides: Record<string, string | undefined> = {}): string {
+  const next = new URLSearchParams();
+  const values = { status, sex, q: query, ...overrides };
+  for (const [key, value] of Object.entries(values)) {
+    if (!value || value === "all") continue;
+    next.set(key, value);
+  }
+  const search = next.toString();
+  return getPath(`/admin/gatos${search ? `?${search}` : ""}`);
+}
+
+const tabs = [
+  { value: "all", label: "Todos", count: counts.all },
+  { value: "available", label: "En adopción", count: counts.available },
+  { value: "adopted", label: "Adoptados", count: counts.adopted },
+  { value: "foster", label: "En acogida", count: counts.foster },
+  { value: "memory", label: "Memoria", count: counts.memory },
+];
+---
+
+<AdminLayout
+  title="Gatos"
+  user={user}
+  active="gatos"
+  breadcrumbs={[{ label: "Panel", href: "/admin" }, { label: "Gatos" }]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Contenido</p>
+      <h1>Gatos</h1>
+      <p class="lead">
+        Fichas en adopción, adoptados y memoria. La web pública sigue leyendo las imágenes del
+        repositorio hasta la fase 0.3.0.
+      </p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-primary" href={getPath("/admin/gatos/nuevo")}>
+        <Plus class="ico" width="16" height="16" aria-hidden="true" />
+        Nuevo gato
+      </a>
+    </div>
+  </div>
+
+  {
+    archivedNotice && (
+      <p class="form-notice" role="status">
+        <span>Ficha archivada. Deja de aparecer en el listado, pero no se ha borrado.</span>
+      </p>
+    )
+  }
+  {
+    missingNotice && (
+      <p class="form-error" role="alert">
+        <span>Esa ficha no existe o se ha archivado.</span>
+      </p>
+    )
+  }
+  {
+    archiveError && (
+      <p class="form-error" role="alert">
+        <span>{archiveError}</span>
+      </p>
+    )
+  }
+
+  <div class="toolbar card">
+    <div class="seg" role="group" aria-label="Filtrar por estado">
+      {
+        tabs.map((tab) => (
+          <a
+            class:list={["seg-item", { "is-active": status === tab.value }]}
+            href={listUrl({ status: tab.value, page: undefined })}
+            aria-current={status === tab.value ? "page" : undefined}
+          >
+            {tab.label}
+            <span class="count">{tab.count}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <form class="toolbar-row" method="get" action={getPath("/admin/gatos")}>
+      <input type="hidden" name="status" value={status} />
+      <div class="filter">
+        <label class="filter-label" for="cat-search">Buscar</label>
+        <div class="search">
+          <Search class="ico" width="16" height="16" aria-hidden="true" />
+          <input
+            id="cat-search"
+            name="q"
+            type="search"
+            value={query}
+            placeholder="Nombre, slug o carácter"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+      <label class="select-inline" for="cat-sex">
+        Sexo
+        <select id="cat-sex" name="sex">
+          <option value="all" selected={sex === "all"}>Todos</option>
+          <option value="m" selected={sex === "m"}>Machos</option>
+          <option value="h" selected={sex === "h"}>Hembras</option>
+          <option value="" selected={sex === ""}>Sin dato</option>
+        </select>
+      </label>
+      <div class="toolbar-actions">
+        <button class="btn btn-secondary btn-sm" type="submit">Filtrar</button>
+        <a class="text-btn" href={getPath("/admin/gatos")}>Limpiar</a>
+      </div>
+    </form>
+  </div>
+
+  <p class="results-line" aria-live="polite">
+    {filtered.length === 0
+      ? "0 fichas"
+      : `Mostrando ${(page - 1) * perPage + 1} a ${Math.min(page * perPage, filtered.length)} de ${filtered.length} fichas`}
+  </p>
+
+  {
+    filtered.length === 0 ? (
+      <div class="card empty-state">
+        <strong>{allCats.length === 0 ? "Todavía no hay fichas" : "No hay gatos con estos filtros"}</strong>
+        <p>
+          {allCats.length === 0
+            ? "Ejecuta pnpm seed para cargar las 118 fichas reales del repositorio, o crea la primera a mano."
+            : "Prueba con otro estado, otro sexo o borra la búsqueda."}
+        </p>
+        <a class="btn btn-secondary" href={getPath("/admin/gatos")}>Quitar filtros</a>
+      </div>
+    ) : (
+      <DataTable caption="Fichas de gatos">
+        <thead slot="head">
+          <tr>
+            <th scope="col">Gato</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Sexo</th>
+            <th scope="col">Edad</th>
+            <th scope="col" class="col-actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((cat) => (
+            <tr>
+              <td data-label="Gato">
+                <div class="cell-cat">
+                  {cat.mainImage ? (
+                    <img
+                      class="thumb"
+                      src={cloudinaryThumb(cat.mainImage.url)}
+                      alt=""
+                      width="48"
+                      height="48"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span class="thumb thumb-empty" aria-hidden="true">?</span>
+                  )}
+                  <span class="cell-copy">
+                    <strong>{cat.name}</strong>
+                    <span>{cat.slug}</span>
+                  </span>
+                </div>
+              </td>
+              <td data-label="Estado">
+                <StatusBadge status={cat.status} />
+                {!cat.published && <StatusBadge label="Oculto" />}
+              </td>
+              <td data-label="Sexo">{CAT_SEX_LABELS[cat.sex]}</td>
+              <td data-label="Edad">{cat.age || "Sin dato"}</td>
+              <td data-label="Acciones" class="col-actions">
+                <div class="row-actions">
+                  <a class="row-action" href={getPath(`/admin/gatos/${cat.id}#preview`)}>Ver</a>
+                  <a class="row-action" href={getPath(`/admin/gatos/${cat.id}`)}>Editar</a>
+                  {user.role === "admin" && (
+                    <form method="post" action={actions.cats.archive}>
+                      <input type="hidden" name="id" value={cat.id} />
+                      <button
+                        class="row-action"
+                        type="submit"
+                        data-confirm={`¿Archivar la ficha de ${cat.name}? Dejará de aparecer en el panel.`}
+                      >
+                        Archivar
+                      </button>
+                    </form>
+                  )}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </DataTable>
+    )
+  }
+
+  {
+    totalPages > 1 && (
+      <nav class="pagination" aria-label="Paginación de fichas">
+        {page > 1 ? (
+          <a class="btn btn-secondary btn-sm" href={listUrl({ page: String(page - 1) })}>
+            Anterior
+          </a>
+        ) : (
+          <span class="btn btn-secondary btn-sm" aria-disabled="true">Anterior</span>
+        )}
+        <span>
+          Página {page} de {totalPages}
+        </span>
+        {page < totalPages ? (
+          <a class="btn btn-secondary btn-sm" href={listUrl({ page: String(page + 1) })}>
+            Siguiente
+          </a>
+        ) : (
+          <span class="btn btn-secondary btn-sm" aria-disabled="true">Siguiente</span>
+        )}
+      </nav>
+    )
+  }
+</AdminLayout>

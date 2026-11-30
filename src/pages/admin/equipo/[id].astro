@@ -1,0 +1,68 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { Eye } from "@lucide/astro";
+
+import TeamForm from "@components/admin/TeamForm.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import { getTeamMember, teamDisplayName } from "@lib/content/team";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const id = Astro.params.id ?? "";
+const member = id ? await getTeamMember(id) : null;
+
+if (!member) {
+  return Astro.redirect(getPath("/admin/equipo?missing=1"), 303);
+}
+
+const archiveResult = Astro.getActionResult(actions.team.archive);
+if (archiveResult?.data) {
+  return Astro.redirect(getPath("/admin/equipo?archived=1"), 303);
+}
+
+const updateResult = Astro.getActionResult(actions.team.update);
+if (updateResult?.data) {
+  return Astro.redirect(getPath(`/admin/equipo/${member.id}?saved=1`), 303);
+}
+
+const error = actionErrorMessage(archiveResult?.error ?? updateResult?.error);
+const params = Astro.url.searchParams;
+const notice =
+  params.get("created") === "1"
+    ? "Rol creado."
+    : params.get("saved") === "1"
+      ? "Cambios guardados."
+      : "";
+---
+
+<AdminLayout
+  title={member.role}
+  user={user}
+  active="equipo"
+  breadcrumbs={[
+    { label: "Panel", href: "/admin" },
+    { label: "Equipo", href: "/admin/equipo" },
+    { label: member.role },
+  ]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Equipo</p>
+      <h1>{teamDisplayName(member)}</h1>
+      <p class="lead">{member.role}</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href={getPath("/admin/equipo")}>
+        <Eye class="ico" width="16" height="16" aria-hidden="true" />
+        Volver al listado
+      </a>
+      <button class="btn btn-primary" type="submit" form="team-form">Guardar</button>
+    </div>
+  </div>
+
+  <TeamForm mode="update" member={member} user={user} error={error} notice={notice} />
+</AdminLayout>

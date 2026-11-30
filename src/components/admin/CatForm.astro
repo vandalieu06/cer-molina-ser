@@ -1,0 +1,467 @@
+---
+import { actions } from "astro:actions";
+import { Archive, Save } from "@lucide/astro";
+
+import ImageUploader from "@components/admin/ImageUploader.astro";
+import type { CatRecord } from "@lib/content/cats";
+import type { SessionUser } from "@lib/auth/types";
+import { getPath } from "@utils/paths";
+
+interface Props {
+  cat?: CatRecord | null;
+  mode: "create" | "update";
+  user: SessionUser;
+  error?: string;
+  notice?: string;
+}
+
+const { cat = null, mode, user, error = "", notice = "" } = Astro.props;
+const formAction = mode === "create" ? actions.cats.create : actions.cats.update;
+const isAdmin = user.role === "admin";
+
+const statusOptions = [
+  { value: "available", label: "En adopción" },
+  { value: "adopted", label: "Adoptado" },
+  { value: "foster", label: "En acogida" },
+  { value: "memory", label: "Memoria" },
+];
+---
+
+<form method="post" action={formAction} class="editor" id="cat-form">
+  {cat && <input type="hidden" name="id" value={cat.id} />}
+
+  <div class="editor-main">
+    {
+      error && (
+        <p class="form-error" role="alert">
+          <span>{error}</span>
+        </p>
+      )
+    }
+    {
+      notice && (
+        <p class="form-notice" role="status">
+          <span>{notice}</span>
+        </p>
+      )
+    }
+    <p class="form-error" role="alert" data-client-error hidden>
+      <span></span>
+    </p>
+
+    <section class="card form-card" aria-labelledby="cat-identity-title">
+      <div class="section-head">
+        <div>
+          <h2 id="cat-identity-title">Identidad</h2>
+          <p>Lo que se ve primero en la ficha.</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="cat-name">Nombre <span class="req">*</span></label>
+          <input
+            id="cat-name"
+            name="name"
+            type="text"
+            value={cat?.name ?? ""}
+            placeholder="Blas"
+            required
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="cat-slug">Slug</label>
+          <div class="input-action">
+            <input
+              id="cat-slug"
+              name="slug"
+              type="text"
+              value={cat?.slug ?? ""}
+              placeholder="blas"
+              autocomplete="off"
+            />
+            <button class="btn btn-secondary btn-sm" type="button" id="cat-slug-button">
+              Generar
+            </button>
+          </div>
+          <p class="field-hint">Minúsculas, números y guiones. La ficha pública llegará en 0.3.0.</p>
+        </div>
+        <div class="field">
+          <label for="cat-sex">Sexo</label>
+          <select id="cat-sex" name="sex">
+            <option value="" selected={cat?.sex === "" || !cat}>Sin dato</option>
+            <option value="m" selected={cat?.sex === "m"}>Macho</option>
+            <option value="h" selected={cat?.sex === "h"}>Hembra</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cat-age">Edad</label>
+          <input
+            id="cat-age"
+            name="age"
+            type="text"
+            value={cat?.age ?? ""}
+            placeholder="1 año"
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="cat-color">Color</label>
+          <input
+            id="cat-color"
+            name="color"
+            type="text"
+            value={cat?.color ?? ""}
+            placeholder="Atigrado, negro, carey..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="cat-character">Carácter</label>
+          <input
+            id="cat-character"
+            name="character"
+            type="text"
+            value={cat?.character ?? ""}
+            placeholder="Sociable y cariñoso"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="card form-card" aria-labelledby="cat-story-title">
+      <div class="section-head">
+        <div>
+          <h2 id="cat-story-title">Historia</h2>
+          <p>Información útil para la familia adoptante.</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="cat-note">Caso especial</label>
+          <textarea
+            id="cat-note"
+            name="note"
+            placeholder="Si necesita una familia concreta, si está en la calle, si solo se adopta en Murcia..."
+          >{cat?.note ?? ""}</textarea>
+          <p class="field-hint">
+            Se muestra como aviso destacado en la ficha. Déjalo vacío si no aplica.
+          </p>
+        </div>
+        <div class="field full">
+          <label for="cat-description">Descripción</label>
+          <textarea
+            id="cat-description"
+            name="description"
+            placeholder="Cómo es, con qué se lleva bien, qué necesita..."
+          >{cat?.description ?? ""}</textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card form-card" aria-labelledby="cat-photos-title">
+      <div class="section-head">
+        <div>
+          <h2 id="cat-photos-title">Fotos</h2>
+          <p>Una principal en vertical y, si hace falta, una galería corta.</p>
+        </div>
+      </div>
+
+      <ImageUploader
+        scope="cats"
+        name="mainImage"
+        altName="alt"
+        aspect="4:5"
+        initial={cat?.mainImage ?? null}
+        initialAlt={cat?.alt ?? ""}
+        label="Foto principal"
+      />
+
+      <div class="uploader-gallery-block">
+        <ImageUploader
+          scope="cats"
+          name="gallery"
+          variant="gallery"
+          aspect="1:1"
+          max={4}
+          initialGallery={cat?.gallery ?? []}
+          label="Galería"
+        />
+      </div>
+    </section>
+  </div>
+
+  <aside class="editor-side">
+    <section class="card form-card" aria-labelledby="cat-publish-title">
+      <div class="section-head">
+        <div>
+          <h2 id="cat-publish-title">Publicación</h2>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cat-status">Estado</label>
+        <select id="cat-status" name="status">
+          {
+            statusOptions.map((option) => (
+              <option value={option.value} selected={(cat?.status ?? "available") === option.value}>
+                {option.label}
+              </option>
+            ))
+          }
+        </select>
+      </div>
+
+      <div class="switch-row">
+        <div class="switch-copy">
+          <strong>Visible en la web</strong>
+          <span>La ficha se muestra en el listado público.</span>
+        </div>
+        <label class="switch">
+          <input
+            id="cat-published"
+            name="published"
+            type="checkbox"
+            checked={cat?.published ?? false}
+          />
+          <span class="switch-track"></span>
+          <span class="switch-thumb"></span>
+        </label>
+      </div>
+
+      <div class="switch-row">
+        <div class="switch-copy">
+          <strong>Destacado</strong>
+          <span>Puede aparecer en portada o en el bloque principal.</span>
+        </div>
+        <label class="switch">
+          <input
+            id="cat-featured"
+            name="featured"
+            type="checkbox"
+            checked={cat?.featured ?? false}
+            disabled={!isAdmin}
+          />
+          <span class="switch-track"></span>
+          <span class="switch-thumb"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="cat-order">Orden</label>
+        <input
+          id="cat-order"
+          name="order"
+          type="number"
+          min="0"
+          step="1"
+          value={cat?.order ?? 0}
+        />
+        <p class="field-hint">Los números bajos salen antes.</p>
+      </div>
+
+      {
+        !isAdmin && (
+          <div class="editor-role-note">
+            <span>
+              Estás en el panel como editora. Puedes publicar o despublicar fichas. Destacar,
+              archivar y gestionar usuarios queda en administración.
+            </span>
+          </div>
+        )
+      }
+    </section>
+
+    <section class="card form-card" aria-labelledby="cat-preview-title" id="preview">
+      <div class="section-head">
+        <div>
+          <h2 id="cat-preview-title">Vista previa B</h2>
+        </div>
+      </div>
+      <div class="preview-panel">
+        <div class="preview-label"><span>Ficha pública</span><span>Borrador</span></div>
+        <div class="preview-ficha">
+          <div class="preview-photo" id="cat-preview-photo">
+            <div class="uploader-empty"><span>Foto</span></div>
+          </div>
+          <div class="preview-copy">
+            <span class="badge badge-sage" id="cat-preview-status">En adopción</span>
+            <h3 id="cat-preview-name">Nombre del gato</h3>
+            <p class="preview-meta" id="cat-preview-meta">Macho · 1 año</p>
+            <p class="preview-char" id="cat-preview-character">Carácter pendiente</p>
+            <p class="preview-note" id="cat-preview-note">Sin caso especial.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {
+      isAdmin && cat && (
+        <section class="card form-card" aria-labelledby="cat-archive-title">
+          <div class="section-head">
+            <div>
+              <h2 id="cat-archive-title">Archivar</h2>
+              <p>La ficha dejará de aparecer en el panel. No se borra.</p>
+            </div>
+          </div>
+          <button
+            class="btn btn-danger"
+            type="submit"
+            formaction={actions.cats.archive}
+            name="id"
+            value={cat.id}
+            data-confirm={`¿Archivar la ficha de ${cat.name}? Dejará de aparecer en el panel.`}
+          >
+            <Archive class="ico" width="16" height="16" aria-hidden="true" />
+            Archivar ficha
+          </button>
+        </section>
+      )
+    }
+  </aside>
+
+  <div class="save-bar">
+    <p>
+      <strong>{mode === "create" ? "Ficha nueva" : "Editando ficha"}</strong>{" "}
+      Los cambios se guardan en Firestore de desarrollo.
+    </p>
+    <div class="save-actions">
+      <a class="btn btn-ghost" href={getPath("/admin/gatos")}>Cancelar</a>
+      <button class="btn btn-primary" type="submit">
+        <Save class="ico" width="16" height="16" aria-hidden="true" />
+        Guardar
+      </button>
+    </div>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById("cat-form");
+
+  if (form instanceof HTMLFormElement) {
+    const nameInput = form.querySelector<HTMLInputElement>("#cat-name");
+    const slugInput = form.querySelector<HTMLInputElement>("#cat-slug");
+    const slugButton = form.querySelector<HTMLButtonElement>("#cat-slug-button");
+    const statusInput = form.querySelector<HTMLSelectElement>("#cat-status");
+    const sexInput = form.querySelector<HTMLSelectElement>("#cat-sex");
+    const ageInput = form.querySelector<HTMLInputElement>("#cat-age");
+    const characterInput = form.querySelector<HTMLInputElement>("#cat-character");
+    const noteInput = form.querySelector<HTMLTextAreaElement>("#cat-note");
+    const imageInput = form.querySelector<HTMLInputElement>('input[name="mainImage"]');
+
+    const previewName = document.getElementById("cat-preview-name");
+    const previewMeta = document.getElementById("cat-preview-meta");
+    const previewCharacter = document.getElementById("cat-preview-character");
+    const previewNote = document.getElementById("cat-preview-note");
+    const previewStatus = document.getElementById("cat-preview-status");
+    const previewPhoto = document.getElementById("cat-preview-photo");
+
+    const STATUS: Record<string, { label: string; tone: string }> = {
+      available: { label: "En adopción", tone: "badge-sage" },
+      adopted: { label: "Adoptado", tone: "badge-neutral" },
+      foster: { label: "En acogida", tone: "badge-gold" },
+      memory: { label: "Memoria", tone: "badge-deep" },
+    };
+
+    const SEX: Record<string, string> = { m: "Macho", h: "Hembra", "": "Sexo sin dato" };
+
+    function slugify(value: string): string {
+      return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function updatePreview(): void {
+      if (previewName && nameInput) {
+        previewName.textContent = nameInput.value.trim() || "Nombre del gato";
+      }
+
+      const sex = SEX[sexInput?.value ?? ""] ?? "";
+      const age = ageInput?.value.trim() ?? "";
+      if (previewMeta) {
+        previewMeta.textContent = [sex, age].filter(Boolean).join(" · ") || "Sexo y edad pendientes";
+      }
+
+      if (previewCharacter) {
+        previewCharacter.textContent = characterInput?.value.trim() || "Carácter pendiente";
+      }
+
+      if (previewNote) {
+        previewNote.textContent = noteInput?.value.trim() || "Sin caso especial.";
+      }
+
+      if (previewStatus) {
+        const status = STATUS[statusInput?.value ?? "available"] ?? STATUS.available;
+        previewStatus.textContent = status.label;
+        previewStatus.className = `badge ${status.tone}`;
+      }
+
+      if (previewPhoto) {
+        let image: { url: string } | null = null;
+        try {
+          image = imageInput?.value ? JSON.parse(imageInput.value) : null;
+        } catch {
+          image = null;
+        }
+
+        previewPhoto.replaceChildren();
+        if (image?.url) {
+          const img = document.createElement("img");
+          img.src = image.url.replace("/upload/", "/upload/c_fill,w_400,h_500,f_auto,q_auto/");
+          img.alt = "";
+          img.width = 400;
+          img.height = 500;
+          previewPhoto.append(img);
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "uploader-empty";
+          placeholder.innerHTML = "<span>Foto</span>";
+          previewPhoto.append(placeholder);
+        }
+      }
+    }
+
+    slugButton?.addEventListener("click", () => {
+      if (slugInput && nameInput) slugInput.value = slugify(nameInput.value);
+    });
+
+    nameInput?.addEventListener("input", () => {
+      if (slugInput && !slugInput.value.trim()) slugInput.value = slugify(nameInput.value);
+    });
+
+    form.addEventListener("input", updatePreview);
+    form.addEventListener("change", updatePreview);
+    form.addEventListener("uploader:change", updatePreview);
+
+    const clientError = form.querySelector<HTMLElement>("[data-client-error]");
+
+    form.addEventListener("submit", (event) => {
+      if (!nameInput?.value.trim()) {
+        event.preventDefault();
+        const span = clientError?.querySelector("span");
+        if (span) span.textContent = "El nombre es obligatorio.";
+        if (clientError) {
+          clientError.hidden = false;
+          clientError.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+        return;
+      }
+
+      const image = imageInput?.value ?? "";
+      if (image) {
+        const alt = form.querySelector<HTMLInputElement>("#mainImage-alt");
+        if (alt && !alt.value.trim() && nameInput.value.trim()) {
+          alt.value = `Retrato de ${nameInput.value.trim()}`;
+        }
+      }
+
+      if (clientError) clientError.hidden = true;
+    });
+
+    updatePreview();
+  }
+</script>

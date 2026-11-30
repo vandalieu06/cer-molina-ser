@@ -1,0 +1,48 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { Eye } from "@lucide/astro";
+
+import TeamForm from "@components/admin/TeamForm.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const result = Astro.getActionResult(actions.team.create);
+
+if (result?.data) {
+  return Astro.redirect(getPath(`/admin/equipo/${result.data.id}?created=1`), 303);
+}
+
+const error = actionErrorMessage(result?.error);
+---
+
+<AdminLayout
+  title="Nuevo rol"
+  user={user}
+  active="equipo"
+  breadcrumbs={[
+    { label: "Panel", href: "/admin" },
+    { label: "Equipo", href: "/admin/equipo" },
+    { label: "Nuevo rol" },
+  ]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Equipo</p>
+      <h1>Nuevo rol</h1>
+      <p class="lead">Crea un rol de trabajo y añade la persona cuando esté confirmada.</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href={getPath("/admin/equipo")}>
+        <Eye class="ico" width="16" height="16" aria-hidden="true" />
+        Volver al listado
+      </a>
+    </div>
+  </div>
+
+  <TeamForm mode="create" user={user} error={error} />
+</AdminLayout>

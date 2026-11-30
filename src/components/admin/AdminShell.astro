@@ -1,0 +1,89 @@
+---
+import Sidebar from "@components/admin/Sidebar.astro";
+import Topbar from "@components/admin/Topbar.astro";
+import type { Crumb, NavCounts } from "@layouts/AdminLayout.astro";
+import type { SessionUser } from "@lib/auth/types";
+
+interface Props {
+  user: SessionUser;
+  active: string;
+  breadcrumbs: Crumb[];
+  counts?: NavCounts;
+}
+
+const { user, active, breadcrumbs, counts } = Astro.props;
+---
+
+<a class="skip-link" href="#admin-main">Saltar al contenido</a>
+
+<div class="app-shell">
+  <Sidebar user={user} active={active} counts={counts} />
+
+  <button
+    class="drawer-backdrop"
+    id="admin-backdrop"
+    type="button"
+    aria-label="Cerrar menú"
+    tabindex="-1"
+    hidden
+  >
+  </button>
+
+  <div class="app-main">
+    <Topbar user={user} breadcrumbs={breadcrumbs} />
+    <main class="content" id="admin-main" tabindex="-1">
+      <slot />
+    </main>
+  </div>
+</div>
+
+<script>
+  const sidebar = document.getElementById("sidebar");
+  const menuButton = document.getElementById("admin-menu-button");
+  const backdrop = document.getElementById("admin-backdrop");
+
+  function setDrawer(open: boolean) {
+    if (!sidebar || !menuButton || !backdrop) return;
+    sidebar.classList.toggle("is-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    backdrop.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      sidebar.querySelector<HTMLElement>("a, button")?.focus();
+    }
+  }
+
+  menuButton?.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") !== "true";
+    setDrawer(open);
+  });
+
+  backdrop?.addEventListener("click", () => {
+    setDrawer(false);
+    menuButton?.focus();
+  });
+
+  document.getElementById("admin-drawer-close")?.addEventListener("click", () => {
+    setDrawer(false);
+    menuButton?.focus();
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const trigger = target.closest<HTMLElement>("[data-confirm]");
+    if (!trigger) return;
+    if (!window.confirm(trigger.dataset.confirm ?? "¿Continuar?")) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (menuButton?.getAttribute("aria-expanded") === "true") {
+      setDrawer(false);
+      menuButton.focus();
+    }
+  });
+</script>

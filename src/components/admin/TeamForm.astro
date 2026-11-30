@@ -1,0 +1,322 @@
+---
+import { actions } from "astro:actions";
+import { Archive, Save } from "@lucide/astro";
+
+import ImageUploader from "@components/admin/ImageUploader.astro";
+import type { SessionUser } from "@lib/auth/types";
+import type { TeamRecord } from "@lib/content/team";
+import { getPath } from "@utils/paths";
+
+interface Props {
+  member?: TeamRecord | null;
+  mode: "create" | "update";
+  user: SessionUser;
+  error?: string;
+  notice?: string;
+}
+
+const { member = null, mode, user, error = "", notice = "" } = Astro.props;
+const formAction = mode === "create" ? actions.team.create : actions.team.update;
+const isAdmin = user.role === "admin";
+---
+
+<form method="post" action={formAction} class="editor" id="team-form">
+  {member && <input type="hidden" name="id" value={member.id} />}
+
+  <div class="editor-main">
+    {
+      error && (
+        <p class="form-error" role="alert">
+          <span>{error}</span>
+        </p>
+      )
+    }
+    {
+      notice && (
+        <p class="form-notice" role="status">
+          <span>{notice}</span>
+        </p>
+      )
+    }
+    <p class="form-error" role="alert" data-client-error hidden>
+      <span></span>
+    </p>
+
+    <section class="card form-card" aria-labelledby="team-role-title">
+      <div class="section-head">
+        <div>
+          <h2 id="team-role-title">Rol y persona</h2>
+          <p>El rol es el dato que sostiene la sección. El nombre puede llegar después.</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="team-role">Rol <span class="req">*</span></label>
+          <input
+            id="team-role"
+            name="role"
+            type="text"
+            value={member?.role ?? ""}
+            placeholder="Adopciones"
+            required
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="team-order">Orden</label>
+          <input
+            id="team-order"
+            name="order"
+            type="number"
+            min="0"
+            step="1"
+            value={member?.order ?? 0}
+          />
+          <p class="field-hint">Los números bajos salen antes.</p>
+        </div>
+        <div class="field full">
+          <label for="team-name">Nombre</label>
+          <input
+            id="team-name"
+            name="name"
+            type="text"
+            value={member?.name ?? ""}
+            placeholder="Pendiente de CER"
+            autocomplete="off"
+          />
+          <p class="field-hint">
+            Déjalo vacío mientras CER no confirme la persona. La tarjeta mostrará «Pendiente de CER».
+          </p>
+        </div>
+        <div class="field full">
+          <label for="team-bio">Bio corta</label>
+          <textarea
+            id="team-bio"
+            name="bio"
+            placeholder="Una o dos frases sobre su trabajo en la asociación."
+          >{member?.bio ?? ""}</textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card form-card" aria-labelledby="team-photo-title">
+      <div class="section-head">
+        <div>
+          <h2 id="team-photo-title">Foto</h2>
+          <p>Formato cuadrado 1:1. Se recorta con la cara centrada.</p>
+        </div>
+      </div>
+      <ImageUploader
+        scope="team"
+        name="photo"
+        altName="alt"
+        aspect="1:1"
+        initial={member?.photo ?? null}
+        initialAlt={member?.alt ?? ""}
+        label="Foto de la persona"
+      />
+    </section>
+  </div>
+
+  <aside class="editor-side">
+    <section class="card form-card" aria-labelledby="team-publish-title">
+      <div class="section-head">
+        <div>
+          <h2 id="team-publish-title">Publicación</h2>
+        </div>
+      </div>
+
+      <div class="switch-row">
+        <div class="switch-copy">
+          <strong>Visible en la web</strong>
+          <span>La tarjeta se mostrará en la sección de equipo en 0.3.0.</span>
+        </div>
+        <label class="switch">
+          <input
+            id="team-published"
+            name="published"
+            type="checkbox"
+            checked={member?.published ?? true}
+          />
+          <span class="switch-track"></span>
+          <span class="switch-thumb"></span>
+        </label>
+      </div>
+
+      {
+        !isAdmin && (
+          <div class="editor-role-note">
+            <span>
+              Estás en el panel como editora. Puedes publicar u ocultar roles. Archivar queda en
+              administración.
+            </span>
+          </div>
+        )
+      }
+    </section>
+
+    <section class="card form-card" aria-labelledby="team-preview-title" id="preview">
+      <div class="section-head">
+        <div>
+          <h2 id="team-preview-title">Vista previa B</h2>
+        </div>
+      </div>
+      <div class="preview-panel">
+        <div class="preview-label"><span>Tarjeta de equipo</span><span>Borrador</span></div>
+        <article class="team-preview">
+          <div class="team-photo" id="team-preview-photo">
+            <span class="team-initials" id="team-preview-initials">CE</span>
+          </div>
+          <div class="team-copy">
+            <span class="badge badge-clay" id="team-preview-state">Pendiente de CER</span>
+            <h3 id="team-preview-name">Pendiente de CER</h3>
+            <p class="team-role" id="team-preview-role">Rol pendiente</p>
+            <p class="team-bio" id="team-preview-bio">La bio aparecerá aquí.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    {
+      isAdmin && member && (
+        <section class="card form-card" aria-labelledby="team-archive-title">
+          <div class="section-head">
+            <div>
+              <h2 id="team-archive-title">Archivar</h2>
+              <p>El rol dejará de aparecer en el panel. No se borra.</p>
+            </div>
+          </div>
+          <button
+            class="btn btn-danger"
+            type="submit"
+            formaction={actions.team.archive}
+            name="id"
+            value={member.id}
+            data-confirm={`¿Archivar el rol «${member.role}»? Dejará de aparecer en el panel.`}
+          >
+            <Archive class="ico" width="16" height="16" aria-hidden="true" />
+            Archivar rol
+          </button>
+        </section>
+      )
+    }
+  </aside>
+
+  <div class="save-bar">
+    <p>
+      <strong>{mode === "create" ? "Rol nuevo" : "Editando rol"}</strong>{" "}
+      Los cambios se guardan en Firestore de desarrollo.
+    </p>
+    <div class="save-actions">
+      <a class="btn btn-ghost" href={getPath("/admin/equipo")}>Cancelar</a>
+      <button class="btn btn-primary" type="submit">
+        <Save class="ico" width="16" height="16" aria-hidden="true" />
+        Guardar
+      </button>
+    </div>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById("team-form");
+
+  if (form instanceof HTMLFormElement) {
+    const roleInput = form.querySelector<HTMLInputElement>("#team-role");
+    const nameInput = form.querySelector<HTMLInputElement>("#team-name");
+    const bioInput = form.querySelector<HTMLTextAreaElement>("#team-bio");
+    const photoInput = form.querySelector<HTMLInputElement>('input[name="photo"]');
+    const publishedInput = form.querySelector<HTMLInputElement>("#team-published");
+
+    const previewName = document.getElementById("team-preview-name");
+    const previewRole = document.getElementById("team-preview-role");
+    const previewBio = document.getElementById("team-preview-bio");
+    const previewState = document.getElementById("team-preview-state");
+    const previewPhoto = document.getElementById("team-preview-photo");
+    const previewInitials = document.getElementById("team-preview-initials");
+
+    function initials(value: string): string {
+      return value
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase() ?? "")
+        .join("");
+    }
+
+    function updatePreview(): void {
+      const name = nameInput?.value.trim() ?? "";
+      if (previewName) previewName.textContent = name || "Pendiente de CER";
+      if (previewRole) previewRole.textContent = roleInput?.value.trim() || "Rol pendiente";
+      if (previewBio) {
+        previewBio.textContent = bioInput?.value.trim() || "La bio aparecerá aquí.";
+      }
+
+      if (previewState) {
+        if (!publishedInput?.checked) {
+          previewState.textContent = "Borrador";
+          previewState.className = "badge badge-clay";
+        } else if (!name) {
+          previewState.textContent = "Pendiente de CER";
+          previewState.className = "badge badge-clay";
+        } else {
+          previewState.textContent = "Publicado";
+          previewState.className = "badge badge-sage";
+        }
+      }
+
+      if (previewPhoto) {
+        let photo: { url: string } | null = null;
+        try {
+          photo = photoInput?.value ? JSON.parse(photoInput.value) : null;
+        } catch {
+          photo = null;
+        }
+
+        previewPhoto.replaceChildren();
+        if (photo?.url) {
+          const img = document.createElement("img");
+          img.src = photo.url.replace("/upload/", "/upload/c_fill,w_200,h_200,g_auto,f_auto,q_auto/");
+          img.alt = "";
+          img.width = 200;
+          img.height = 200;
+          previewPhoto.append(img);
+        } else if (previewInitials) {
+          const span = document.createElement("span");
+          span.className = "team-initials";
+          span.textContent = initials(name) || "CE";
+          previewPhoto.append(span);
+        }
+      }
+    }
+
+    form.addEventListener("input", updatePreview);
+    form.addEventListener("change", updatePreview);
+    form.addEventListener("uploader:change", updatePreview);
+
+    const clientError = form.querySelector<HTMLElement>("[data-client-error]");
+
+    form.addEventListener("submit", (event) => {
+      if (!roleInput?.value.trim()) {
+        event.preventDefault();
+        const span = clientError?.querySelector("span");
+        if (span) span.textContent = "El rol es obligatorio.";
+        if (clientError) {
+          clientError.hidden = false;
+          clientError.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+        return;
+      }
+
+      const photo = photoInput?.value ?? "";
+      if (photo) {
+        const alt = form.querySelector<HTMLInputElement>("#photo-alt");
+        const name = nameInput?.value.trim();
+        if (alt && !alt.value.trim() && name) alt.value = `Retrato de ${name}`;
+      }
+
+      if (clientError) clientError.hidden = true;
+    });
+
+    updatePreview();
+  }
+</script>

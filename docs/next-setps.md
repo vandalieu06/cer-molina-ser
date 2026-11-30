@@ -1,48 +1,32 @@
-# Proximos pasos de esta web
+# Próximos pasos
 
-## Backoffice
+## Estado
 
-Para realizar el backoffice se hara uso de firebase auth, firestore y storage
+La versión **0.2.0** deja el backoffice funcionando en local: login, roles, gatos, noticias,
+equipo, recursos y usuarios, con Cloudinary y Firestore de desarrollo. No se ha desplegado y la
+web pública no ha cambiado.
 
-- Auth para el login seguro y simple sin procuparnso mucho de el control de nuestro lado, etso porque no se permitira registrarse sino que se registraran de forma direacta en firebase auth y este se le asiganra el rol de admin.
-- Firestore: para tener nuestra bbdd simple y util pata está web simple
-- Storage: para guardar las imagens de los gatos, portada de los blogs y la documentación de manera opcional ya que alguno ya esta en drive normal
+## 0.3.0: rediseño B y conexión pública
 
-El Backoffice debera facilitar lo siguiente:
-- Poner gatos en adopción para que se reflejen asi en la web y cambair el estado de los ya adoptados
-- Crear nuesta entardas de blog
-- Poder actaulizar la documenatción mostraada en al repsectiva sección
-- Rol de usario:
-  - Que un administardo pueda hacer de todo: crear, leer y eliminar
-  - Que un usario solo pueda crear y leer
+1. **Rediseño público con la dirección B · Casa de acogida**, usando el prototipo aprobado.
+2. **Ficha pública de gato** en `/adopciones/gatos/[slug]`, alimentada por Firestore.
+3. **Conectar la web pública a los datos**: galería, blog, equipo y recursos dejan de leerse del
+   repositorio y pasan a Firestore. Las páginas siguen siendo estáticas.
+4. **Sustituir los tres nombres inventados del equipo** (`Equipo.astro`) por los roles reales y
+   las personas que CER confirme. Es la deuda conocida que se arrastra desde 0.1.0.
+5. **Caché con tags y revalidación** al publicar contenido.
+6. **Hosting definitivo**: decidir Vercel (o alternativa) para el admin, con `@astrojs/vercel`.
+   Mantener GitHub Pages para la web pública o moverla, según coste y dominio.
+7. **Decidir el futuro de Docker/Dokploy** una vez elegido el hosting.
+8. **Conexión de la caché pública con Cloudinary** (`f_auto`, `q_auto`) y revisión de créditos.
 
-## Base DB Firestore
+## Deudas y avisos
 
-Información bascia para cuando se implete el mini backoffice en Astro
-
-### Coleciones
-
-Colecciones basicas con los campos minimos que debe tener
-
-- Gato:
-  - name
-  - color
-  - edad
-  - url_imagen
-  - sexo
-- Blogs
-  - titulo
-  - contenido: texto en formato para renderizar de forma correcta despues en la web
-  - portada_img_url
-  - feccha publicacion
-  - is_published
-  - tags: añadir enum
-- Recursos/Documentación: coleción simple para documentos
-  - titulo
-  - descprición
-  - url_document
-  - is_active
-  - icono: enum de iconos, max 10 disponibles
-- User:
-  - uuid
-  - role: admin|user
+- El editor de noticias guarda markdown; si CER necesita WYSIWYG puro, la alternativa es Quill 2
+  con cambio de modelo y sanitización.
+- Los listados del admin leen colecciones completas en memoria. Con más de unos miles de
+  documentos habrá que paginar en Firestore.
+- El enlace de invitación se muestra una sola vez y se envía a mano. Si el volumen crece, se puede
+  integrar un proveedor de correo transaccional.
+- Las reglas de Firestore son deny total porque todo pasa por el servidor. Si en el futuro alguna
+  lectura va directa al cliente, habrá que escribir reglas específicas.

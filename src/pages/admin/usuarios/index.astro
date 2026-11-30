@@ -1,0 +1,260 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { ShieldCheck, UserPlus } from "@lucide/astro";
+
+import DataTable from "@components/admin/DataTable.astro";
+import StatusBadge from "@components/admin/StatusBadge.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import {
+  USER_ROLE_LABELS,
+  formatUserDate,
+  isLastActiveAdmin,
+  listUsers,
+} from "@lib/auth/users";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const forbidden = user.role !== "admin";
+
+if (forbidden) Astro.response.status = 403;
+
+const usersList = forbidden ? [] : await listUsers();
+
+const inviteResult = Astro.getActionResult(actions.users.invite);
+const roleResult = Astro.getActionResult(actions.users.updateRole);
+const activeResult = Astro.getActionResult(actions.users.setActive);
+const revokeResult = Astro.getActionResult(actions.users.revoke);
+
+const errors = [
+  actionErrorMessage(inviteResult?.error),
+  actionErrorMessage(roleResult?.error),
+  actionErrorMessage(activeResult?.error),
+  actionErrorMessage(revokeResult?.error),
+].filter(Boolean);
+
+const notice = roleResult?.data
+  ? "Rol actualizado. Se han revocado las sesiones de esa cuenta."
+  : activeResult?.data
+    ? activeResult.data.active
+      ? "Cuenta activada."
+      : "Cuenta desactivada y sesiones revocadas."
+    : revokeResult?.data
+      ? "Sesiones revocadas."
+      : "";
+
+const resetLink = inviteResult?.data?.resetLink ?? "";
+---
+
+<AdminLayout
+  title="Usuarios"
+  user={user}
+  active="usuarios"
+  breadcrumbs={[{ label: "Panel", href: "/admin" }, { label: "Usuarios" }]}
+>
+  {
+    forbidden ? (
+      <section class="card empty-state">
+        <strong>Sin permisos</strong>
+        <p>Solo administración puede gestionar cuentas, roles e invitaciones.</p>
+        <a class="btn btn-secondary" href={getPath("/admin")}>Volver al panel</a>
+      </section>
+    ) : (
+      <>
+        <div class="page-head">
+          <div class="page-head-copy">
+            <p class="eyebrow">Sistema</p>
+            <h1>Usuarios</h1>
+            <p class="lead">
+              Cuentas con acceso al panel. No hay registro público: una cuenta sin documento en
+              users/ no entra.
+            </p>
+          </div>
+        </div>
+
+        {errors.map((message) => (
+          <p class="form-error" role="alert">
+            <span>{message}</span>
+          </p>
+        ))}
+        {notice && (
+          <p class="form-notice" role="status">
+            <span>{notice}</span>
+          </p>
+        )}
+
+        <section class="card form-card invite-card" aria-labelledby="invite-title">
+          <div class="section-head">
+            <div>
+              <h2 id="invite-title">Invitar a una persona</h2>
+              <p>
+                Se crea la cuenta en Firebase Auth y su documento con el rol. El enlace de
+                restablecimiento se muestra una sola vez: cópialo y envíalo a mano.
+              </p>
+            </div>
+          </div>
+
+          <form class="invite-form" method="post" action={actions.users.invite}>
+            <div class="field">
+              <label for="invite-email">Correo</label>
+              <input
+                id="invite-email"
+                name="email"
+                type="email"
+                placeholder="persona@ejemplo.com"
+                required
+                autocomplete="off"
+              />
+            </div>
+            <div class="field">
+              <label for="invite-name">Nombre visible</label>
+              <input
+                id="invite-name"
+                name="displayName"
+                type="text"
+                placeholder="Nombre y apellidos"
+                required
+                autocomplete="off"
+              />
+            </div>
+            <div class="field">
+              <label for="invite-role">Rol</label>
+              <select id="invite-role" name="role">
+                <option value="editor">Editora</option>
+                <option value="admin">Administración</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              <UserPlus class="ico" width="16" height="16" aria-hidden="true" />
+              Crear invitación
+            </button>
+          </form>
+
+          {resetLink && (
+            <div class="invite-result">
+              <label for="invite-link">Enlace de restablecimiento</label>
+              <div class="input-action">
+                <input id="invite-link" type="text" value={resetLink} readonly />
+                <button class="btn btn-secondary btn-sm" type="button" data-copy="#invite-link">
+                  Copiar
+                </button>
+              </div>
+              <p class="field-hint">
+                Caduca pronto y solo sirve para esa cuenta. No se envía ningún correo automático.
+              </p>
+            </div>
+          )}
+        </section>
+
+        <DataTable caption="Cuentas del backoffice">
+          <thead slot="head">
+            <tr>
+              <th scope="col">Cuenta</th>
+              <th scope="col">Rol</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Última sesión</th>
+              <th scope="col" class="col-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {usersList.map((account) => {
+              const lastAdmin = isLastActiveAdmin(account, usersList);
+              return (
+                <tr>
+                  <td data-label="Cuenta">
+                    <div class="cell-copy">
+                      <strong>{account.displayName || account.email}</strong>
+                      <span>{account.email}</span>
+                    </div>
+                  </td>
+                  <td data-label="Rol">
+                    <form class="role-form" method="post" action={actions.users.updateRole}>
+                      <input type="hidden" name="uid" value={account.uid} />
+                      <select
+                        name="role"
+                        aria-label={`Rol de ${account.email}`}
+                        disabled={lastAdmin}
+                      >
+                        <option value="admin" selected={account.role === "admin"}>
+                          Administración
+                        </option>
+                        <option value="editor" selected={account.role === "editor"}>
+                          Editora
+                        </option>
+                      </select>
+                      <button class="btn btn-secondary btn-sm" type="submit" disabled={lastAdmin}>
+                        Guardar
+                      </button>
+                    </form>
+                    {lastAdmin && <p class="field-hint">Única administración activa.</p>}
+                  </td>
+                  <td data-label="Estado">
+                    <StatusBadge
+                      label={account.active ? "Activa" : "Desactivada"}
+                      tone={account.active ? "badge-sage" : "badge-clay"}
+                    />
+                  </td>
+                  <td data-label="Última sesión">{formatUserDate(account.lastLoginAt)}</td>
+                  <td data-label="Acciones" class="col-actions">
+                    <div class="row-actions">
+                      <a class="row-action" href={getPath(`/admin/usuarios/${account.uid}`)}>
+                        Gestionar
+                      </a>
+                      <form method="post" action={actions.users.setActive}>
+                        <input type="hidden" name="uid" value={account.uid} />
+                        <input type="hidden" name="active" value={account.active ? "false" : "true"} />
+                        <button
+                          class="row-action"
+                          type="submit"
+                          disabled={lastAdmin && account.active}
+                          data-confirm={
+                            account.active
+                              ? `¿Desactivar la cuenta de ${account.email}? Perderá el acceso.`
+                              : `¿Activar la cuenta de ${account.email}?`
+                          }
+                        >
+                          {account.active ? "Desactivar" : "Activar"}
+                        </button>
+                      </form>
+                      <form method="post" action={actions.users.revoke}>
+                        <input type="hidden" name="uid" value={account.uid} />
+                        <button
+                          class="row-action"
+                          type="submit"
+                          data-confirm={`¿Revocar las sesiones de ${account.email}?`}
+                        >
+                          Revocar
+                        </button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </DataTable>
+      </>
+    )
+  }
+</AdminLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const selector = button.dataset.copy;
+      if (!selector) return;
+      const input = document.querySelector<HTMLInputElement>(selector);
+      if (!input) return;
+      try {
+        await navigator.clipboard.writeText(input.value);
+        button.textContent = "Copiado";
+      } catch {
+        input.select();
+        button.textContent = "Selecciona y copia";
+      }
+    });
+  });
+</script>

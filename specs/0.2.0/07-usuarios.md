@@ -2,7 +2,7 @@
 code: "07"
 title: "Usuarios, roles e invitaciones"
 project: "cer-molina-ser"
-status: proposed
+status: completed
 version: "0.2.0"
 date: 2026-11-29
 tags: [spec, sdd, admin, usuarios, auth, roles]
@@ -10,12 +10,16 @@ affected_files:
   - src/lib/content/schemas.ts
   - src/lib/auth/users.ts
   - src/lib/auth/guard.ts
+  - src/lib/admin/audit.ts
+  - src/lib/admin/action-error.ts
   - src/actions/users.ts
+  - src/actions/guard.ts
+  - src/actions/index.ts
   - src/pages/admin/usuarios/index.astro
   - src/pages/admin/usuarios/[uid].astro
   - src/components/admin/DataTable.astro
+  - src/styles/admin.css
   - scripts/create-user.ts
-  - src/lib/admin/audit.ts
 ---
 
 # Usuarios, roles e invitaciones
@@ -95,10 +99,10 @@ sesiones. Solo administración puede hacerlo.
 
 ## Acceptance criteria
 
-- [ ] Administración puede invitar, cambiar rol y desactivar cuentas.
-- [ ] El último administrador está protegido en UI y servidor.
-- [ ] La editora no puede entrar en Usuarios.
-- [ ] Las cuentas desactivadas pierden la sesión.
-- [ ] No hay registro público ni auto-creación de usuarios.
-- [ ] Todo queda auditado.
-- [ ] La web pública no ha cambiado.
+- [x] Administración puede invitar, cambiar rol y desactivar cuentas.
+- [x] El último administrador está protegido en UI y servidor.
+- [x] La editora no puede entrar en Usuarios.
+- [x] Las cuentas desactivadas pierden la sesión.
+- [x] No hay registro público ni auto-creación de usuarios.
+- [x] Todo queda auditado.
+- [x] La web pública no ha cambiado.

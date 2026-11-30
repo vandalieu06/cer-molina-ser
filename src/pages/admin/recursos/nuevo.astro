@@ -1,0 +1,48 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { Eye } from "@lucide/astro";
+
+import ResourceForm from "@components/admin/ResourceForm.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const result = Astro.getActionResult(actions.resources.create);
+
+if (result?.data) {
+  return Astro.redirect(getPath(`/admin/recursos/${result.data.id}?created=1`), 303);
+}
+
+const error = actionErrorMessage(result?.error);
+---
+
+<AdminLayout
+  title="Nuevo recurso"
+  user={user}
+  active="recursos"
+  breadcrumbs={[
+    { label: "Panel", href: "/admin" },
+    { label: "Recursos", href: "/admin/recursos" },
+    { label: "Nuevo recurso" },
+  ]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Recursos</p>
+      <h1>Nuevo recurso</h1>
+      <p class="lead">Añade un documento y enlázalo cuando tengas la URL.</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href={getPath("/admin/recursos")}>
+        <Eye class="ico" width="16" height="16" aria-hidden="true" />
+        Volver al listado
+      </a>
+    </div>
+  </div>
+
+  <ResourceForm mode="create" user={user} error={error} />
+</AdminLayout>

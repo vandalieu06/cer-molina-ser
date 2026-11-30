@@ -1,0 +1,37 @@
+---
+import AdminBase from "@layouts/AdminBase.astro";
+import AdminShell from "@components/admin/AdminShell.astro";
+import { loadNavCounts } from "@lib/admin/nav";
+import type { SessionUser } from "@lib/auth/types";
+
+export interface NavCounts {
+  cats?: number;
+  posts?: number;
+  team?: number;
+  resources?: number;
+  users?: number;
+}
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  user: SessionUser;
+  active: string;
+  breadcrumbs: Crumb[];
+  counts?: NavCounts;
+}
+
+const { title, user, active, breadcrumbs, counts } = Astro.props;
+
+const navCounts = counts ?? (await loadNavCounts(user).catch(() => undefined));
+---
+
+<AdminBase title={`${title} · CER Molina Segura`}>
+  <AdminShell user={user} active={active} breadcrumbs={breadcrumbs} counts={navCounts}>
+    <slot />
+  </AdminShell>
+</AdminBase>

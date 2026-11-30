@@ -1,0 +1,48 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { Eye } from "@lucide/astro";
+
+import CatForm from "@components/admin/CatForm.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const result = Astro.getActionResult(actions.cats.create);
+
+if (result?.data) {
+  return Astro.redirect(getPath(`/admin/gatos/${result.data.id}?created=1`), 303);
+}
+
+const error = actionErrorMessage(result?.error);
+---
+
+<AdminLayout
+  title="Nuevo gato"
+  user={user}
+  active="gatos"
+  breadcrumbs={[
+    { label: "Panel", href: "/admin" },
+    { label: "Gatos", href: "/admin/gatos" },
+    { label: "Nuevo gato" },
+  ]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Gatos</p>
+      <h1>Nuevo gato</h1>
+      <p class="lead">Rellena la ficha y revisa cómo se verá en la web B.</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href={getPath("/admin/gatos")}>
+        <Eye class="ico" width="16" height="16" aria-hidden="true" />
+        Volver al listado
+      </a>
+    </div>
+  </div>
+
+  <CatForm mode="create" user={user} error={error} />
+</AdminLayout>

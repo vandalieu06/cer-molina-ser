@@ -1,0 +1,228 @@
+---
+export const prerender = false;
+
+import { actions } from "astro:actions";
+import { Plus, Search } from "@lucide/astro";
+
+import DataTable from "@components/admin/DataTable.astro";
+import StatusBadge from "@components/admin/StatusBadge.astro";
+import AdminLayout from "@layouts/AdminLayout.astro";
+import { actionErrorMessage } from "@lib/admin/action-error";
+import { requireUser } from "@lib/auth/guard";
+import { cloudinaryThumb } from "@lib/content/cats";
+import { filterTeam, listTeam, teamDisplayName, teamState } from "@lib/content/team";
+import { getPath } from "@utils/paths";
+
+const user = requireUser(Astro.locals);
+const params = Astro.url.searchParams;
+
+const statusParam = params.get("status") ?? "all";
+const status = statusParam === "named" || statusParam === "pending" ? statusParam : "all";
+const query = params.get("q")?.trim() ?? "";
+const archivedNotice = params.get("archived") === "1";
+const missingNotice = params.get("missing") === "1";
+
+const allMembers = await listTeam();
+const filtered = filterTeam(allMembers, { status, query });
+
+const named = allMembers.filter((member) => member.name.trim()).length;
+const pending = allMembers.length - named;
+
+const archiveResult = Astro.getActionResult(actions.team.archive);
+if (archiveResult?.data) {
+  return Astro.redirect(getPath("/admin/equipo?archived=1"), 303);
+}
+const archiveError = actionErrorMessage(archiveResult?.error, "No se ha podido archivar el rol.");
+
+function listUrl(overrides: Record<string, string | undefined> = {}): string {
+  const next = new URLSearchParams();
+  const values = { status, q: query, ...overrides };
+  for (const [key, value] of Object.entries(values)) {
+    if (!value || value === "all") continue;
+    next.set(key, value);
+  }
+  const search = next.toString();
+  return getPath(`/admin/equipo${search ? `?${search}` : ""}`);
+}
+
+const tabs = [
+  { value: "all", label: "Todos", count: allMembers.length },
+  { value: "named", label: "Con nombre", count: named },
+  { value: "pending", label: "Pendientes", count: pending },
+];
+
+const STATE_TONE = {
+  published: "badge-sage",
+  pending: "badge-clay",
+  draft: "badge-neutral",
+  archived: "badge-neutral",
+} as const;
+---
+
+<AdminLayout
+  title="Equipo"
+  user={user}
+  active="equipo"
+  breadcrumbs={[{ label: "Panel", href: "/admin" }, { label: "Equipo" }]}
+>
+  <div class="page-head">
+    <div class="page-head-copy">
+      <p class="eyebrow">Contenido</p>
+      <h1>Equipo</h1>
+      <p class="lead">
+        Los diez roles de trabajo de la asociación. Los nombres y las fotos llegan cuando CER los
+        confirme; no se inventan personas.
+      </p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-primary" href={getPath("/admin/equipo/nuevo")}>
+        <Plus class="ico" width="16" height="16" aria-hidden="true" />
+        Nuevo rol
+      </a>
+    </div>
+  </div>
+
+  {
+    archivedNotice && (
+      <p class="form-notice" role="status">
+        <span>Rol archivado. Deja de aparecer en el panel, pero no se ha borrado.</span>
+      </p>
+    )
+  }
+  {
+    missingNotice && (
+      <p class="form-error" role="alert">
+        <span>Ese rol no existe o se ha archivado.</span>
+      </p>
+    )
+  }
+  {
+    archiveError && (
+      <p class="form-error" role="alert">
+        <span>{archiveError}</span>
+      </p>
+    )
+  }
+
+  <div class="toolbar card">
+    <div class="seg" role="group" aria-label="Filtrar por estado">
+      {
+        tabs.map((tab) => (
+          <a
+            class:list={["seg-item", { "is-active": status === tab.value }]}
+            href={listUrl({ status: tab.value })}
+            aria-current={status === tab.value ? "page" : undefined}
+          >
+            {tab.label}
+            <span class="count">{tab.count}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <form class="toolbar-row" method="get" action={getPath("/admin/equipo")}>
+      <input type="hidden" name="status" value={status} />
+      <div class="filter">
+        <label class="filter-label" for="team-search">Buscar</label>
+        <div class="search">
+          <Search class="ico" width="16" height="16" aria-hidden="true" />
+          <input
+            id="team-search"
+            name="q"
+            type="search"
+            value={query}
+            placeholder="Rol, nombre o bio"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-secondary btn-sm" type="submit">Filtrar</button>
+        <a class="text-btn" href={getPath("/admin/equipo")}>Limpiar</a>
+      </div>
+    </form>
+  </div>
+
+  <p class="results-line" aria-live="polite">
+    {filtered.length === 0 ? "0 roles" : `${filtered.length} roles`}
+  </p>
+
+  {
+    filtered.length === 0 ? (
+      <div class="card empty-state">
+        <strong>{allMembers.length === 0 ? "Todavía no hay roles" : "No hay roles con estos filtros"}</strong>
+        <p>
+          {allMembers.length === 0
+            ? "Ejecuta pnpm seed para cargar los diez roles reales del prototipo."
+            : "Prueba con otro filtro o borra la búsqueda."}
+        </p>
+        <a class="btn btn-secondary" href={getPath("/admin/equipo")}>Quitar filtros</a>
+      </div>
+    ) : (
+      <DataTable caption="Roles del equipo">
+        <thead slot="head">
+          <tr>
+            <th scope="col">Miembro</th>
+            <th scope="col">Rol</th>
+            <th scope="col">Estado</th>
+            <th scope="col" class="col-actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {filtered.map((member) => {
+            const state = teamState(member);
+            return (
+              <tr>
+                <td data-label="Miembro">
+                  <div class="cell-cat">
+                    {member.photo ? (
+                      <img
+                        class="thumb thumb-round"
+                        src={cloudinaryThumb(member.photo.url, 44, 44)}
+                        alt=""
+                        width="44"
+                        height="44"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span class="thumb thumb-round thumb-empty" aria-hidden="true">?</span>
+                    )}
+                    <span class="cell-copy">
+                      <strong>{teamDisplayName(member)}</strong>
+                      <span>{member.name ? member.role : "Nombre pendiente"}</span>
+                    </span>
+                  </div>
+                </td>
+                <td data-label="Rol">{member.role}</td>
+                <td data-label="Estado">
+                  <StatusBadge
+                    label={state === "pending" ? "Pendiente" : state === "draft" ? "Borrador" : "Publicado"}
+                    tone={STATE_TONE[state]}
+                  />
+                </td>
+                <td data-label="Acciones" class="col-actions">
+                  <div class="row-actions">
+                    <a class="row-action" href={getPath(`/admin/equipo/${member.id}#preview`)}>Ver</a>
+                    <a class="row-action" href={getPath(`/admin/equipo/${member.id}`)}>Editar</a>
+                    {user.role === "admin" && (
+                      <form method="post" action={actions.team.archive}>
+                        <input type="hidden" name="id" value={member.id} />
+                        <button
+                          class="row-action"
+                          type="submit"
+                          data-confirm={`¿Archivar el rol «${member.role}»? Dejará de aparecer en el panel.`}
+                        >
+                          Archivar
+                        </button>
+                      </form>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </DataTable>
+    )
+  }
+</AdminLayout>
