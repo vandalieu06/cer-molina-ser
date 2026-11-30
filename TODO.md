@@ -1,200 +1,211 @@
 # TODO de CER Molina Segura
 
 Estado a 30 de noviembre de 2026. Rama `feat/backoffice-0.2.0`.
-Este archivo recoge lo que falta por verificar de la entrega actual y el trabajo previsto para
-0.3.0. No sustituye a `docs/` ni a `specs/`; es la lista viva de pendientes.
+Lista viva de tareas pendientes. No sustituye a `docs/` ni a `specs/`.
+
+## Índice
+
+**0.2.0 · Verificación pendiente**
+
+- Revisar filtros en los cuatro listados
+- Revisar espaciado de mensajes
+- Revisar login: foto nueva y aviso de error
+- Probar la cuenta editora
+- Confirmar carpetas de Cloudinary
+- Fusionar la rama y cerrar la entrega
+
+**0.2.0 · Deudas conocidas**
+
+- Equipo público con nombres inventados
+- Invitaciones sin correo
+- Listados en memoria
+- Rate limit en memoria
+- Assets huérfanos al archivar
+- Portada compartida en las noticias
+- Recursos sin URL real
+- Slug duplicado de Noa
+
+**0.3.0 · Rediseño y web pública**
+
+- Rediseño B
+- Ficha pública de gato
+- Conexión de datos a Firestore
+- Equipo real en la web
+- Caché y revalidación
+- Slugs y redirecciones
+- SEO, sitemap y Open Graph
+- Rendimiento de imágenes
+
+**0.3.0 · Backoffice, seguridad y operación**
+
+- Hosting definitivo
+- Cloudinary de producción
+- Correo transaccional
+- Paginación en Firestore
+- Endurecer login y sesión
+- Cabeceras y CSP
+- Validar URLs de Cloudinary
+- Observabilidad
+- Backups de producción
+- Tests de integración y E2E
+- Accesibilidad con lector de pantalla
+
+**1.0.0 · Primera versión estable**
+
+- Dominio, correo y textos legales
+- Revisión de contenido con CER
 
 ## 0.2.0 · Verificación pendiente de la entrega local
 
-### Revisar los filtros corregidos en gatos, noticias, equipo y recursos
+- [x] **Revisar los filtros corregidos en gatos, noticias, equipo y recursos**
+  Corregido y medido a 1440 y 390: el buscador tiene un máximo de 520 px, las acciones van a la
+  derecha alineadas con el campo y en móvil ocupan una fila completa. Pendiente tu visto bueno en
+  gatos, noticias, equipo y recursos.
 
-El buscador tenía un ancho desproporcionado y las acciones se veían desalineadas. Ahora el campo
-tiene un máximo de 520 px, las acciones van a la derecha alineadas con el campo y en móvil ocupan
-una fila completa. Falta comprobar a 1440, 768 y 390 que no hay saltos raros, que «Limpiar» queda
-a la misma altura que «Filtrar» y que el selector de sexo sigue encajando en gatos y noticias.
+- [x] **Revisar el espaciado de los mensajes en todas las pantallas**
+  Corregida la regla global que anulaba los márgenes de los párrafos, la barra de guardado y los
+  avisos. Revisado el HTML de panel, gatos, noticias, equipo, recursos, usuarios y login. Pendiente
+  tu visto bueno en el resto de pantallas.
 
-### Revisar el espaciado de los mensajes en el resto de pantallas
+- [x] **Revisar el login con la foto nueva y el aviso de error**
+  La foto lateral es ahora `src/assets/photos_cer_molina/img-5353.webp` y el aviso de credenciales
+  tiene icono y 20 px de separación con el campo. Revisión visual a 1440 y 390: PASS. Pendiente tu
+  visto bueno.
 
-La barra de guardado concatenaba «Editando noticia» con el texto siguiente. Se ha corregido en los
-cuatro editores con un espacio explícito. Falta repasar avisos, errores de formulario, notas de
-login, tarjetas vacías y mensajes de rol para asegurar que ningún `<strong>` queda pegado al texto
-que le sigue.
+- [ ] **Probar la cuenta editora**
+  `editora@example.com` ya tiene contraseña temporal en `.secrets/editora-example.password`. Falta
+  entrar y comprobar: no ve Usuarios, no puede publicar, no puede archivar, sí puede guardar
+  contenido y recibe 403 al abrir `/admin/usuarios` a mano. Cambiar la contraseña si se va a quedar
+  activa.
 
-### Probar el panel con la cuenta editora
+- [ ] **Confirmar las carpetas reales de Cloudinary**
+  Los 119 assets están en `dev/cer-molina-segura/cats` y `posts`, con `asset_folder` correcto. Falta
+  abrir el Media Library y confirmar que se ven dentro de las carpetas, y subir una foto nueva desde
+  el editor para ver que cae en `cats`, `posts` o `team` y no en la raíz.
 
-Se ha creado `editora@example.com` con rol editora y el documento `users/{uid}` activo. La
-contraseña se asigna desde Firebase Console > Authentication. Falta entrar con esa cuenta y
-comprobar: no ve Usuarios, no puede publicar, no puede archivar, puede guardar cambios de
-contenido y recibe 403 si intenta abrir `/admin/usuarios` a mano.
-
-### Validar las carpetas reales de Cloudinary en el panel
-
-Los 119 assets están migrados a `dev/cer-molina-segura/cats` y `posts`, con `asset_folder` correcto.
-Falta abrir el Media Library y confirmar que se ven dentro de las carpetas, y subir una foto nueva
-desde el editor para ver que cae en `cats`, `posts` o `team` y no en la raíz.
-
-### Fusionar la rama y cerrar la entrega
-
-La rama `feat/backoffice-0.2.0` está probada pero no fusionada. Falta el merge directo a `develop`
-(sin PR, como el prototipo), cambiar la contraseña del administrador, borrar
-`.secrets/first-admin.password` y confirmar que GitHub Pages y Docker siguen publicando solo `dist/`.
+- [ ] **Fusionar la rama y cerrar la entrega**
+  Hacer el merge directo de `feat/backoffice-0.2.0` a `develop`, cambiar la contraseña del
+  administrador, borrar `.secrets/first-admin.password` y confirmar que GitHub Pages y Docker siguen
+  publicando solo `dist/`.
 
 ## 0.2.0 · Deudas conocidas que no bloquean la entrega
 
-### El equipo público sigue mostrando tres nombres inventados
+- [ ] **Sustituir los tres nombres inventados del equipo público**
+  `src/components/sobre-nosotros/Equipo.astro` mantiene María López, Juan Pérez y Ana Belén. Es una
+  deuda de 0.1.0 y no se toca en 0.2.0. La sustitución por los diez roles reales y las personas que
+  CER confirme es 0.3.0.
 
-`src/components/sobre-nosotros/Equipo.astro` mantiene María López, Juan Pérez y Ana Belén. Es una
-deuda heredada de 0.1.0. No se toca en 0.2.0 porque la web pública no cambia. La sustitución por
-los roles reales y las personas que CER confirme es 0.3.0.
+- [ ] **Enviar las invitaciones por correo**
+  Hoy el enlace de restablecimiento se muestra una vez y se copia a mano. No hay proveedor de correo
+  transaccional. Si el volumen crece, habrá que integrar uno con plantilla en español.
 
-### Las invitaciones no envían correo
+- [ ] **Paginar y filtrar en Firestore**
+  Los listados cargan la colección completa y filtran en memoria. Con 118 fichas va sobrado; con
+  miles de documentos habrá que paginar en Firestore y crear los índices necesarios.
 
-El enlace de restablecimiento se muestra una vez en pantalla y se copia a mano. No hay proveedor de
-correo transaccional. Para un volumen pequeño es suficiente; si crece, habrá que integrar uno.
+- [ ] **Persistir el rate limit del login**
+  El límite de intentos es un `Map` del proceso. Se reinicia con el servidor y no se comparte entre
+  instancias. En producción hará falta un almacén externo o un servicio de protección.
 
-### Los listados leen colecciones completas en memoria
+- [ ] **Limpiar assets huérfanos de Cloudinary**
+  Archivar no borra la imagen, que es intencionado. No hay un proceso automático que detecte assets
+  sin documento asociado. Hoy la limpieza es manual.
 
-Gatos, noticias, equipo y recursos se cargan enteros y se filtran en el servidor. Con 118 fichas va
-sobrado. Si el contenido crece a miles de documentos, habrá que paginar y filtrar en Firestore, con
-los índices correspondientes.
+- [ ] **Reemplazar la portada compartida de las noticias**
+  Las cuatro entradas del blog usan la misma imagen de muestra. El seed la sube una vez. Cuando CER
+  facilite portadas propias, hay que cambiarlas desde el editor.
 
-### El límite de intentos del login vive en memoria
+- [ ] **Recibir y activar los enlaces de Recursos**
+  Los siete documentos están pendientes y desactivados a propósito. Falta que CER entregue las URLs,
+  activarlas y comprobar que abren.
 
-El rate limit de `/api/auth/login` es un `Map` del proceso. Se reinicia con el servidor y no se
-comparte entre instancias. En local es suficiente; para producción hace falta un almacén externo o
-un servicio de protección.
-
-### Archivar no borra los assets de Cloudinary
-
-Archivar una ficha o una noticia conserva la imagen. Es intencionado para no perder material, pero
-no hay una limpieza automática de huérfanos. Hoy se hace a mano cuando toca.
-
-### Las cuatro noticias comparten la misma portada
-
-El blog real usa la misma imagen de muestra en las cuatro entradas. El seed la sube una sola vez y
-la comparte. Cuando CER facilite portadas propias, hay que reemplazarlas desde el editor.
-
-### Los recursos sembrados no tienen URL real
-
-Los siete documentos están pendientes y desactivados a propósito. Hay que recibir los enlaces de
-CER, activarlos y comprobar que abren.
-
-### El slug duplicado de Noa se resolvió como noa-adoptada
-
-Hay dos gatos llamados Noa, uno en adopción y otro adoptado. El segundo usa el slug
-`noa-adoptada` para que la URL futura sea única. Conviene confirmar con CER que el nombre visible
-de ambos es correcto.
-
-### El build local del admin inyecta .env en dist-server
-
-Para probar el admin con `pnpm preview` hay que compilar con `.env` presente. En CI se compila sin
-credenciales porque solo se valida la web pública. En 0.3.0, con Vercel, las variables irán por
-runtime y esto dejará de aplicar.
+- [ ] **Confirmar el nombre visible de las dos Noa**
+  Una está en adopción y otra adoptada. La segunda usa el slug `noa-adoptada`. Conviene confirmar
+  que el nombre visible de ambas es correcto antes de publicar la ficha pública.
 
 ## 0.3.0 · Rediseño y web pública
 
-### Rediseñar la web pública con la dirección B · Casa de acogida
+- [ ] **Rediseñar la web pública con la dirección B · Casa de acogida**
+  Aplicar el lenguaje visual aprobado a portada, adopciones, colonias, voluntariado, socios,
+  donaciones, recursos, noticias, contacto y 404. Mantener el contenido y el subpath
+  `/cer-molina-ser`.
 
-Aplicar el lenguaje visual aprobado en los prototipos a todas las páginas públicas: portada,
-adopciones, colonias, voluntariado, socios, donaciones, recursos, noticias, contacto y 404. Hoy la
-web sigue con el diseño anterior. Hay que mantener el contenido y no romper el subpath
-`/cer-molina-ser`.
+- [ ] **Crear la ficha pública de gato**
+  Ruta `/adopciones/gatos/[slug]` con foto principal 4:5, galería, estado, sexo, edad, carácter y
+  aviso de caso especial. Debe generar metadatos sociales y respetar el slug estable.
 
-### Crear la ficha pública de gato
+- [ ] **Conectar galería, blog, equipo y recursos a Firestore**
+  Sustituir la lectura de `src/assets/fichas_gatos` y `src/content/blog` por datos de Firestore en
+  el build estático. Definir qué se publica, el orden y qué pasa con lo archivado.
 
-Ruta `/adopciones/gatos/[slug]` alimentada por Firestore, con foto principal 4:5, galería, estado,
-sexo, edad, carácter y aviso de caso especial. Debe generar metadatos sociales y respetar el slug
-estable. Hoy solo existe la vista previa dentro del admin.
+- [ ] **Mostrar el equipo real en la web**
+  Leer los diez roles de `team`, con nombre y foto cuando existan. Si faltan, mostrar «Pendiente de
+  CER» como en el admin.
 
-### Conectar la galería, el blog, el equipo y los recursos a Firestore
+- [ ] **Implementar caché con tags y revalidación**
+  Definir la estrategia de caché pública e invalidar al publicar o archivar. Decidir entre
+  revalidación por tags, ISR o rebuild programado.
 
-Sustituir la lectura de `src/assets/fichas_gatos` y `src/content/blog` por datos de Firestore en el
-build estático. Los recursos y el equipo pasan a leerse de sus colecciones. Hay que definir qué se
-publica, cómo se ordena y qué pasa con el contenido archivado.
+- [ ] **Fijar slugs, redirecciones y compatibilidad**
+  Definir la política de slugs para gatos, noticias y equipo, y redirecciones desde las URLs
+  antiguas del blog y la galería sin romper enlaces existentes.
 
-### Sustituir los tres nombres inventados del equipo
+- [ ] **Completar SEO, sitemap y Open Graph**
+  Canonical, títulos y descripciones por página, imagen social, sitemap y robots. Revisar que el
+  subpath de GitHub Pages no duplique URLs.
 
-Reemplazar el array de `Equipo.astro` por los diez roles reales y las personas que CER confirme, con
-foto y bio. Si falta algún dato, la tarjeta debe mostrar «Pendiente de CER» como en el admin.
+- [ ] **Medir y presupuestar el rendimiento de imágenes**
+  Medir LCP y peso de las páginas con fotos de Cloudinary, fijar anchos y formatos, y vigilar el
+  consumo de créditos del plan free.
 
-### Implementar caché con tags y revalidación
+## 0.3.0 · Backoffice, seguridad y operación
 
-Definir la estrategia de caché del sitio público y invalidar al publicar o archivar contenido. Hoy
-no hay caché gestionada ni Deploy Hooks. Hay que decidir si se usa revalidación por tags, ISR o un
-rebuild programado.
+- [ ] **Elegir el hosting definitivo del admin**
+  Decidir Vercel u otra alternativa con `@astrojs/vercel`, separar el proyecto público del admin y
+  definir variables de producción. GitHub Pages no ejecuta el admin.
 
-### Resolver slugs, redirecciones y compatibilidad de URLs
+- [ ] **Separar Cloudinary de producción**
+  Ampliar la validación de `CLOUDINARY_FOLDER_PREFIX` para `prod/cer-molina-segura`, decidir cuenta y
+  revisar límites. Nunca reutilizar `dev/` en producción.
 
-Fijar la política de slugs para gatos, noticias y equipo. Definir redirecciones desde las URLs
-antiguas del blog y de la galería, y comprobar que ningún enlace existente se rompe.
+- [ ] **Integrar correo transaccional**
+  Enviar invitaciones y restablecimientos con plantilla en español y caducidad controlada, dejando
+  el copiado manual como respaldo.
 
-### Completar SEO, sitemap y Open Graph
+- [ ] **Endurecer login y sesión en producción**
+  HTTPS obligatorio, cookies `Secure` y `__Host-`, rate limit persistente, protección contra fuerza
+  bruta, registro de intentos y restricción de la Web API Key.
 
-Canonical, títulos y descripciones por página, Open Graph con portada, sitemap y robots. Revisar que
-el subpath de GitHub Pages no duplique URLs.
+- [ ] **Añadir cabeceras de seguridad y CSP**
+  Content-Security-Policy compatible con Cloudinary, HSTS, `X-Content-Type-Options` y política de
+  referrer. Revisar el impacto en el editor y en las imágenes.
 
-### Revisar rendimiento y presupuesto de imágenes
+- [ ] **Validar las URLs de Cloudinary en el servidor**
+  Restringir `imageRef.url` a `https://res.cloudinary.com/<cloud>/` para que un documento manipulado
+  no pueda apuntar a un origen externo.
 
-Medir LCP y peso de las páginas públicas con las fotos de Cloudinary, definir anchos y formatos,
-y comprobar el consumo de créditos del plan free.
+- [ ] **Añadir observabilidad y gestión de errores**
+  Errores de acciones y del servidor con contexto, sin datos personales. Alertas de fallos de login,
+  subidas rechazadas y errores de Firestore.
 
-## 0.3.0 · Backoffice y operación
+- [ ] **Definir y probar backups de producción**
+  Frecuencia, retención y destino. Probar una restauración completa en staging antes de confiar en
+  el proceso.
 
-### Elegir el hosting definitivo del admin
+- [ ] **Ampliar tests con integración y E2E**
+  Los 34 tests actuales son puros. Faltan acciones con Firestore, sesión y subida, más un E2E mínimo
+  de login y CRUD.
 
-Decidir Vercel u otra alternativa para el backoffice con `@astrojs/vercel`, separar el proyecto
-público del admin y definir variables de entorno de producción. GitHub Pages no puede ejecutar el
-admin; hoy solo funciona en local.
+- [ ] **Revisar accesibilidad con lector de pantalla**
+  El contraste y el foco están medidos, pero no se ha probado con NVDA o VoiceOver ni con usuarios.
+  Falta una pasada por las pantallas principales.
 
-### Separar Cloudinary de producción
+## 1.0.0 · Primera versión estable
 
-Ampliar la validación de `CLOUDINARY_FOLDER_PREFIX` para admitir `prod/cer-molina-segura`, decidir
-si se usa la misma cuenta o una distinta y revisar límites y transformaciones. Nunca reutilizar la
-raíz `dev/` en producción.
+- [ ] **Cerrar dominio, correo y textos legales**
+  Dominio propio, correo de la asociación, aviso legal, privacidad y cookies. El pie enlaza a
+  `/privacidad`, que todavía no existe.
 
-### Integrar correo transaccional para invitaciones
-
-Sustituir el enlace copiado a mano por un envío automático, con plantilla en español y caducidad
-controlada. Mantener la posibilidad de copiar el enlace como respaldo.
-
-### Paginar y optimizar las consultas de Firestore
-
-Introducir paginación real, filtros en servidor e índices para los listados. Revisar contadores y
-evitar lecturas completas de colecciones.
-
-### Endurecer el login en producción
-
-Rate limit persistente, protección contra fuerza bruta, registro de intentos y alertas. Revisar la
-restricción de la Web API Key y el dominio de las cookies.
-
-### Añadir observabilidad y gestión de errores
-
-Errores del servidor y de las acciones con contexto, sin filtrar datos personales. Alertas de fallos
-de login, subidas rechazadas y errores de Firestore.
-
-### Probar backups y restauración de producción
-
-Definir frecuencia, retención y destino de las copias. Probar una restauración completa en un
-proyecto de staging antes de confiar en el proceso.
-
-### Ampliar tests y añadir integración o E2E
-
-Los 34 tests actuales son puros. Faltan pruebas de las acciones con Firestore, de la sesión y del
-flujo de subida, además de un E2E mínimo de login y CRUD.
-
-### Revisar accesibilidad con lector de pantalla
-
-El contraste y el foco están medidos, pero no se ha probado con lector de pantalla real ni con
-usuarios. Falta una pasada con NVDA o VoiceOver en las pantallas principales.
-
-## Futuro 1.0.0 · Primera versión estable
-
-### Cerrar dominio, correo y textos legales
-
-Dominio propio, correo de la asociación, aviso legal, privacidad y cookies. Hoy el pie enlaza a
-`/privacidad`, que no existe como página.
-
-### Revisar contenido y fotos con CER
-
-Confirmar nombres, edades, estados y fotos de las 118 fichas, los diez roles y los siete documentos
-antes de considerar la web como fuente oficial.
+- [ ] **Revisar contenido y fotos con CER**
+  Confirmar nombres, edades, estados y fotos de las 118 fichas, los diez roles y los siete documentos
+  antes de considerar la web como fuente oficial.
