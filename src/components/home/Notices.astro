@@ -1,86 +1,108 @@
 ---
-import { Calendar, ArrowRight } from "@lucide/astro";
+import Container from "@components/ui/Container.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
+import Badge from "@components/ui/Badge.astro";
+import EmptyState from "@components/ui/EmptyState.astro";
+import { ArrowRight } from "@lucide/astro";
 import { getPosts } from "@lib/public/load";
-import { cloudinaryImage } from "@lib/public/images";
+import { formatPostDate } from "@lib/public/select";
+import { cloudinaryImage, cloudinarySrcSet } from "@lib/public/images";
 import { getPath } from "@utils/paths";
 
 const posts = getPosts().slice(0, 3);
 ---
 
-<section class="py-16 bg-cream flex justify-center border-t border-cream-dark">
-  <div class="w-full xl:max-w-7xl px-6">
-    <div
-      class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4"
-    >
-      <div>
-        <h2 class="text-3xl md:text-4xl font-bold text-maroon-900 italic font-serif">
-          Actualidad felina y campañas
-        </h2>
-        <p class="text-lg text-neutral mt-2 font-sans">
-          Descubre cómo estamos mejorando la vida de nuestros gatos.
-        </p>
-      </div>
-      <a
+<section
+  class="border-t border-line py-16 lg:py-26"
+  aria-labelledby="noticias-title"
+>
+  <Container>
+    <div data-reveal>
+      <SectionHead
+        id="noticias-title"
+        eyebrow="Actualidad"
+        title="Lo último de la casa."
+        text="Campañas, adopciones y avisos de la asociación. Todo lo que pasa en CER, contado desde dentro."
         href={getPath("/noticias")}
-        class="text-maroon-500 font-bold hover:underline flex items-center gap-2 text-lg group font-sans"
-      >
-        Ver todo el blog
-        <ArrowRight
-          size={20}
-          class="group-hover:translate-x-1 transition-transform"
-        />
-      </a>
+        linkLabel="Todas las noticias"
+      />
     </div>
+
     {
       posts.length === 0 ? (
-        <p class="text-neutral font-sans">Todavía no hay noticias publicadas.</p>
+        <EmptyState
+          class="mt-8"
+          title="Todavía no hay noticias publicadas"
+          text="Cuando CER publique una noticia aparecerá aquí, con su foto y su fecha."
+          href="/noticias"
+          linkLabel="Ir a noticias"
+        />
       ) : (
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {posts.map((post) => (
-            <article class="bg-white rounded-xl overflow-hidden shadow-sm border border-cream-dark hover:shadow-xl hover:shadow-maroon-500/5 transition-all group flex flex-col">
-              <div class="aspect-video overflow-hidden bg-cream-dark">
-                {post.cover ? (
-                  <img
-                    src={cloudinaryImage(post.cover.url, 720, 405)}
-                    alt={post.coverAlt || post.title}
-                    width="720"
-                    height="405"
-                    loading="lazy"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                ) : null}
-              </div>
-              <div class="p-8 flex flex-col flex-1">
-                <div class="flex items-center gap-3 mb-4">
-                  <span class="bg-maroon-100 text-maroon-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider font-sans">
-                    {post.tag}
-                  </span>
-                  <div class="flex items-center text-neutral-light text-sm font-sans">
-                    <Calendar size={14} class="mr-1" />
-                    {post.date}
+        <div class="mt-7 grid grid-cols-1 gap-6 md:mt-8.5 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post, index) => {
+            const href = getPath(`/noticias/${post.slug}`);
+            const src = post.cover
+              ? cloudinaryImage(post.cover.url, 720, 480)
+              : null;
+            const srcset = post.cover
+              ? cloudinarySrcSet(post.cover.url, [360, 540, 720, 900], 3 / 2)
+              : undefined;
+
+            return (
+              <article
+                class="group overflow-hidden rounded-card-sm border border-line bg-paper shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card"
+                data-reveal
+                style={`--delay:${index * 70}ms`}
+              >
+                <a href={href} class="flex h-full flex-col">
+                  <div class="relative aspect-3/2 overflow-hidden bg-soft">
+                    {src ? (
+                      <img
+                        src={src}
+                        srcset={srcset}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 46vw, 92vw"
+                        alt={post.coverAlt || post.title}
+                        width="720"
+                        height="480"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-cover transition-transform duration-500 ease-domestic group-hover:scale-[1.04]"
+                      />
+                    ) : (
+                      <div class="grid h-full place-items-center text-sm font-semibold text-muted">
+                        Sin portada
+                      </div>
+                    )}
+                    <span class="absolute bottom-3 left-3">
+                      <Badge tone="gold">{post.tag}</Badge>
+                    </span>
                   </div>
-                </div>
-                <h2 class="text-2xl font-bold text-maroon-900 mb-4 leading-tight group-hover:text-maroon-500 transition-colors font-serif">
-                  {post.title}
-                </h2>
-                <p class="text-neutral mb-8 line-clamp-3 italic font-sans">
-                  {post.excerpt}
-                </p>
-                <a
-                  href={getPath(`/noticias/${post.slug}`)}
-                  class="mt-auto flex items-center gap-2 text-maroon-500 font-black uppercase text-xs tracking-[0.2em] hover:gap-4 transition-all font-sans"
-                >
-                  Leer noticia completa
-                  <ArrowRight
-                    size={16}
-                    class="group-hover:translate-x-1 transition-transform"
-                  />
+
+                  <div class="flex flex-1 flex-col px-[18px] pb-[18px] pt-4">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
+                      <time datetime={post.date}>
+                        {formatPostDate(post.date)}
+                      </time>
+                    </p>
+                    <h3 class="mt-2.5 text-[clamp(1.15rem,1.8vw,1.35rem)] font-extrabold leading-[1.22] tracking-[-0.025em] text-deep transition-colors group-hover:text-maroon-500">
+                      {post.title}
+                    </h3>
+                    {post.excerpt && (
+                      <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
+                        {post.excerpt}
+                      </p>
+                    )}
+                    <span class="mt-auto flex items-center gap-1.5 pt-4 text-[10.5px] font-bold uppercase tracking-[0.08em] text-maroon-500">
+                      Leer noticia
+                      <ArrowRight size={13} aria-hidden="true" />
+                    </span>
+                  </div>
                 </a>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )
     }
-  </div>
+  </Container>
 </section>

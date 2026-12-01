@@ -1,0 +1,82 @@
+---
+import Container from "@components/ui/Container.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import Button from "@components/ui/Button.astro";
+import { getPath } from "@utils/paths";
+
+const steps = [
+  {
+    number: "01",
+    title: "Formulario inicial",
+    text: "Rellenas una solicitud para contar cómo es tu casa, tu día a día y qué gato te ha llamado la atención.",
+  },
+  {
+    number: "02",
+    title: "Entrevista y visita",
+    text: "CER charla contigo y, si es posible, hace una visita de pre-adopción para asegurar la seguridad felina.",
+  },
+  {
+    number: "03",
+    title: "Contrato y entrega",
+    text: "Se firma el compromiso de adopción. El gato llega a casa con contrato, microchip y compromiso de esterilización.",
+  },
+];
+---
+
+<section
+  class="border-y border-line bg-paper py-16 lg:py-22"
+  aria-labelledby="proceso-title"
+>
+  <Container>
+    <div
+      class="grid gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:items-start lg:gap-20"
+    >
+      <div data-reveal>
+        <Eyebrow class="mb-3.5 flex items-center gap-2.5 before:h-0.5 before:w-5 before:flex-none before:bg-gold before:content-['']">
+          El camino a casa
+        </Eyebrow>
+        <h2
+          id="proceso-title"
+          class="max-w-[13ch] text-[clamp(1.9rem,3.9vw,3rem)]"
+        >
+          Tres pasos y una puerta.
+        </h2>
+        <p class="mt-4 max-w-[44ch] leading-relaxed text-muted">
+          CER no deja un gato en cualquier sitio. Primero os conoce, después
+          firma el compromiso y entrega al gato con contrato, microchip y
+          compromiso de esterilización.
+        </p>
+        <Button href={getPath("/adopciones")} class="mt-5.5">
+          Cómo adoptar
+        </Button>
+      </div>
+
+      <ol class="m-0 list-none p-0">
+        {
+          steps.map((step, index) => (
+            <li
+              class="grid grid-cols-[46px_minmax(0,1fr)] gap-4 border-t border-line py-[22px] last:border-b lg:grid-cols-[54px_minmax(0,1fr)] lg:gap-[22px] lg:py-7"
+              data-reveal
+              style={`--delay:${index * 70}ms`}
+            >
+              <span
+                class="grid h-[46px] w-[46px] place-items-center rounded-full bg-gold-light text-xs font-extrabold tracking-[0.02em] text-deep lg:h-[54px] lg:w-[54px]"
+                aria-hidden="true"
+              >
+                {step.number}
+              </span>
+              <div>
+                <h3 class="text-[clamp(1.15rem,1.8vw,1.4rem)] font-extrabold tracking-[-0.025em] text-deep">
+                  {step.title}
+                </h3>
+                <p class="mt-1.5 max-w-[42ch] text-[15.5px] leading-relaxed text-muted lg:text-base">
+                  {step.text}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,52 @@
+---
+import Container from "@components/ui/Container.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
+import Rail from "@components/ui/Rail.astro";
+import CatCard from "@components/ui/CatCard.astro";
+import EmptyState from "@components/ui/EmptyState.astro";
+import { getCats } from "@lib/public/load";
+import { catsByStatus } from "@lib/public/select";
+import { getPath } from "@utils/paths";
+
+const available = catsByStatus(getCats(), "available");
+const total = available.length;
+---
+
+<section class="py-16 lg:py-26" aria-labelledby="gatos-title">
+  <Container>
+    <div data-reveal>
+      <SectionHead
+        id="gatos-title"
+        eyebrow="Los que esperan"
+        title={`${total} gatos. ${total} maneras de entrar en casa.`}
+        text="Cada uno tiene su edad, su carácter y su ritmo. Toca una foto para leer su ficha entera."
+        href={getPath("/adopciones/gatos")}
+        linkLabel={`Ver los ${total}`}
+      />
+    </div>
+
+    {
+      total === 0 ? (
+        <EmptyState
+          class="mt-8"
+          title="Ahora mismo no hay gatos en adopción"
+          text="Las fichas se publican desde el backoffice. Vuelve pronto o escríbenos para preguntar por la próxima camada."
+          href="/adopciones"
+          linkLabel="Cómo adoptar"
+        />
+      ) : (
+        <div class="mt-7 md:mt-9" data-reveal style="--delay:60ms">
+          <Rail label="Gatos en adopción, lista desplazable">
+            {available.map((cat) => (
+              <CatCard
+                cat={cat}
+                class="w-[min(79vw,318px)]"
+                sizes="(min-width: 1024px) 318px, 79vw"
+              />
+            ))}
+          </Rail>
+        </div>
+      )
+    }
+  </Container>
+</section>
