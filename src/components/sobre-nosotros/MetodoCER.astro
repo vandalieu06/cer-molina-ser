@@ -1,72 +1,77 @@
 ---
-import { Picture } from "astro:assets";
-import bgCER from "@assets/bg-cer.webp";
+import { Image } from "astro:assets";
+import Container from "@components/ui/Container.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import imgMetodo from "@assets/bg-cer.webp";
+
+const pasos = [
+  {
+    letter: "C",
+    title: "C · Captura",
+    text: "Trampas selectivas que no causan estrés ni dolor.",
+  },
+  {
+    letter: "E",
+    title: "E · Esterilización",
+    text: "Control veterinario y marcado de oreja identificativo.",
+  },
+  {
+    letter: "R",
+    title: "R · Retorno",
+    text: "Vuelta a su colonia de origen con alimentación controlada.",
+  },
+];
 ---
 
-<section
-  class="relative isolate py-24 flex justify-center text-white overflow-hidden"
->
-  <Picture
-    src={bgCER}
-    formats={["avif", "webp"]}
-    fallbackFormat="webp"
-    widths={[768, 1280, 1920]}
-    sizes="100vw"
-    alt=""
-    loading="lazy"
-    decoding="async"
-    class="absolute inset-0 -z-20 h-full w-full object-cover"
-  />
-  <div
-    class="absolute inset-0 -z-10 bg-linear-to-r from-[#4f0000]/95 to-[#4f0000]/70"
-  >
-  </div>
+<section class="py-16 md:py-24" aria-labelledby="metodo-title">
+  <Container>
+    <div class="grid items-center gap-8 md:grid-cols-2 md:gap-14">
+      <figure class="relative overflow-hidden rounded-card border border-line/80 bg-soft shadow-soft">
+        <Image
+          src={imgMetodo}
+          alt=""
+          width={960}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 768px) 46vw, 92vw"
+          loading="lazy"
+          decoding="async"
+          class="aspect-4/3 w-full object-cover md:aspect-5/4"
+        />
+        <figcaption class="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-full bg-gold px-3 py-2 text-[9px] font-bold uppercase tracking-[0.1em] text-deep">
+          Captura · Esterilización · Retorno
+        </figcaption>
+      </figure>
 
-  <div class="relative z-10 w-full xl:max-w-7xl px-6">
-    <div class="max-w-3xl">
-      <span class="text-gold font-bold tracking-widest uppercase text-sm font-sans">
-        Gestión Ética
-      </span>
-      <h2
-        class="text-4xl md:text-6xl font-bold tracking-tight italic mt-4 mb-8 font-serif"
-      >
-        ¿Por qué el Método CER?
-      </h2>
-      <p class="text-xl text-cream-dark mb-10 leading-relaxed font-sans">
-        El método <strong>Captura, Esterilización y Retorno</strong> es la única herramienta
-        eficaz para controlar la población felina garantizando su bienestar.
-      </p>
+      <div>
+        <Eyebrow>Gestión ética</Eyebrow>
+        <h2 id="metodo-title" class="mt-3 max-w-[16ch] text-3xl font-extrabold tracking-tight text-deep md:text-4xl">
+          ¿Por qué el Método CER?
+        </h2>
+        <p class="mt-3 max-w-[50ch] text-base leading-relaxed text-muted">
+          El método Captura, Esterilización y Retorno es la herramienta para
+          controlar la población felina garantizando su bienestar.
+        </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div
-          class="bg-maroon-900/50 backdrop-blur-sm p-6 rounded-lg border border-maroon-700/30"
-        >
-          <span class="text-4xl font-black text-gold">C</span>
-          <h4 class="font-bold mt-2 font-serif">Captura</h4>
-          <p class="text-sm text-cream-dark/80 mt-1 font-sans">
-            Trampas selectivas que no causan estrés ni dolor.
-          </p>
-        </div>
-        <div
-          class="bg-maroon-900/50 backdrop-blur-sm p-6 rounded-lg border border-maroon-700/30"
-        >
-          <span class="text-4xl font-black text-gold">E</span>
-          <h4 class="font-bold mt-2 font-serif">Esterilización</h4>
-          <p class="text-sm text-cream-dark/80 mt-1 font-sans">
-            Control veterinario y marcado de oreja identificativo.
-          </p>
-        </div>
-        <div
-          class="bg-maroon-900/50 backdrop-blur-sm p-6 rounded-lg border border-maroon-700/30"
-        >
-          <span class="text-4xl font-black text-gold">R</span>
-          <h4 class="font-bold mt-2 font-serif">Retorno</h4>
-          <p class="text-sm text-cream-dark/80 mt-1 font-sans">
-            Vuelta a su colonia de origen con alimentación controlada.
-          </p>
-        </div>
+        <ol class="mt-6">
+          {
+            pasos.map((paso) => (
+              <li class="grid grid-cols-[46px_minmax(0,1fr)] gap-4 border-t border-line py-4 last:border-b">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-maroon-500 text-lg font-black text-cream">
+                  {paso.letter}
+                </span>
+                <div>
+                  <h3 class="text-lg font-bold tracking-tight text-deep">
+                    {paso.title}
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">
+                    {paso.text}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </div>
-  </div>
+  </Container>
 </section>
-

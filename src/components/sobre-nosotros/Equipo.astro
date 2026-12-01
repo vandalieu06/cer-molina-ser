@@ -1,61 +1,86 @@
 ---
 import { UserRound } from "@lucide/astro";
+import Container from "@components/ui/Container.astro";
+import EmptyState from "@components/ui/EmptyState.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
 import { getTeam } from "@lib/public/load";
 import { teamDisplayName } from "@lib/public/select";
-import { cloudinaryImage } from "@lib/public/images";
+import { cloudinaryImage, cloudinarySrcSet } from "@lib/public/images";
 
 const equipo = getTeam();
 ---
 
-<section class="py-20 bg-cream flex justify-center">
-  <div class="w-full xl:max-w-7xl px-6 text-center">
-    <h2 class="text-4xl font-bold text-maroon-900 tracking-tight italic mb-2 font-serif">
-      El equipo
-    </h2>
-    <p class="text-neutral mb-16 text-lg font-sans">
-      Las caras detrás del proyecto CER Molina Segura
-    </p>
+<section class="py-16 md:py-24" aria-labelledby="equipo-title">
+  <Container>
+    <SectionHead
+      eyebrow="Las personas"
+      title="El equipo."
+      text="Las personas que CER Molina Segura ha publicado. El resto de áreas se irá incorporando desde la asociación."
+      id="equipo-title"
+    />
 
-    {
-      equipo.length === 0 ? (
-        <p class="text-neutral font-sans">Equipo pendiente de CER.</p>
-      ) : (
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
-          {equipo.map((member) => (
-            <div class="group">
-              <div class="relative mb-6 inline-block">
-                <div class="absolute inset-0 bg-maroon-600 rounded-full translate-x-2 translate-y-2 -z-10 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform" />
-                {member.photo ? (
-                  <img
-                    src={cloudinaryImage(member.photo.url, 384, 384)}
-                    alt={member.alt || `Retrato de ${teamDisplayName(member)}`}
-                    width="192"
-                    height="192"
-                    loading="lazy"
-                    class="w-48 h-48 rounded-full object-cover border-4 border-white shadow-lg"
-                  />
-                ) : (
-                  <div class="w-48 h-48 rounded-full bg-cream-dark border-4 border-white shadow-lg flex flex-col items-center justify-center text-neutral">
-                    <UserRound size={44} aria-hidden="true" />
-                    <span class="text-xs font-sans mt-2">Foto pendiente</span>
+    <div class="mt-8 md:mt-10">
+      {
+        equipo.length === 0 ? (
+          <EmptyState
+            title="Equipo pendiente de CER"
+            text="La asociación todavía no ha publicado las fichas de su equipo. Cuando lo haga, aparecerán aquí con su nombre, su área y su foto."
+            href="/contacto"
+            linkLabel="Escribir a CER"
+          />
+        ) : (
+          <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {equipo.map((member) => {
+              const name = teamDisplayName(member);
+              const photo = member.photo;
+              return (
+                <li class="rounded-card border border-line bg-paper p-3 transition-colors hover:border-line-strong sm:p-4">
+                  <div class="relative aspect-square overflow-hidden rounded-card-sm bg-soft">
+                    {photo ? (
+                      <img
+                        src={cloudinaryImage(photo.url, 520, 520)}
+                        srcset={cloudinarySrcSet(photo.url, [320, 520, 680], 1)}
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 44vw, 88vw"
+                        alt={member.alt || `Retrato de ${name}`}
+                        width="520"
+                        height="520"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div class="flex h-full w-full flex-col items-center justify-center gap-2 text-line-strong">
+                        <UserRound size={48} stroke-width={1.3} aria-hidden="true" />
+                        <span class="text-[11px] font-semibold text-muted">
+                          Foto pendiente
+                        </span>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-              <h3 class="text-2xl font-bold text-maroon-900 font-serif">
-                {teamDisplayName(member)}
-              </h3>
-              <p class="text-maroon-500 font-semibold uppercase text-sm tracking-widest mt-1 font-sans">
-                {member.role}
-              </p>
-              {member.bio && (
-                <p class="text-neutral font-sans mt-3 max-w-sm mx-auto">
-                  {member.bio}
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-      )
-    }
-  </div>
+                  <div class="px-1 pb-1 pt-3">
+                    <h3 class="text-base font-extrabold leading-snug text-deep">
+                      {name}
+                    </h3>
+                    <p class="mt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-maroon-500">
+                      {member.role}
+                    </p>
+                    {member.bio && (
+                      <p class="mt-2 text-[13px] leading-relaxed text-muted">
+                        {member.bio}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )
+      }
+    </div>
+
+    <p class="mt-5 text-[12px] leading-relaxed text-muted">
+      Si formas parte del equipo y quieres aparecer, escribe a la asociación.
+      Publicamos solo los nombres y las fotos que CER confirma.
+    </p>
+  </Container>
 </section>

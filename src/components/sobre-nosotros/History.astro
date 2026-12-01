@@ -1,50 +1,70 @@
 ---
-import { Image } from "astro:assets";
-import imgHistoria from "@assets/web/sobre-nosotros-history.webp";
+import Container from "@components/ui/Container.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
 ---
 
-<section class="py-20 bg-cream flex justify-center">
-  <div
-    class="w-full xl:max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
-  >
-    <div>
-      <span
-        class="text-gold font-semibold tracking-widest uppercase text-sm font-sans"
-      >
-        Desde 2015
-      </span>
-      <h2
-        class="text-4xl md:text-5xl font-bold text-maroon-900 tracking-tight italic mt-2 mb-6 font-serif"
-      >
-        Nuestra Historia
-      </h2>
-      <div class="space-y-4 text-neutral text-lg leading-relaxed font-sans">
-        <p>
-          CER Molina Segura nació de la necesidad urgente de dar voz a quienes
-          no la tienen en nuestras calles. Lo que comenzó como un pequeño grupo
-          de voluntarios, hoy es una organización referente en la gestión ética
-          felina.
+<section class="py-16 md:py-24" aria-labelledby="historia-title">
+  <Container>
+    <div class="grid gap-8 md:grid-cols-[1.18fr_0.82fr] md:gap-14 lg:gap-20">
+      <div>
+        <Eyebrow>Desde 2015</Eyebrow>
+        <h2 id="historia-title" class="mt-3 max-w-[19ch] text-3xl font-extrabold tracking-tight text-deep md:text-4xl">
+          Nació para dar voz a quienes no la tienen.
+        </h2>
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-muted">
+          <p>
+            CER Molina Segura nació de la necesidad de dar voz a quienes no la
+            tienen en nuestras calles. Lo que comenzó como un pequeño grupo de
+            voluntarios hoy es una organización dedicada a la gestión ética
+            felina.
+          </p>
+          <p>
+            Nuestra trayectoria está marcada por la resiliencia y el amor
+            incondicional, trabajando día a día para que Molina de Segura sea un
+            lugar de convivencia entre ciudadanos y colonias felinas.
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-card border border-line bg-paper p-6 shadow-soft sm:p-7">
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-maroon-500">
+          La línea del tiempo
         </p>
-        <p>
-          Nuestra trayectoria está marcada por la resiliencia y el amor
-          incondicional, trabajando día a día para que Molina de Segura sea un
-          lugar ejemplo de convivencia entre ciudadanos y colonias felinas.
+        <ol class="mt-5">
+          <li class="relative ml-1.5 border-l-2 border-line-strong pb-6 pl-6">
+            <span class="absolute -left-[7px] top-1 h-3 w-3 rounded-full border-2 border-paper bg-gold" aria-hidden="true"></span>
+            <span class="block text-2xl font-black leading-none tracking-tight text-maroon-500">
+              2015
+            </span>
+            <strong class="mt-1.5 block text-sm font-bold text-deep">
+              Empieza el grupo
+            </strong>
+            <p class="mt-1 text-[13px] leading-relaxed text-muted">
+              Un pequeño grupo de voluntarios empieza a atender las colonias del
+              municipio.
+            </p>
+          </li>
+          <li class="relative ml-1.5 border-l-2 border-transparent pl-6">
+            <span class="absolute -left-[7px] top-1 h-3 w-3 rounded-full border-2 border-paper bg-gold" aria-hidden="true"></span>
+            <span class="block text-2xl font-black leading-none tracking-tight text-maroon-500">
+              Hoy
+            </span>
+            <strong class="mt-1.5 block text-sm font-bold text-deep">
+              Asociación y colonias
+            </strong>
+            <p class="mt-1 text-[13px] leading-relaxed text-muted">
+              Una organización dedicada a la gestión ética felina, con gatos en
+              adopción y colonias acompañadas.
+            </p>
+          </li>
+        </ol>
+        <p class="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4 text-[11px] leading-relaxed text-muted">
+          <span class="inline-flex items-center rounded-full border border-gold/55 bg-gold-light px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-deep">
+            Pendiente de CER
+          </span>
+          Los hitos intermedios no están publicados.
         </p>
       </div>
     </div>
-    <div class="relative">
-      <div
-        class="absolute -top-4 -left-4 w-24 h-24 bg-gold-light rounded-full -z-10"
-      >
-      </div>
-      <Image
-        src={imgHistoria}
-        alt="Nuestros inicios"
-        width={1200}
-        widths={[480, 800, 1200]}
-        sizes="(min-width: 1024px) 560px, 90vw"
-        class="rounded-2xl shadow-2xl shadow-maroon-500/5 w-full object-cover aspect-4/3"
-      />
-    </div>
-  </div>
+  </Container>
 </section>

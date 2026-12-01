@@ -1,50 +1,55 @@
 ---
-import { CheckCircle2 } from "@lucide/astro";
+import { Check } from "@lucide/astro";
+import Container from "@components/ui/Container.astro";
+
 const requisitos = [
   "Ser mayor de edad (18 años).",
   "Compromiso mínimo de 4 horas semanales.",
-  "Respeto absoluto por el protocolo CER y bienestar animal.",
+  "Respeto absoluto por el protocolo CER y el bienestar animal.",
   "Capacidad de trabajo en equipo y empatía.",
   "Asistir a la formación inicial para voluntarios.",
 ];
 ---
 
-<section
-  class="py-20 bg-maroon-900 text-white flex justify-center overflow-hidden relative"
->
-  <div
-    class="w-full xl:max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
-  >
-    <div>
-      <h2 class="text-4xl font-bold tracking-tight italic mb-6 font-serif">
-        Requisitos y <span class="text-gold">Compromiso</span>
-      </h2>
-      <p class="text-cream-dark/70 text-lg mb-8 leading-relaxed font-sans">
-        Ser voluntario en CER Molina Segura requiere responsabilidad. No solo
-        trabajamos con animales, sino con una comunidad que confía en nosotros.
-      </p>
-      <ul class="space-y-4">
-        {
-          requisitos.map((req) => (
-            <li class="flex items-center gap-3">
-              <CheckCircle2 class="text-gold shrink-0" size={20} />
-              <span class="text-cream-dark font-sans">{req}</span>
-            </li>
-          ))
-        }
-      </ul>
+<section class="py-16 md:py-24" aria-labelledby="compromiso-title">
+  <Container>
+    <div class="grid gap-8 rounded-card bg-deep p-6 text-cream shadow-card sm:p-9 md:grid-cols-[1.12fr_0.88fr] md:gap-14 lg:p-12">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.17em] text-gold-light">
+          Antes de empezar
+        </p>
+        <h2 id="compromiso-title" class="mt-3 max-w-[14ch] text-3xl font-extrabold tracking-tight text-cream md:text-4xl">
+          Requisitos y compromiso.
+        </h2>
+        <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-cream/80">
+          Ser voluntario en CER Molina Segura requiere responsabilidad. No solo
+          trabajamos con animales, sino con una comunidad que confía en
+          nosotros.
+        </p>
+        <ul class="mt-5">
+          {
+            requisitos.map((requisito) => (
+              <li class="flex items-start gap-3 border-t border-gold/15 py-3 text-[15px] leading-relaxed text-cream/90">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold text-deep">
+                  <Check size={13} stroke-width={3} aria-hidden="true" />
+                </span>
+                {requisito}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <aside class="self-start rounded-card-sm border border-gold/25 bg-cream/5 p-5 sm:p-6">
+        <h3 class="text-lg font-bold text-gold-light">¿Qué ofrecemos?</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-cream/85">
+          Formar parte de una familia que lucha por un mundo mejor, formación
+          continua y la satisfacción de salvar vidas diariamente.
+        </p>
+        <p class="mt-4 border-t border-gold/15 pt-4 text-[11px] leading-relaxed text-cream/60">
+          La formación inicial es obligatoria y corre a cargo de la asociación.
+        </p>
+      </aside>
     </div>
-    <div
-      class="bg-white/5 border border-maroon-700/30 p-8 rounded-2xl backdrop-blur-sm"
-    >
-      <h3 class="text-2xl font-bold mb-4 text-gold italic font-serif">
-        ¿Qué ofrecemos?
-      </h3>
-      <p class="text-cream-dark/80 mb-4 italic font-sans">
-        "Formar parte de una familia que lucha por un mundo mejor, formación
-        continua y la satisfacción de salvar vidas diariamente."
-      </p>
-      <div class="h-1 w-20 bg-maroon-500"></div>
-    </div>
-  </div>
+  </Container>
 </section>

@@ -1,49 +1,88 @@
 ---
-import { Download } from "@lucide/astro";
+import { Download, ExternalLink, FileText } from "@lucide/astro";
+import Container from "@components/ui/Container.astro";
+import EmptyState from "@components/ui/EmptyState.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
 import { getResources } from "@lib/public/load";
 import { resourcesForSection } from "@lib/public/select";
+import { getPath } from "@utils/paths";
 
 const documentos = resourcesForSection(getResources(), "voluntariado");
 ---
 
-<section class="py-16 bg-cream flex justify-center border-b border-cream-dark">
-  <div class="w-full xl:max-w-7xl px-6">
-    <h2 class="text-2xl font-bold text-maroon-900 italic mb-8 font-serif">
-      Documentación de interés
-    </h2>
+<section class="pb-16 md:pb-24" aria-labelledby="documentacion-title">
+  <Container>
+    <SectionHead
+      eyebrow="Documentación"
+      title="Documentación de interés."
+      text="Los documentos que CER prepara para el voluntariado. Cada uno abre su archivo; si todavía no está publicado, aparece marcado."
+      id="documentacion-title"
+    />
 
-    {
-      documentos.length === 0 ? (
-        <p class="text-neutral font-sans max-w-xl">
-          CER está preparando estos documentos. Cuando estén disponibles se
-          publicarán aquí.
-        </p>
-      ) : (
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {documentos.map((doc) => (
-            <a
-              href={doc.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center justify-between p-4 bg-white border border-cream-dark rounded-xl hover:border-maroon-500 transition-colors group"
-            >
-              <div class="flex items-center gap-3">
-                <div class="p-2 bg-maroon-50 text-maroon-500 rounded-lg group-hover:bg-maroon-500 group-hover:text-white transition-colors">
-                  <Download size={20} aria-hidden="true" />
-                </div>
-                <div>
-                  <p class="font-bold text-maroon-900 text-sm leading-tight font-sans">
-                    {doc.title}
-                  </p>
-                  <p class="text-xs text-neutral-light font-sans">
-                    {doc.placeholder ? "Documento de ejemplo" : "Abrir documento"}
-                  </p>
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
-      )
-    }
-  </div>
+    <div class="mt-8 md:mt-10">
+      {
+        documentos.length === 0 ? (
+          <EmptyState
+            title="Documentación en preparación"
+            text="CER Molina Segura todavía no ha publicado los documentos de voluntariado. Cuando estén disponibles, aparecerán aquí."
+            href="/contacto"
+            linkLabel="Escribir a CER"
+          />
+        ) : (
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {documentos.map((documento) => (
+              <a
+                href={documento.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-start gap-4 rounded-card-sm border border-line bg-paper p-5 transition-colors hover:border-line-strong"
+                aria-label={`Abrir ${documento.title} en una pestaña nueva`}
+              >
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-light text-deep">
+                  {documento.placeholder ? (
+                    <FileText size={20} stroke-width={1.9} aria-hidden="true" />
+                  ) : (
+                    <Download size={20} stroke-width={1.9} aria-hidden="true" />
+                  )}
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-sm font-extrabold leading-snug text-deep">
+                    {documento.title}
+                  </span>
+                  {documento.description && (
+                    <span class="mt-1 block text-[12px] leading-relaxed text-muted">
+                      {documento.description}
+                    </span>
+                  )}
+                  <span class="mt-2 flex flex-wrap items-center gap-2">
+                    {documento.placeholder ? (
+                      <span class="inline-flex items-center rounded-full border border-gold/55 bg-gold-light px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-deep">
+                        Documento de ejemplo
+                      </span>
+                    ) : (
+                      <span class="text-[10px] font-bold uppercase tracking-[0.1em] text-maroon-500">
+                        Abrir documento
+                      </span>
+                    )}
+                    <ExternalLink
+                      size={13}
+                      class="text-muted transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <p class="mt-5 text-[12px] leading-relaxed text-muted">
+      El resto de la documentación está en la sección de <a
+        href={getPath("/recursos")}
+        class="inline-flex min-h-11 items-center font-bold text-maroon-500 underline underline-offset-4"
+      >Recursos</a>.
+    </p>
+  </Container>
 </section>

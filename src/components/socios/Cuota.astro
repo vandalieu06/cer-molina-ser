@@ -1,0 +1,65 @@
+---
+import Container from "@components/ui/Container.astro";
+import Button from "@components/ui/Button.astro";
+import { MEMBERSHIP_FORM_URL } from "@data/links";
+
+const pendientes = [
+  "Importe de la cuota",
+  "Forma de pago",
+  "Listado de clínicas conveniadas",
+  "Fechas de las asambleas",
+];
+---
+
+<section class="py-16 md:py-24" aria-labelledby="cuota-title">
+  <Container>
+    <div class="grid gap-8 rounded-card bg-deep p-6 text-cream shadow-card sm:p-9 md:grid-cols-[1.15fr_0.85fr] md:gap-14 lg:p-12">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.17em] text-gold-light">
+          Compromiso con la vida
+        </p>
+        <h2 id="cuota-title" class="mt-3 text-3xl font-extrabold tracking-tight text-cream md:text-4xl">
+          Cuota anual única.
+        </h2>
+        <p class="mt-6 flex items-baseline gap-3">
+          <strong class="text-4xl font-black leading-none tracking-tight text-gold-light sm:text-5xl">
+            Pendiente de CER
+          </strong>
+        </p>
+        <p class="mt-5 max-w-[46ch] border-l-[3px] border-gold pl-4 text-base leading-relaxed text-cream/85">
+          Una cuota al año para que el trabajo en las colonias no dependa de una
+          campaña puntual. El importe y la forma de pago se confirman al
+          rellenar el formulario de alta.
+        </p>
+        <div class="mt-6">
+          <Button href={MEMBERSHIP_FORM_URL} variant="gold" external>
+            Quiero ser socio ahora
+          </Button>
+        </div>
+        <p class="mt-4 text-[11px] leading-relaxed text-cream/60">
+          Se abre en Google Forms, en una pestaña nueva.
+        </p>
+      </div>
+
+      <aside class="self-start rounded-card-sm border border-gold/25 bg-cream/5 p-5 sm:p-6">
+        <h3 class="text-lg font-bold text-gold-light">Por confirmar con CER</h3>
+        <p class="mt-2 text-[12px] leading-relaxed text-cream/70">
+          Los beneficios anunciados tienen detalles que la asociación aún no ha
+          publicado. Los dejamos marcados, no inventados.
+        </p>
+        <ul class="mt-4">
+          {
+            pendientes.map((item) => (
+              <li class="flex flex-wrap items-center justify-between gap-2 border-t border-gold/15 py-2.5 text-[13px] text-cream/90 last:border-b last:border-gold/15">
+                <span>{item}</span>
+                <strong class="inline-flex items-center rounded-full border border-gold/50 bg-gold/10 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.07em] text-gold-light">
+                  Pendiente
+                </strong>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </Container>
+</section>

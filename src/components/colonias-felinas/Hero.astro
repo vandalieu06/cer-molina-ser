@@ -1,10 +1,69 @@
-<header class="bg-cream py-12 flex justify-center border-b border-cream-dark">
-  <div class="w-full xl:max-w-7xl px-6">
-    <h1 class="text-5xl font-bold text-maroon-900 tracking-tight font-serif">
-      Gestión de <span class="text-maroon-500 italic">Colonias</span>
-    </h1>
-    <p class="text-neutral mt-4 text-lg font-sans">
-      Protegiendo la biodiversidad y la salud pública de Molina de Segura.
-    </p>
-  </div>
-</header>
+---
+import { Image } from "astro:assets";
+import Container from "@components/ui/Container.astro";
+import Button from "@components/ui/Button.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import imgColonia from "@assets/colonia-felina.webp";
+import { getPath } from "@utils/paths";
+---
+
+<div class="pt-5 md:pt-8">
+  <Container>
+    <nav
+      class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-muted"
+      aria-label="Migas de pan"
+    >
+      <a
+        href={getPath("/")}
+        class="inline-flex min-h-11 items-center transition-colors hover:text-maroon-500"
+      >
+        Inicio
+      </a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" class="text-deep">Colonias felinas</span>
+    </nav>
+
+    <div class="mt-1 grid items-center lg:grid-cols-2">
+      <figure class="relative order-1 overflow-hidden rounded-card border border-line/70 bg-soft shadow-soft lg:order-2">
+        <Image
+          src={imgColonia}
+          alt="Gatos en una colonia gestionada"
+          width={960}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 46vw, 92vw"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-4/5 max-h-[34rem] w-full object-cover lg:max-h-[42rem]"
+        />
+        <figcaption class="absolute left-4 top-4 flex flex-col gap-0.5 rounded-2xl bg-gold px-3.5 py-2.5 text-deep shadow-soft">
+          <span class="text-[8.5px] font-bold uppercase tracking-[0.14em]">
+            Colonias felinas
+          </span>
+          <strong class="text-[13px] font-extrabold leading-tight">
+            Molina de Segura
+          </strong>
+        </figcaption>
+      </figure>
+
+      <div class="relative z-10 order-2 -mt-6 rounded-card border border-line/80 bg-paper p-6 shadow-card sm:p-8 lg:order-1 lg:-mr-16 lg:mt-0 lg:p-10">
+        <Eyebrow>Colonias felinas</Eyebrow>
+        <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-deep sm:text-5xl lg:text-6xl">
+          Gestión de <span class="text-maroon-500">colonias</span>.
+        </h1>
+        <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-muted">
+          Protegemos la biodiversidad y la salud pública de Molina de Segura con
+          una gestión ética de los gatos que viven en la calle.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <Button href="#registro">Cómo registrar una colonia</Button>
+          <Button href={getPath("/voluntariado")} variant="ghost">
+            Hazte voluntario/a
+          </Button>
+        </div>
+        <p class="mt-5 border-t border-line pt-4 text-[11px] font-medium leading-relaxed text-muted">
+          Método CER · Alimentadores autorizados · Registro municipal
+        </p>
+      </div>
+    </div>
+  </Container>
+</div>

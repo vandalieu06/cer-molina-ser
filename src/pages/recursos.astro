@@ -1,12 +1,19 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from "@layouts/Layout.astro";
 import Hero from "@components/recursos/Hero.astro";
 import ListaRecursos from "@components/recursos/ListaRecursos.astro";
 import InfoLegal from "@components/recursos/InfoLegal.astro";
+import Transparencia from "@components/recursos/Transparencia.astro";
+import Cierre from "@components/recursos/Cierre.astro";
 ---
 
-<Layout>
+<Layout
+  title="Recursos y documentos"
+  description="Guías, protocolos, modelos y documentación de CER Molina Segura para la protección y gestión de las colonias felinas."
+>
   <Hero />
   <ListaRecursos />
   <InfoLegal />
+  <Transparencia />
+  <Cierre />
 </Layout>

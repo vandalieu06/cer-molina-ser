@@ -1,42 +1,51 @@
 ---
-import { ShieldCheck, Heart, Eye } from "@lucide/astro";
+import Container from "@components/ui/Container.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
 
 const valores = [
   {
-    title: "Bienestar Animal",
-    desc: "Priorizamos la salud física y emocional de cada gato que rescatamos o gestionamos.",
-    icon: Heart,
+    number: "01",
+    title: "Bienestar animal",
+    text: "Priorizamos la salud física y emocional de cada gato que rescatamos o gestionamos.",
   },
   {
-    title: "Compromiso Ético",
-    desc: "Nuestras acciones se rigen por el respeto absoluto a la vida y la dignidad animal.",
-    icon: ShieldCheck,
+    number: "02",
+    title: "Compromiso ético",
+    text: "Nuestras acciones se rigen por el respeto absoluto a la vida y la dignidad animal.",
   },
   {
+    number: "03",
     title: "Transparencia",
-    desc: "Informamos puntualmente de cada campaña, donación y resultado de nuestro trabajo.",
-    icon: Eye,
+    text: "Informamos de cada campaña, donación y resultado de nuestro trabajo.",
   },
 ];
 ---
 
-<section class="py-16 bg-cream flex justify-center border-t border-cream-dark">
-  <div class="w-full xl:max-w-7xl px-6">
-    <h2 class="text-3xl font-bold text-maroon-900 italic mb-12 font-serif">
-      Lo que nos guía
-    </h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<section class="border-y border-line bg-paper py-16 md:py-24" aria-labelledby="valores-title">
+  <Container>
+    <SectionHead
+      eyebrow="Lo que nos guía"
+      title="Tres cosas que no se negocian."
+      text="El bienestar del gato, el respeto por su vida y la información clara sobre lo que hacemos."
+      id="valores-title"
+    />
+
+    <div class="mt-8 grid gap-4 md:mt-10 md:grid-cols-3 md:gap-5">
       {
-        valores.map((item) => (
-          <div class="bg-white p-8 rounded-xl border border-cream-dark shadow-sm hover:shadow-md transition-all group">
-            <div class="w-12 h-12 bg-maroon-50 text-maroon-500 rounded-lg flex items-center justify-center mb-6 group-hover:bg-maroon-600 group-hover:text-white transition-colors">
-              <item.icon size={28} />
-            </div>
-            <h3 class="text-xl font-bold text-maroon-900 mb-3 font-serif">{item.title}</h3>
-            <p class="text-neutral leading-relaxed font-sans">{item.desc}</p>
-          </div>
+        valores.map((valor) => (
+          <article class="rounded-card border border-line bg-cream p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-soft sm:p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-light text-[11px] font-extrabold tracking-wide text-deep">
+              {valor.number}
+            </span>
+            <h3 class="mt-4 text-xl font-extrabold tracking-tight text-deep">
+              {valor.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              {valor.text}
+            </p>
+          </article>
         ))
       }
     </div>
-  </div>
+  </Container>
 </section>

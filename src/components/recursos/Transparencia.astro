@@ -1,0 +1,45 @@
+---
+import Container from "@components/ui/Container.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
+import { getPath } from "@utils/paths";
+
+const pendientes = [
+  "Memoria de actividades",
+  "Cuentas de la asociación",
+  "Calendario de eventos",
+];
+---
+
+<section class="pb-16 md:pb-24" aria-labelledby="recursos-transparencia-title">
+  <Container>
+    <div class="rounded-card border border-line-strong bg-paper p-6 shadow-soft sm:p-9">
+      <SectionHead
+        eyebrow="Transparencia"
+        title="Lo que todavía falta."
+        text="La asociación publicará aquí sus documentos de gestión cuando estén confirmados. No enlazamos archivos vacíos ni inventados."
+        id="recursos-transparencia-title"
+      />
+
+      <ul class="mt-6">
+        {
+          pendientes.map((item) => (
+            <li class="flex flex-wrap items-center justify-between gap-3 border-t border-line py-3 text-sm text-ink">
+              <span>{item}</span>
+              <strong class="inline-flex items-center rounded-full border border-gold/55 bg-gold-light px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-deep">
+                Pendiente de CER
+              </strong>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-5 text-[12px] leading-relaxed text-muted">
+        Cuando CER confirme cada archivo, su descarga se activará en esta
+        sección. Mientras tanto, puedes <a
+          href={getPath("/contacto")}
+          class="inline-flex min-h-11 items-center font-bold text-maroon-500 underline underline-offset-4"
+        >escribir a la asociación</a>.
+      </p>
+    </div>
+  </Container>
+</section>

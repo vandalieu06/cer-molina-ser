@@ -1,0 +1,104 @@
+---
+import { ArrowRight, HandHeart, Heart, House, PawPrint } from "@lucide/astro";
+import Container from "@components/ui/Container.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
+import { getCats } from "@lib/public/load";
+import { getPath } from "@utils/paths";
+
+const cats = getCats();
+const disponibles = cats.filter((cat) => cat.status === "available").length;
+const adoptados = cats.filter((cat) => cat.status === "adopted").length;
+---
+
+<section class="border-y border-line bg-paper py-16 md:py-24" aria-labelledby="que-hace-title">
+  <Container>
+    <SectionHead
+      eyebrow="Qué hace CER"
+      title="Del rescate a la familia."
+      text="Cuatro frentes de trabajo. Las cifras que aparecen son las de los gatos publicados hoy."
+      id="que-hace-title"
+    />
+
+    <div class="mt-8 grid gap-4 md:mt-10 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="flex flex-col rounded-card border border-line bg-cream p-5 sm:p-6">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-light text-deep">
+          <PawPrint size={21} stroke-width={1.9} aria-hidden="true" />
+        </span>
+        <h3 class="mt-4 text-lg font-extrabold tracking-tight text-deep">
+          Colonias felinas
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Alimentación controlada, seguimiento y gestión ética de las colonias.
+        </p>
+        <a
+          href={getPath("/colonias-felinas")}
+          class="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-[11px] font-bold uppercase tracking-[0.1em] text-maroon-500"
+        >
+          Ver colonias
+          <ArrowRight size={14} aria-hidden="true" />
+        </a>
+      </article>
+
+      <article class="flex flex-col rounded-card border border-line bg-cream p-5 sm:p-6">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-light text-deep">
+          <Heart size={21} stroke-width={1.9} aria-hidden="true" />
+        </span>
+        <h3 class="mt-4 text-lg font-extrabold tracking-tight text-deep">
+          Adopciones
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Gatos que buscan familia y gatos que ya duermen en casa.
+        </p>
+        <div class="mt-4 flex gap-5 border-t border-line pt-3">
+          <p>
+            <span class="block text-3xl font-black leading-none tracking-tight text-maroon-500">
+              {disponibles}
+            </span>
+            <span class="mt-1 block text-[9px] font-bold uppercase tracking-[0.1em] text-muted">
+              en adopción
+            </span>
+          </p>
+          <p>
+            <span class="block text-3xl font-black leading-none tracking-tight text-maroon-500">
+              {adoptados}
+            </span>
+            <span class="mt-1 block text-[9px] font-bold uppercase tracking-[0.1em] text-muted">
+              finales felices
+            </span>
+          </p>
+        </div>
+      </article>
+
+      <article class="flex flex-col rounded-card border border-line bg-cream p-5 sm:p-6">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-light text-deep">
+          <House size={21} stroke-width={1.9} aria-hidden="true" />
+        </span>
+        <h3 class="mt-4 text-lg font-extrabold tracking-tight text-deep">
+          Casas de acogida
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Hogares temporales mientras llega la adopción definitiva.
+        </p>
+      </article>
+
+      <article class="flex flex-col rounded-card border border-line bg-cream p-5 sm:p-6">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-light text-deep">
+          <HandHeart size={21} stroke-width={1.9} aria-hidden="true" />
+        </span>
+        <h3 class="mt-4 text-lg font-extrabold tracking-tight text-deep">
+          Voluntariado
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Alimentación, capturas, redes, eventos y documentación.
+        </p>
+        <a
+          href={getPath("/voluntariado")}
+          class="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-[11px] font-bold uppercase tracking-[0.1em] text-maroon-500"
+        >
+          Cómo ayudar
+          <ArrowRight size={14} aria-hidden="true" />
+        </a>
+      </article>
+    </div>
+  </Container>
+</section>

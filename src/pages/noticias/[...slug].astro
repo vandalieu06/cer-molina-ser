@@ -1,8 +1,13 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import { Calendar, ArrowLeft } from "@lucide/astro";
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/ui/Container.astro";
+import Button from "@components/ui/Button.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
+import NewsCard from "@components/noticias/NewsCard.astro";
+import { ArrowLeft, Calendar, Cat } from "@lucide/astro";
 import { getPosts } from "@lib/public/load";
-import { cloudinaryImage } from "@lib/public/images";
+import { formatPostDate } from "@lib/public/select";
+import { cloudinaryImage, cloudinaryOgImage } from "@lib/public/images";
 import { renderMarkdown } from "@lib/markdown";
 import { getPath } from "@utils/paths";
 import type { PublicPost } from "@lib/public/schemas";
@@ -16,58 +21,128 @@ export function getStaticPaths() {
 
 const { post } = Astro.props as { post: PublicPost };
 const html = renderMarkdown(post.content);
+const others = getPosts()
+  .filter((entry) => entry.slug !== post.slug)
+  .slice(0, 3);
+const description =
+  post.excerpt || `Noticia de CER Molina Segura: ${post.title}`;
 ---
 
-<Layout title={`${post.title} | CER Molina Segura`}>
-  <article class="py-20 flex justify-center bg-cream">
-    <div class="w-full xl:max-w-4xl px-6">
-      <a
-        href={getPath("/noticias")}
-        class="flex items-center gap-2 text-neutral-light hover:text-maroon-500 transition-colors mb-12 font-bold uppercase text-xs tracking-widest font-sans"
+<Layout
+  title={post.title}
+  description={description}
+  image={post.cover ? cloudinaryOgImage(post.cover.url) : undefined}
+>
+  <div class="pt-5 md:pt-8">
+    <Container>
+      <nav
+        class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-muted"
+        aria-label="Migas de pan"
       >
-        <ArrowLeft size={16} /> Volver al blog
-      </a>
+        <a
+          href={getPath("/")}
+          class="inline-flex min-h-11 items-center transition-colors hover:text-maroon-500"
+        >
+          Inicio
+        </a>
+        <span aria-hidden="true">/</span>
+        <a
+          href={getPath("/noticias")}
+          class="inline-flex min-h-11 items-center transition-colors hover:text-maroon-500"
+        >
+          Noticias
+        </a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" class="max-w-[22ch] truncate text-deep sm:max-w-none">
+          {post.title}
+        </span>
+      </nav>
 
-      <header class="mb-12">
-        <div class="flex items-center gap-4 mb-6">
+      <article
+        class="mx-auto mt-4 max-w-3xl rounded-card border border-line bg-paper p-6 shadow-soft sm:p-9 md:mt-8"
+      >
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span
-            class="bg-maroon-500 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest italic font-sans"
+            class="inline-flex items-center rounded-full bg-gold-light px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-deep"
           >
             {post.tag}
           </span>
-          <div class="flex items-center text-neutral-light text-sm font-sans">
-            <Calendar size={16} class="mr-2" />
-            {post.date}
-          </div>
+          <span class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-muted">
+            <Calendar size={14} aria-hidden="true" />
+            <time datetime={post.date}>{formatPostDate(post.date)}</time>
+          </span>
         </div>
-        <h1
-          class="text-4xl md:text-6xl font-bold text-maroon-900 tracking-tight italic leading-[1.1] font-serif"
-        >
+
+        <h1 class="mt-4 text-3xl font-extrabold leading-[1.06] tracking-tight text-deep sm:text-4xl md:text-5xl">
           {post.title}
         </h1>
-      </header>
 
-      {
-        post.cover && (
-          <div class="aspect-video mb-16 rounded-xl overflow-hidden shadow-2xl shadow-maroon-500/5 bg-cream-dark">
-            <img
-              src={cloudinaryImage(post.cover.url, 1200, 675)}
-              alt={post.coverAlt || post.title}
-              width="1200"
-              height="675"
-              class="w-full h-full object-cover"
-            />
+        {
+          post.excerpt && (
+            <p class="mt-4 max-w-[56ch] text-base font-medium italic leading-relaxed text-muted sm:text-lg">
+              {post.excerpt}
+            </p>
+          )
+        }
+
+        {
+          post.cover ? (
+            <figure class="mt-7">
+              <img
+                src={cloudinaryImage(post.cover.url, 1200, 675)}
+                alt={post.coverAlt || post.title}
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                class="aspect-video w-full rounded-card-sm border border-line object-cover"
+              />
+            </figure>
+          ) : (
+            <div class="mt-7 flex aspect-video items-center justify-center rounded-card-sm border border-line bg-soft text-line-strong">
+              <Cat size={52} stroke-width={1.3} aria-hidden="true" />
+            </div>
+          )
+        }
+
+        <h2 class="sr-only">Contenido de la noticia</h2>
+        <div class="article-body mt-7" set:html={html} />
+
+        <div class="mt-10 border-t border-line pt-6">
+          <a
+            href={getPath("/noticias")}
+            class="inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-maroon-500 transition-colors hover:text-maroon-600"
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            Volver a las noticias
+          </a>
+        </div>
+      </article>
+    </Container>
+  </div>
+
+  {
+    others.length > 0 && (
+      <section class="py-16 md:py-24" aria-labelledby="otras-noticias-title">
+        <Container>
+          <SectionHead
+            eyebrow="Sigue leyendo"
+            title="Otras entradas publicadas."
+            text="El resto de noticias de CER Molina Segura, con su etiqueta y su fecha."
+            id="otras-noticias-title"
+          />
+          <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((entry) => (
+              <NewsCard post={entry} />
+            ))}
           </div>
-        )
-      }
-
-      <div
-        class="prose prose-lg prose-blue max-w-none
-        prose-headings:italic prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-maroon-900
-        prose-p:text-neutral prose-p:leading-relaxed
-        prose-strong:text-maroon-900"
-        set:html={html}
-      />
-    </div>
-  </article>
+          <div class="mt-10">
+            <Button href={getPath("/noticias")} variant="ghost">
+              Ver todas las noticias
+            </Button>
+          </div>
+        </Container>
+      </section>
+    )
+  }
 </Layout>

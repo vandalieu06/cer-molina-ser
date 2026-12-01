@@ -1,87 +1,89 @@
 ---
-import { Mail, Music2 } from "@lucide/astro";
+import { Mail } from "@lucide/astro";
 import Facebook from "@components/icons/Facebook.astro";
 import Instagram from "@components/icons/Instagram.astro";
+import TikTok from "@components/icons/TikTok.astro";
 
 const redes = [
   {
-    nombre: "Facebook",
-    icon: Facebook,
-    href: "https://www.facebook.com/CERMolinadeSegura/",
-    color: "hover:text-gold",
-  },
-  {
-    nombre: "Instagram",
-    icon: Instagram,
+    name: "Instagram",
     href: "https://www.instagram.com/cermolinadesegura/",
-    color: "hover:text-gold",
+    Icon: Instagram,
   },
   {
-    nombre: "TikTok",
-    icon: Music2,
-    href: "https://www.tiktok.com/@cermolinadesegura?is_from_webapp=1&sender_device=pc",
-    color: "hover:text-gold",
+    name: "Facebook",
+    href: "https://www.facebook.com/CERMolinadeSegura/",
+    Icon: Facebook,
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/@cermolinadesegura",
+    Icon: TikTok,
   },
 ];
+
+const pendientes = ["Teléfono", "Dirección", "Horario de atención"];
 ---
 
-<div class="flex flex-col gap-10">
-  <div>
-    <span class="text-gold font-semibold tracking-widest uppercase text-sm font-sans"
-      >Hablemos</span
-    >
-    <h2
-      class="text-4xl font-bold text-maroon-900 tracking-tight italic mt-2 mb-6 font-serif"
-    >
-      Estamos aquí para <span class="text-maroon-500">ayudarte</span>
-    </h2>
-    <p class="text-neutral text-lg leading-relaxed font-sans">
-      ¿Tienes dudas sobre una adopción? ¿Quieres reportar una colonia? Nuestro
-      equipo de voluntarios te responderá lo antes posible.
-    </p>
-  </div>
-
-  <div class="space-y-6">
-    <div
-      class="flex items-center gap-4 p-6 bg-white rounded-2xl border border-cream-dark group hover:border-maroon-200 transition-colors"
-    >
-      <div
-        class="w-12 h-12 bg-maroon-500 text-white rounded-xl flex items-center justify-center shadow-lg shadow-maroon-500/10"
+<div class="flex min-w-0 flex-col gap-4">
+  <div class="flex items-center gap-4 rounded-card border border-line bg-paper p-5">
+    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold-light text-deep">
+      <Mail size={22} stroke-width={1.8} aria-hidden="true" />
+    </span>
+    <div class="min-w-0">
+      <p class="text-[9px] font-bold uppercase tracking-[0.13em] text-muted">
+        Correo electrónico
+      </p>
+      <a
+        href="mailto:cermolinadesegura@gmail.com"
+        class="mt-0.5 block break-words text-base font-bold text-deep transition-colors hover:text-maroon-500 hover:underline sm:text-lg [overflow-wrap:anywhere]"
       >
-        <Mail size={24} />
-      </div>
-      <div>
-        <p class="text-xs font-bold text-neutral-light uppercase tracking-widest font-sans">
-          Correo Electrónico
-        </p>
-        <a
-          href="mailto:cermolinadesegura@gmail.com"
-          class="text-xl font-bold text-maroon-900 hover:text-maroon-500 transition-colors font-serif"
-        >
-          cermolinadesegura@gmail.com
-        </a>
-      </div>
+        cermolinadesegura@gmail.com
+      </a>
     </div>
   </div>
 
-  <div>
-    <p class="text-sm font-bold text-neutral-light uppercase tracking-widest mb-6 font-sans">
+  <div class="rounded-card border border-line bg-paper p-5">
+    <p class="text-[9px] font-bold uppercase tracking-[0.13em] text-muted">
       Síguenos en redes
     </p>
-    <div class="flex gap-4">
+    <div class="mt-3 flex flex-wrap gap-2">
       {
         redes.map((red) => (
           <a
             href={red.href}
-            class={`w-12 h-12 bg-white border border-cream-dark rounded-xl flex items-center justify-center text-neutral-light transition-all shadow-sm ${red.color} hover:border-current hover:scale-110`}
-            aria-label={red.nombre}
             target="_blank"
             rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-[11px] font-bold uppercase tracking-[0.06em] text-deep transition-colors hover:border-gold hover:bg-gold hover:text-deep"
+            aria-label={`${red.name} de CER Molina Segura`}
           >
-            <red.icon size={24} />
+            <red.Icon size={17} />
+            {red.name}
           </a>
         ))
       }
     </div>
+  </div>
+
+  <div class="rounded-card border border-dashed border-line-strong bg-paper p-5">
+    <p class="text-[9px] font-bold uppercase tracking-[0.13em] text-maroon-500">
+      Pendiente de CER
+    </p>
+    <ul class="mt-2">
+      {
+        pendientes.map((item) => (
+          <li class="flex flex-wrap items-center justify-between gap-2 border-t border-line py-2.5 text-sm text-ink first:border-t-0">
+            <span>{item}</span>
+            <strong class="inline-flex items-center rounded-full border border-gold/55 bg-gold-light px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-deep">
+              Pendiente
+            </strong>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-3 text-[11px] leading-relaxed text-muted">
+      La web no publica un teléfono ni una dirección que la asociación no haya
+      confirmado.
+    </p>
   </div>
 </div>

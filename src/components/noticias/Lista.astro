@@ -1,0 +1,47 @@
+---
+import Container from "@components/ui/Container.astro";
+import EmptyState from "@components/ui/EmptyState.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
+import NewsCard from "@components/noticias/NewsCard.astro";
+import type { PublicPost } from "@lib/public/schemas";
+
+interface Props {
+  posts: PublicPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+<section
+  id="lista-noticias"
+  class="scroll-mt-24 py-16 md:py-24"
+  aria-labelledby="lista-noticias-title"
+>
+  <Container>
+    <SectionHead
+      eyebrow="Entradas publicadas"
+      title="Las entradas, una a una."
+      text="Cada noticia conserva su etiqueta y su fecha de publicación. Ábrela para leerla completa."
+      id="lista-noticias-title"
+    />
+
+    <div class="mt-8 md:mt-10">
+      {
+        posts.length === 0 ? (
+          <EmptyState
+            title="Todavía no hay noticias publicadas"
+            text="CER Molina Segura no ha publicado ninguna entrada todavía. Cuando lo haga, aparecerá aquí."
+            href="/contacto"
+            linkLabel="Escribir a CER"
+          />
+        ) : (
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post) => (
+              <NewsCard post={post} />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </Container>
+</section>
