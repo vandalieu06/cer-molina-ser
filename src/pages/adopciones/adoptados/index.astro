@@ -1,0 +1,13 @@
+---
+import Layout from "@layouts/Layout.astro";
+import ListadoAdoptados from "@components/adopciones/ListadoAdoptados.astro";
+import { getCats } from "@lib/public/load";
+import { catsByStatus, paginate } from "@lib/public/select";
+
+const adoptados = catsByStatus(getCats(), "adopted");
+const paginated = paginate(adoptados, 1);
+---
+
+<Layout title="Gatos adoptados | CER Molina Segura">
+  <ListadoAdoptados paginated={paginated} />
+</Layout>

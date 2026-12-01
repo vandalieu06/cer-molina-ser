@@ -3,6 +3,9 @@
   "type": "module",
   "version": "0.0.1",
   "packageManager": "pnpm@12.10.1",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "rm -rf dist-server && astro build",
@@ -12,6 +15,7 @@
     "env:check": "tsx --env-file-if-exists=.env scripts/check-env.ts",
     "backup": "tsx --env-file-if-exists=.env scripts/backup-firestore.ts",
     "seed": "tsx --env-file-if-exists=.env scripts/seed-content.ts",
+    "sync:public": "tsx --env-file-if-exists=.env scripts/sync-public.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "images:optimize": "bash scripts/optimize-images.sh"
@@ -27,8 +31,9 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "^0.9.12",
     "@astrojs/node": "^11.1.14",
+    "@astrojs/vercel": "^11.0.22",
     "@types/markdown-it": "^14.2.0",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",

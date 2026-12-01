@@ -1,7 +1,8 @@
 # Arquitectura técnica
 
-Estado real del proyecto tras la versión **0.2.0**. La web pública sigue siendo estática y se
-publica igual que antes; el backoffice es un entorno local que aún no se despliega.
+Estado real del proyecto en **0.3.0 (fase 1)**. La web pública sigue siendo estática, pero ya no
+lee los archivos locales: se genera un snapshot público desde Firestore en cada build. El backoffice
+se despliega en el proyecto dev de Vercel, detrás de Deployment Protection.
 
 ## Stack
 
@@ -10,21 +11,24 @@ publica igual que antes; el backoffice es un entorno local que aún no se despli
 | Framework | **Astro 7** | Web pública estática y backoffice con renderizado bajo demanda |
 | Estilos | **Tailwind CSS v4** | Tokens en `src/styles/global.css`; el admin añade `src/styles/admin.css` |
 | Servidor local | **`@astrojs/node`** | Ejecuta `/admin` y las acciones en local; salida en `dist-server/` |
+| Servidor Vercel | **`@astrojs/vercel`** | Genera `.vercel/output`; `/admin` y las acciones van a funciones |
+| Datos públicos | **Snapshot JSON** | `pnpm sync:public` lee Firestore y escribe `src/data/public/` (no se commitea) |
 | Base de datos | **Cloud Firestore** | Proyecto de desarrollo `cer-molina-de-segura-dev` |
 | Autenticación | **Firebase Auth** | Login por REST y cookies de sesión con el Admin SDK |
 | Media | **Cloudinary** | Subida directa firmada; no se usa Firebase Storage |
 | Editor | **EasyMDE + markdown-it** | Solo en el editor de noticias del admin |
-| Tests | **Vitest** | Esquemas, slugs, markdown, permisos y estados |
-| Publicación | **GitHub Pages** y Docker | Solo la web pública (`dist/`) |
+| Tests | **Vitest** | Esquemas, slugs, markdown, permisos, datos públicos y rebuild |
+| Publicación | **Vercel** | Proyecto dev `cer-molina-web-dev`; producción pendiente |
 
 ## Paquetes
 
 - `firebase-admin`: servidor exclusivamente. Inicialización perezosa para que el build sin
   credenciales no falle.
 - `@astrojs/node`: adaptador local del admin.
+- `@astrojs/vercel`: adaptador de Vercel, con `imageService: false`.
 - `easymde` y `markdown-it`: editor y render seguro con `html: false`.
 - `zod` (a través de `astro/zod`): validación de formularios y documentos.
-- `tsx`: scripts de Node (`create-user`, `seed`, `backup`, `env:check`).
+- `tsx`: scripts de Node (`create-user`, `seed`, `backup`, `env:check`, `sync:public`).
 - `vitest`: tests puros, sin navegador ni Firestore.
 
 No se instala el SDK cliente de Firebase, ni React, ni un editor WYSIWYG.
@@ -33,11 +37,14 @@ No se instala el SDK cliente de Firebase, ni React, ni un editor WYSIWYG.
 
 ### Web pública
 
-1. `pnpm build` genera `dist/` con las páginas estáticas de siempre.
-2. GitHub Pages y Docker publican solo `dist/`.
-3. La web sigue leyendo `src/content/blog` y `src/assets/fichas_gatos`: **no** consulta Firestore
-   en 0.2.0.
-4. La conexión de datos, el rediseño B y la ficha pública son 0.3.0.
+1. `pnpm sync:public` lee solo `cats`, `posts`, `team` y `resources` publicados y escribe el snapshot
+   en `src/data/public/`.
+2. `pnpm build` genera `dist/` con las páginas estáticas a partir de ese snapshot.
+3. En Vercel, `vercel.json` ejecuta `pnpm sync:public && pnpm build` y el adaptador publica
+   `.vercel/output`.
+4. El navegador no consulta Firestore: recibe HTML estático y fotos de Cloudinary.
+5. Para reflejar cambios, el admin usa el botón «Actualizar web», que llama a un Deploy Hook de
+   Vercel y relanza el build en 1 o 2 minutos.
 
 ### Backoffice
 
@@ -88,15 +95,19 @@ Fechas editoriales en string `YYYY-MM-DD`. Marcas de tiempo del sistema con `Tim
 
 ## Build y despliegue
 
-- `pnpm build` deja la web pública en `dist/` y el servidor del admin en `dist-server/`.
-- `pnpm preview` sirve el build con el adaptador de Node.
-- GitHub Pages y Docker **no** publican `dist-server/`: el admin no está expuesto.
-- Vercel, la caché con tags y los Deploy Hooks quedan para 0.3.0. No están implementados.
+- `pnpm build` deja la web pública en `dist/` y el servidor del admin en `dist-server/` (local).
+- En Vercel, `@astrojs/vercel` genera `.vercel/output`; `dist-server/` no se publica.
+- `pnpm preview` sirve el build local con el adaptador de Node.
+- El proyecto dev `cer-molina-web-dev` despliega la rama `develop`. `vercel.json` fija
+  `pnpm sync:public && pnpm build` y las cabeceras de `/admin`.
+- El botón «Actualizar web» del admin llama a `VERCEL_DEPLOY_HOOK_URL` y respeta un cooldown de dos
+  minutos para no lanzar builds seguidos.
+- La caché con tags y la ISR no están implementadas.
 
 ## Límites
 
-- Firestore Spark: lecturas y escrituras diarias limitadas. El admin hace pocas consultas y la web
-  pública aún no lee Firestore.
+- Firestore Spark: lecturas y escrituras diarias limitadas. La web pública solo lee en el build, no
+  por visita.
 - Cloudinary Free: 25 créditos al mes. Las fotos se comprimen antes de subir y se usan
   transformaciones estándar para no multiplicar variantes.
 - El panel está pensado para una protectora pequeña: listados en memoria y paginación simple.

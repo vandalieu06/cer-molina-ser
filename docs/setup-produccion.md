@@ -8,9 +8,9 @@ aprobadas.
 
 - Proyecto dev: `cer-molina-web-dev`, Production Branch `develop`.
 - URL de la app dev: `https://cer-molina-web-dev-three.vercel.app/`.
-- Deployment Protection: activo.
-- Variables de entorno: pendientes de configurar.
-- CLI de Vercel: no instalado.
+- Deployment Protection: activo, con 1 bypass.
+- Variables de entorno: configuradas en Production con Firebase dev y Cloudinary dev.
+- CLI de Vercel: instalado.
 - Producción: no creada todavía.
 
 ## 0. Antes de conectar Vercel
@@ -172,7 +172,9 @@ cuando el dominio esté en Vercel.
 
 ## 7. GitHub y Docker
 
-- El workflow de GitHub Pages (`deploy.yml`) se ha eliminado: Vercel es el destino.
+- GitHub Pages se ha retirado por completo: no hay workflow, no hay `github.io` en la config y no
+  se mantiene el subpath `/cer-molina-ser`. La base es `/` en local, Vercel y Docker. CI se mantiene
+  solo para PRs a `main` y ejecución manual.
 - El workflow de CI (`ci.yml`) se mantiene solo para PRs a `main` y ejecución manual. No despliega.
 - Docker/Dokploy se puede retirar cuando Vercel esté estable. Hasta entonces queda como respaldo.
 
@@ -189,13 +191,14 @@ cuando el dominio esté en Vercel.
 ## 9. Checklist antes de lanzar
 
 - [ ] Specs de 0.3.0 aprobadas.
-- [ ] Snapshot público generado y versionado.
+- [ ] Snapshot público generado en cada build y no commiteado.
 - [ ] Web lee el snapshot, no los archivos locales.
 - [ ] Diseño B aplicado y revisado a 390/768/1440.
 - [ ] Ficha pública de gato y apartado de adoptados paginado de 20 en 20.
 - [ ] Equipo con «Pendiente de CER» cuando falte nombre.
-- [ ] Recursos sin URL ocultos.
+- [ ] Recursos sin URL ocultos en producción; PDF de ejemplo solo en dev.
 - [ ] `/privacidad` revisada y enlazada.
+- [ ] Botón «Actualizar web» probado con el Deploy Hook.
 - [ ] Dos proyectos Vercel (dev y prod) con ramas y variables separadas.
 - [ ] Dominio configurado en producción.
 - [ ] Firebase prod con reglas, Auth y primer admin.

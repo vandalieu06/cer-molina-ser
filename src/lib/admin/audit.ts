@@ -10,9 +10,10 @@ export type AuditAction =
   | "role"
   | "deactivate"
   | "revoke"
-  | "login";
+  | "login"
+  | "rebuild";
 
-export type AuditCollection = "cats" | "posts" | "team" | "resources" | "users";
+export type AuditCollection = "cats" | "posts" | "team" | "resources" | "users" | "site";
 
 export const AUDIT_ACTION_LABELS: Record<AuditAction, string> = {
   create: "Creado",
@@ -23,6 +24,7 @@ export const AUDIT_ACTION_LABELS: Record<AuditAction, string> = {
   deactivate: "Desactivación",
   revoke: "Revocación",
   login: "Inicio de sesión",
+  rebuild: "Reconstrucción",
 };
 
 export const AUDIT_COLLECTION_LABELS: Record<AuditCollection, string> = {
@@ -31,6 +33,7 @@ export const AUDIT_COLLECTION_LABELS: Record<AuditCollection, string> = {
   team: "Equipo",
   resources: "Recurso",
   users: "Usuario",
+  site: "Web",
 };
 
 export interface AuditEntry {

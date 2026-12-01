@@ -1,25 +1,28 @@
 ---
-import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { Calendar, ArrowLeft } from "@lucide/astro";
+import { getPosts } from "@lib/public/load";
+import { cloudinaryImage } from "@lib/public/images";
+import { renderMarkdown } from "@lib/markdown";
+import { getPath } from "@utils/paths";
+import type { PublicPost } from "@lib/public/schemas";
 
-export async function getStaticPaths() {
-  const blogEntries = await getCollection("blog");
-  return blogEntries.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry },
+export function getStaticPaths() {
+  return getPosts().map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
   }));
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { post } = Astro.props as { post: PublicPost };
+const html = renderMarkdown(post.content);
 ---
 
-<Layout title={`${entry.data.title} | CER Molina Segura`}>
+<Layout title={`${post.title} | CER Molina Segura`}>
   <article class="py-20 flex justify-center bg-cream">
     <div class="w-full xl:max-w-4xl px-6">
       <a
-        href={`${import.meta.env.BASE_URL}/noticias`}
+        href={getPath("/noticias")}
         class="flex items-center gap-2 text-neutral-light hover:text-maroon-500 transition-colors mb-12 font-bold uppercase text-xs tracking-widest font-sans"
       >
         <ArrowLeft size={16} /> Volver al blog
@@ -30,36 +33,41 @@ const { Content } = await render(entry);
           <span
             class="bg-maroon-500 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest italic font-sans"
           >
-            {entry.data.tag}
+            {post.tag}
           </span>
           <div class="flex items-center text-neutral-light text-sm font-sans">
             <Calendar size={16} class="mr-2" />
-            {entry.data.date}
+            {post.date}
           </div>
         </div>
         <h1
           class="text-4xl md:text-6xl font-bold text-maroon-900 tracking-tight italic leading-[1.1] font-serif"
         >
-          {entry.data.title}
+          {post.title}
         </h1>
       </header>
 
-      <div class="aspect-video mb-16 rounded-xl overflow-hidden shadow-2xl shadow-maroon-500/5">
-        <img
-          src={entry.data.image.src}
-          alt=""
-          class="w-full h-full object-cover"
-        />
-      </div>
+      {
+        post.cover && (
+          <div class="aspect-video mb-16 rounded-xl overflow-hidden shadow-2xl shadow-maroon-500/5 bg-cream-dark">
+            <img
+              src={cloudinaryImage(post.cover.url, 1200, 675)}
+              alt={post.coverAlt || post.title}
+              width="1200"
+              height="675"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        )
+      }
 
       <div
         class="prose prose-lg prose-blue max-w-none
         prose-headings:italic prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-maroon-900
         prose-p:text-neutral prose-p:leading-relaxed
         prose-strong:text-maroon-900"
-      >
-        <Content />
-      </div>
+        set:html={html}
+      />
     </div>
   </article>
 </Layout>

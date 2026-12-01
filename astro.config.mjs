@@ -2,18 +2,22 @@
 import { defineConfig } from "astro/config";
 
 import node from "@astrojs/node";
+import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
 
-// GitHub Pages (por defecto) usa el subpath; en Docker se compila con BASE_PATH="/".
-// Se usa `||` y no `??` porque una variable vacía también debe caer al default.
-const base = process.env.BASE_PATH || "/cer-molina-ser";
-const site = process.env.SITE_URL || "https://vandalieu06.github.io";
+// Vercel y local comparten la misma raíz. `BASE_PATH` queda solo como override
+// para un hosting bajo subpath; no hay herencia de GitHub Pages.
+const isVercel = process.env.VERCEL === "1";
+const rawBase = process.env.BASE_PATH || "/";
+const base = rawBase === "/" ? "/" : rawBase.replace(/\/+$/, "");
+const site =
+  process.env.SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:4321");
 
-// El backoffice necesita renderizado bajo demanda, así que el adaptador de Node
-// está siempre presente. Para que GitHub Pages y Docker sigan publicando solo la
-// web pública, el cliente estático se queda en dist/ y el servidor SSR va a
-// dist-server/ (ignorado por Git y fuera del artefacto de Pages).
-// https://<username>.github.io/<my-repo>
+// El backoffice necesita renderizado bajo demanda. En local se usa el adaptador
+// de Node y el cliente estático queda en dist/ con el servidor en dist-server/.
+// En Vercel manda @astrojs/vercel: no se fijan build.client/build.server porque
+// el adaptador genera .vercel/output.
 // https://astro.build/config
 export default defineConfig({
   vite: {
@@ -21,11 +25,15 @@ export default defineConfig({
   },
   site,
   base,
-  adapter: node({ mode: "standalone" }),
-  build: {
-    client: ".",
-    server: "../dist-server",
-  },
+  adapter: isVercel ? vercel({ imageService: false }) : node({ mode: "standalone" }),
+  ...(isVercel
+    ? {}
+    : {
+        build: {
+          client: ".",
+          server: "../dist-server",
+        },
+      }),
   session: false,
   devToolbar: {
     enabled: false,

@@ -47,3 +47,6 @@ prototypes/web/.agents/
 
 # nota local de tareas (no se sube)
 TODO.md
+
+# datos públicos generados en cada build (no se commitean)
+src/data/public/

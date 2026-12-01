@@ -18,7 +18,7 @@ diseño B, crear la ficha pública y preparar el despliegue en Vercel. Por eso l
 Poner en marcha la web pública con el **diseño B aprobado** y el contenido real que ya vive en
 Firestore, para que CER pueda corregir textos y comportamientos probando front y backoffice a la
 vez. De momento todo se prueba en **localhost**; Vercel se conecta después. GitHub Pages queda
-descartado para esta fase.
+descartado de forma definitiva: no habrá subpath ni despliegue en Pages.
 
 ## Punto de partida
 
@@ -38,7 +38,7 @@ descartado para esta fase.
 
 ## Decisiones ya tomadas
 
-1. **Vercel, no GitHub Pages.** La web pública y el backoffice irán al **mismo proyecto y la misma
+1. **Vercel, sin GitHub Pages.** La web pública y el backoffice irán al **mismo proyecto y la misma
    build** de Vercel. De momento solo se prueba en localhost; la URL de Vercel se usará para las
    pruebas y más adelante se conectará un dominio propio.
 2. **Equipo pendiente visible.** Los roles sin nombre o sin foto se muestran como «Pendiente de
@@ -77,8 +77,8 @@ descartado para esta fase.
 - La web pública es **estática**. El navegador no habla con Firestore.
 - Firestore sigue siendo la fuente de verdad; el backoffice escribe con el Admin SDK.
 - Cloudinary es la única media. No se usa Firebase Storage.
-- `getPath()` para enlaces y assets internos. En local se mantiene `/cer-molina-ser`; en Vercel se
-  usará `/` y `getPath()` absorbe el cambio.
+- `getPath()` para enlaces y assets internos. La base es `/` en local, Vercel y Docker; `BASE_PATH`
+  queda solo como override opcional.
 - Copy en español, sin em dash. Un solo `h1` por página, alt en imágenes, foco visible.
 - No se rompe el backoffice ni sus tests.
 - Las URLs actuales que ya funcionan se conservan o se redirigen.
@@ -109,7 +109,7 @@ descartado para esta fase.
 
 1. Publicar o editar en el backoffice.
 2. `pnpm sync:public`.
-3. `pnpm dev` y revisar la web en `http://localhost:4321/cer-molina-ser`.
+3. `pnpm dev` y revisar la web en `http://localhost:4321/`.
 4. Ajustar textos y comportamientos con CER.
 
 ### Dos proyectos Vercel
@@ -280,4 +280,4 @@ Visibilidad:
 > aplicar el diseño B, crear la ficha pública y preparar Vercel, probando todo en localhost. Sigue
 > el flujo SDD: crea las specs de 0.3.0 que correspondan a este brief, déjalas en `proposed` y
 > espera mi aprobación antes de escribir código. No inventes contenido, nombres ni textos legales.
-> Usa `getPath()` y mantén el `base`.
+> Usa `getPath()` y mantén la base `/`.

@@ -1,0 +1,24 @@
+---
+import Layout from "@layouts/Layout.astro";
+import ListadoAdoptados from "@components/adopciones/ListadoAdoptados.astro";
+import { getCats } from "@lib/public/load";
+import { catsByStatus, paginate } from "@lib/public/select";
+
+export function getStaticPaths() {
+  const adoptados = catsByStatus(getCats(), "adopted");
+  const { pages } = paginate(adoptados, 1);
+
+  return Array.from({ length: Math.max(0, pages - 1) }, (_, index) => {
+    const page = index + 2;
+    return { params: { page: String(page) }, props: { page } };
+  });
+}
+
+const { page } = Astro.props;
+const adoptados = catsByStatus(getCats(), "adopted");
+const paginated = paginate(adoptados, page);
+---
+
+<Layout title={`Gatos adoptados · Página ${paginated.page} | CER Molina Segura`}>
+  <ListadoAdoptados paginated={paginated} />
+</Layout>
