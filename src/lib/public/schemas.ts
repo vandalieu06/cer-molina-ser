@@ -26,6 +26,7 @@ export const publicCatSchema = z.object({
   status: catStatusSchema,
   sex: catSexSchema,
   age: z.string().trim().max(40).default(""),
+  color: z.string().trim().max(80).default(""),
   character: z.string().trim().max(160).default(""),
   note: z.string().trim().max(600).default(""),
   description: z.string().trim().max(4000).default(""),
