@@ -60,10 +60,14 @@ falta:
 4. No configurar salida manual: la gestiona el adaptador de Vercel.
 5. Variables por proyecto:
    - Dev: Firebase dev, Cloudinary dev, `BASE_PATH=/`, `SITE_URL=https://<dev>.vercel.app`,
-     `ADMIN_INSECURE_COOKIE=0`.
+     `ADMIN_INSECURE_COOKIE=0`, `PUBLIC_RESOURCE_PLACEHOLDERS=1` (solo dev) y
+     `VERCEL_DEPLOY_HOOK_URL=<hook del proyecto>`.
    - Prod: Firebase prod, Cloudinary prod, `BASE_PATH=/`, `SITE_URL=https://<dominio>`,
-     `ADMIN_INSECURE_COOKIE=0`.
-6. Primer despliegue de cada proyecto y revisar logs.
+     `ADMIN_INSECURE_COOKIE=0` y `VERCEL_DEPLOY_HOOK_URL=<hook del proyecto>`. Nunca
+     `PUBLIC_RESOURCE_PLACEHOLDERS`.
+6. Deploy Hook por proyecto: Settings > Git > Deploy Hooks, rama de producción del proyecto.
+   Guardar la URL como `VERCEL_DEPLOY_HOOK_URL`. El botón «Actualizar web» la usa.
+7. Primer despliegue de cada proyecto y revisar logs.
 
 ### Protección y pruebas del proyecto dev
 
