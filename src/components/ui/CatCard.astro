@@ -1,0 +1,91 @@
+---
+import Badge from "./Badge.astro";
+import { catImageAlt, CAT_STATUS_LABELS } from "@lib/public/select";
+import { cloudinaryImage, cloudinarySrcSet } from "@lib/public/images";
+import { getPath } from "@utils/paths";
+import type { PublicCat } from "@lib/public/schemas";
+
+interface Props {
+  cat: PublicCat;
+  href?: string;
+  showStatus?: boolean;
+  showCharacter?: boolean;
+  reveal?: boolean;
+  sizes?: string;
+  class?: string;
+}
+
+const {
+  cat,
+  href,
+  showStatus = false,
+  showCharacter = true,
+  reveal = false,
+  sizes = "(min-width: 1280px) 300px, (min-width: 768px) 45vw, 90vw",
+  class: className = "",
+} = Astro.props;
+
+const link = href ?? getPath(`/adopciones/gatos/${cat.slug}`);
+const alt = catImageAlt(cat);
+const image = cat.mainImage
+  ? cloudinaryImage(cat.mainImage.url, 560, 700)
+  : null;
+const srcset = cat.mainImage
+  ? cloudinarySrcSet(cat.mainImage.url, [320, 480, 640], 4 / 5)
+  : undefined;
+
+const tone =
+  cat.status === "available"
+    ? "maroon"
+    : cat.status === "memory"
+      ? "dark"
+      : "cream";
+---
+
+<a
+  href={link}
+  class={`group block overflow-hidden rounded-card border border-line bg-paper shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card ${className}`}
+  data-reveal={reveal ? true : undefined}
+>
+  <figure class="relative aspect-[4/5] overflow-hidden bg-soft">
+    {
+      image ? (
+        <img
+          src={image}
+          srcset={srcset}
+          sizes={sizes}
+          alt={alt}
+          width="560"
+          height="700"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <div class="flex h-full items-center justify-center text-sm font-semibold text-muted">
+          Foto pendiente
+        </div>
+      )
+    }
+    {
+      showStatus && (
+        <span class="absolute left-4 top-4">
+          <Badge tone={tone}>{CAT_STATUS_LABELS[cat.status]}</Badge>
+        </span>
+      )
+    }
+  </figure>
+  <div class="p-5">
+    <div class="flex items-start justify-between gap-3">
+      <h3 class="text-lg font-extrabold leading-tight text-deep">{cat.name}</h3>
+      {cat.age && <span class="shrink-0 text-xs font-semibold text-muted">{cat.age}</span>}
+    </div>
+    {
+      showCharacter && cat.character && (
+        <p class="mt-1.5 line-clamp-2 text-sm leading-snug text-muted">
+          {cat.character}
+        </p>
+      )
+    }
+  </div>
+</a>

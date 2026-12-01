@@ -1,0 +1,17 @@
+---
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className = "" } = Astro.props;
+---
+
+<div
+  class={`rail ${className}`}
+  role="region"
+  aria-label={label}
+  tabindex="0"
+>
+  <slot />
+</div>
