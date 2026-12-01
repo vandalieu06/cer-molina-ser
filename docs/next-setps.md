@@ -1,5 +1,7 @@
 # Próximos pasos
 
+Plan detallado de la integración web: [`docs/brief-web-0.3.0.md`](./brief-web-0.3.0.md).
+
 ## Estado
 
 La versión **0.2.0** deja el backoffice funcionando en local: login, roles, gatos, noticias,
@@ -15,9 +17,9 @@ web pública no ha cambiado.
 4. **Sustituir los tres nombres inventados del equipo** (`Equipo.astro`) por los roles reales y
    las personas que CER confirme. Es la deuda conocida que se arrastra desde 0.1.0.
 5. **Caché con tags y revalidación** al publicar contenido.
-6. **Hosting definitivo**: decidir Vercel (o alternativa) para el admin, con `@astrojs/vercel`.
-   Mantener GitHub Pages para la web pública o moverla, según coste y dominio.
-7. **Decidir el futuro de Docker/Dokploy** una vez elegido el hosting.
+6. **Hosting definitivo**: Vercel para la web y el admin, con `@astrojs/vercel`. El proyecto dev
+   despliega `develop`; producción queda pendiente. GitHub Pages está descartado.
+7. **Decidir el futuro de Docker/Dokploy** una vez Vercel esté estable.
 8. **Conexión de la caché pública con Cloudinary** (`f_auto`, `q_auto`) y revisión de créditos.
 
 ## Deudas y avisos

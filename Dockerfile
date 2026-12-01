@@ -17,9 +17,8 @@ RUN pnpm install --frozen-lockfile
 
 COPY . .
 
-# BASE_PATH="/" sirve el sitio en la raíz del dominio (Traefik). No es un ARG a propósito:
-# un build con subpath generaría rutas /cer-molina-ser/* que este nginx (root plano) no sirve.
-# Sin variable, astro.config.mjs mantiene el subpath de GitHub Pages.
+# BASE_PATH="/" sirve el sitio en la raíz del dominio (Traefik). Es el valor por defecto
+# de astro.config.mjs; se deja explícito para que la imagen no dependa de variables externas.
 ENV BASE_PATH=/
 ARG SITE_URL
 

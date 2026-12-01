@@ -59,6 +59,7 @@ const ACTION_TONES: Record<AuditAction, string> = {
   deactivate: "badge-clay",
   revoke: "badge-clay",
   login: "badge-sage",
+  rebuild: "badge-sage",
 };
 
 const countByCollection = (key: AuditCollection | "all") =>
@@ -71,6 +72,7 @@ const tabs: { key: AuditCollection | "all"; label: string }[] = [
   { key: "team", label: "Equipo" },
   { key: "resources", label: "Recursos" },
   { key: "users", label: "Usuarios" },
+  { key: "site", label: "Web" },
 ];
 
 function listUrl(overrides: Record<string, string | undefined> = {}): string {
@@ -91,6 +93,7 @@ function detailHref(entry: (typeof entries)[number]): string | null {
     team: "/admin/equipo",
     resources: "/admin/recursos",
     users: "/admin/usuarios",
+    site: "/admin",
   };
   if (!entry.docId) return null;
   return getPath(`${base[entry.collection]}/${entry.docId}`);

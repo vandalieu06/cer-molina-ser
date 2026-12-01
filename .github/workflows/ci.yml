@@ -1,10 +1,9 @@
 name: CI
 
 on:
-  push:
-    branches: [develop]
   pull_request:
-    branches: [develop, main]
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -34,5 +33,5 @@ jobs:
       - name: Tests
         run: pnpm test
 
-      - name: Build
-        run: pnpm build
+      # El build necesita el snapshot público de Firestore. CI no tiene secretos:
+      # lo valida Vercel en cada deploy con el entorno del proyecto.

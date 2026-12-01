@@ -124,7 +124,7 @@ async function main(): Promise<void> {
     console.log("Cámbiala al entrar o pide un restablecimiento. Borra el archivo cuando la hayas usado.");
   }
 
-  console.log("\nEntra en http://localhost:4321/cer-molina-ser/admin\n");
+  console.log("\nEntra en http://localhost:4321/admin\n");
 }
 
 main().catch((error) => {

@@ -1,10 +1,9 @@
 ---
 import { Download } from "@lucide/astro";
-const documentos = [
-  { nombre: "Guía del Voluntario 2025", peso: "1.2 MB" },
-  { nombre: "Protocolo de Seguridad Alimentadores", peso: "850 KB" },
-  { nombre: "Estatutos de la Asociación", peso: "2.1 MB" },
-];
+import { getResources } from "@lib/public/load";
+import { resourcesForSection } from "@lib/public/select";
+
+const documentos = resourcesForSection(getResources(), "voluntariado");
 ---
 
 <section class="py-16 bg-cream flex justify-center border-b border-cream-dark">
@@ -12,27 +11,39 @@ const documentos = [
     <h2 class="text-2xl font-bold text-maroon-900 italic mb-8 font-serif">
       Documentación de interés
     </h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      {
-        documentos.map((doc) => (
-          <a
-            href="#"
-            class="flex items-center justify-between p-4 bg-white border border-cream-dark rounded-xl hover:border-maroon-500 transition-colors group"
-          >
-            <div class="flex items-center gap-3">
-              <div class="p-2 bg-maroon-50 text-maroon-500 rounded-lg group-hover:bg-maroon-500 group-hover:text-white transition-colors">
-                <Download size={20} />
+
+    {
+      documentos.length === 0 ? (
+        <p class="text-neutral font-sans max-w-xl">
+          CER está preparando estos documentos. Cuando estén disponibles se
+          publicarán aquí.
+        </p>
+      ) : (
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {documentos.map((doc) => (
+            <a
+              href={doc.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-4 bg-white border border-cream-dark rounded-xl hover:border-maroon-500 transition-colors group"
+            >
+              <div class="flex items-center gap-3">
+                <div class="p-2 bg-maroon-50 text-maroon-500 rounded-lg group-hover:bg-maroon-500 group-hover:text-white transition-colors">
+                  <Download size={20} aria-hidden="true" />
+                </div>
+                <div>
+                  <p class="font-bold text-maroon-900 text-sm leading-tight font-sans">
+                    {doc.title}
+                  </p>
+                  <p class="text-xs text-neutral-light font-sans">
+                    {doc.placeholder ? "Documento de ejemplo" : "Abrir documento"}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p class="font-bold text-maroon-900 text-sm leading-tight font-sans">
-                  {doc.nombre}
-                </p>
-                <p class="text-xs text-neutral-light font-sans">{doc.peso}</p>
-              </div>
-            </div>
-          </a>
-        ))
-      }
-    </div>
+            </a>
+          ))}
+        </div>
+      )
+    }
   </div>
 </section>

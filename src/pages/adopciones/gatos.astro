@@ -1,83 +1,60 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import GaleriaGatos from "@components/adopciones/GaleriaGatos.astro";
-import type { ImageMetadata } from "astro";
+import { getCats } from "@lib/public/load";
+import { catsByStatus } from "@lib/public/select";
+import { getPath } from "@utils/paths";
 
-interface ImageData {
-  src: ImageMetadata;
-  alt: string;
-}
-
-const imageModules = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/assets/fichas_gatos/**/*.webp",
-  { eager: true },
-);
-
-// Nombres con acento que el slug del fichero no puede representar.
-const ACENTOS: Record<string, string> = {
-  ambar: "Ámbar",
-  felix: "Félix",
-  lia: "Lía",
-  lulu: "Lulú",
-  principe: "Príncipe",
-  tarzan: "Tarzán",
-};
-
-// slug → nombre visible: "ambar" → "Ámbar", "greta-2" → "Greta (2)"
-function prettyName(slug: string): string {
-  const dup = slug.match(/^(.*)-(\d+)$/);
-  const base = dup ? dup[1] : slug;
-  const nombre = ACENTOS[base] ?? base.charAt(0).toUpperCase() + base.slice(1);
-  return dup ? `${nombre} (${dup[2]})` : nombre;
-}
-
-function categorize(prefix: string): ImageData[] {
-  return Object.entries(imageModules)
-    .filter(([path]) => path.includes(`/${prefix}/`))
-    .map(([path, mod]) => {
-      const filename = path.split("/").pop() || "";
-      const slug = filename.replace(/\.webp$/, "");
-      return {
-        src: mod.default,
-        alt: prettyName(slug),
-      };
-    })
-    .sort((a, b) => a.alt.localeCompare(b.alt, "es"));
-}
-
-const enAdopcion = categorize("en_adopcion");
-const adoptados = categorize("adoptados");
-const fallecidos = categorize("fallecidos_desaparecidos");
+const cats = getCats();
+const enAdopcion = catsByStatus(cats, "available");
+const adoptados = catsByStatus(cats, "adopted");
+const memoria = catsByStatus(cats, "memory");
 ---
 
-<Layout>
+<Layout title="Gatos en adopción | CER Molina Segura">
   <section class="py-24 bg-maroon-900 text-cream text-center">
     <div class="w-full xl:max-w-7xl px-6 mx-auto">
       <h1 class="text-4xl md:text-5xl font-bold font-serif mb-4">
         Gatos en adopción
       </h1>
       <p class="text-lg text-cream-dark font-sans max-w-2xl mx-auto">
-        Conoce a todos los gatos que han pasado por CER Molina Segura
+        Conoce a los gatos que buscan familia y a los que ya pasaron por CER
       </p>
     </div>
   </section>
 
   <GaleriaGatos
-    images={enAdopcion}
+    cats={enAdopcion}
     titulo="Gatos en Adopción"
     subtitulo={`${enAdopcion.length} gatos buscando un hogar`}
   />
 
-  <GaleriaGatos
-    images={adoptados}
-    titulo="Gatos Adoptados"
-    subtitulo={`${adoptados.length} gatos encontraron su familia`}
-    bgClass="bg-cream"
-  />
+  <section class="py-12 bg-white border-y border-cream-dark flex justify-center">
+    <div class="w-full xl:max-w-7xl px-6 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold text-maroon-900 italic mb-3 font-serif">
+        Ya encontraron su familia
+      </h2>
+      <p class="text-neutral font-sans mb-6 max-w-xl mx-auto">
+        {adoptados.length} gatos han pasado por CER y hoy viven en su hogar. Su
+        historial está en un apartado propio.
+      </p>
+      <a
+        href={getPath("/adopciones/adoptados")}
+        class="inline-block bg-maroon-500 text-cream px-8 py-3 rounded-xl font-bold font-sans hover:bg-maroon-600 transition-colors"
+      >
+        Ver los {adoptados.length} gatos adoptados &rarr;
+      </a>
+    </div>
+  </section>
 
-  <GaleriaGatos
-    images={fallecidos}
-    titulo="Fallecidos / Desaparecidos"
-    subtitulo={`${fallecidos.length} gatos`}
-  />
+  {
+    memoria.length > 0 && (
+      <GaleriaGatos
+        cats={memoria}
+        titulo="En memoria"
+        subtitulo="Los gatos que no olvidamos"
+        bgClass="bg-cream"
+      />
+    )
+  }
 </Layout>

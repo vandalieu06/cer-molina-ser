@@ -1,0 +1,88 @@
+---
+import GaleriaGatos from "@components/adopciones/GaleriaGatos.astro";
+import { getPath } from "@utils/paths";
+import type { Paginated } from "@lib/public/select";
+import type { PublicCat } from "@lib/public/schemas";
+
+export interface Props {
+  paginated: Paginated<PublicCat>;
+}
+
+const { paginated } = Astro.props;
+
+function pageHref(page: number): string {
+  return page <= 1
+    ? getPath("/adopciones/adoptados")
+    : getPath(`/adopciones/adoptados/pagina/${page}`);
+}
+
+const numbers = Array.from({ length: paginated.pages }, (_, index) => index + 1);
+---
+
+<section class="py-20 bg-maroon-900 text-cream">
+  <div class="w-full xl:max-w-7xl px-6 mx-auto">
+    <a
+      href={getPath("/adopciones/gatos")}
+      class="text-cream-dark/80 text-sm font-sans hover:text-white transition-colors"
+    >
+      &larr; Volver a gatos en adopción
+    </a>
+    <h1 class="text-4xl md:text-5xl font-bold font-serif mt-4 mb-3">
+      Gatos adoptados
+    </h1>
+    <p class="text-lg text-cream-dark font-sans max-w-2xl">
+      {paginated.total} gatos que pasaron por CER y hoy viven con una familia.
+      Es historial, no una lista de adopción.
+    </p>
+  </div>
+</section>
+
+<GaleriaGatos
+  cats={paginated.items}
+  titulo="Historial de adopciones"
+  subtitulo={`Página ${paginated.page} de ${paginated.pages}`}
+  bgClass="bg-cream"
+/>
+
+<nav
+  class="pb-20 bg-cream flex justify-center"
+  aria-label="Paginación de gatos adoptados"
+>
+  <div class="w-full xl:max-w-7xl px-6 flex flex-wrap items-center justify-center gap-2">
+    {
+      paginated.hasPrev && (
+        <a
+          href={pageHref(paginated.page - 1)}
+          class="px-4 py-2 rounded-xl border border-cream-dark text-neutral font-sans hover:border-maroon-500 hover:text-maroon-500 transition-colors"
+        >
+          Anterior
+        </a>
+      )
+    }
+    {
+      numbers.map((page) => (
+        <a
+          href={pageHref(page)}
+          aria-current={page === paginated.page ? "page" : undefined}
+          class={`px-4 py-2 rounded-xl font-sans transition-colors ${
+            page === paginated.page
+              ? "bg-maroon-500 text-cream"
+              : "border border-cream-dark text-neutral hover:border-maroon-500 hover:text-maroon-500"
+          }`}
+        >
+          {page}
+        </a>
+      ))
+    }
+    {
+      paginated.hasNext && (
+        <a
+          href={pageHref(paginated.page + 1)}
+          class="px-4 py-2 rounded-xl border border-cream-dark text-neutral font-sans hover:border-maroon-500 hover:text-maroon-500 transition-colors"
+        >
+          Siguiente
+        </a>
+      )
+    }
+  </div>
+</nav>

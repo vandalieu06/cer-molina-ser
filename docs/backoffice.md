@@ -1,7 +1,8 @@
 # Backoffice de CER Molina Segura
 
-Guía del panel interno de la versión 0.2.0. Es un entorno **local**: no hay despliegue, la web
-pública sigue en GitHub Pages con su diseño actual y sus datos de siempre.
+Guía del panel interno. Se ejecuta en **local** con `@astrojs/node` y se despliega en el proyecto
+**dev** de Vercel con `@astrojs/vercel`, detrás de Deployment Protection. La web pública es estática
+y lee un snapshot generado desde Firestore.
 
 ## Qué incluye
 
@@ -11,19 +12,30 @@ pública sigue en GitHub Pages con su diseño actual y sus datos de siempre.
 - Subida de imágenes a Cloudinary con firma desde el servidor.
 - Editor de noticias en markdown con EasyMDE y vista previa segura.
 - Auditoría mínima en la colección `audit`.
+- Botón «Actualizar web» para lanzar el rebuild de Vercel con el contenido actual.
 
-## Arquitectura local
+## Arquitectura
 
 - **Astro 7** en modo estático, con las páginas del admin renderizadas bajo demanda.
-- **`@astrojs/node`** para ejecutar el admin en local. El build separa la salida:
-  - `dist/` contiene la web pública, igual que antes, y es lo que publica GitHub Pages.
+- **`@astrojs/node`** en local. El build separa la salida:
+  - `dist/` contiene la web pública.
   - `dist-server/` contiene el servidor del admin y no se publica.
+- **`@astrojs/vercel`** en Vercel: genera `.vercel/output` y sirve el admin como funciones.
 - **Firebase Admin SDK** solo en servidor. El navegador nunca recibe credenciales de Firebase.
 - **Firestore** y **Firebase Auth** del proyecto de desarrollo `cer-molina-de-segura-dev`.
 - **Cloudinary** como única media. No se usa Firebase Storage.
-- El admin vive en `/cer-molina-ser/admin` porque el sitio mantiene su `base`. No se cambia.
+- El admin vive en `/admin`; la base es `/` en todos los entornos.
 
 Las reglas de Firestore están en **deny total** para el cliente: todo pasa por el servidor.
+
+## Datos públicos y rebuild
+
+- La web pública no lee Firestore: lee `src/data/public/`, generado por `pnpm sync:public`.
+- En local, ejecuta `pnpm sync:public` antes de `pnpm dev` o `pnpm build`.
+- En Vercel, `vercel.json` ejecuta `pnpm sync:public && pnpm build` en cada deploy.
+- Después de publicar o cambiar contenido, pulsa **Actualizar web** en la barra superior. Llama a
+  `VERCEL_DEPLOY_HOOK_URL` y la web se actualiza en 1 o 2 minutos.
+- El botón tiene un cooldown de dos minutos para no encadenar builds.
 
 ## Requisitos
 
@@ -77,7 +89,7 @@ Una cuenta de Auth sin documento en `users/{uid}` no puede entrar, y una cuenta 
 
 ## Acceso y roles
 
-- URL local: `http://localhost:4321/cer-molina-ser/admin`.
+- URL local: `http://localhost:4321/admin`.
 - **Administración**: todo, incluidos usuarios, publicación y archivado.
 - **Editora**: crea y edita contenido, publica y despublica, y activa recursos. No archiva y no
   entra en Usuarios ni en Actividad.
@@ -185,7 +197,8 @@ pnpm backup --restore ~/backups/cer-molina-segura/<archivo>.json --yes
 
 | Comando | Uso |
 | --- | --- |
-| `pnpm dev` | Desarrollo con admin en `/cer-molina-ser/admin` |
+| `pnpm dev` | Desarrollo con admin en `/admin` |
+| `pnpm sync:public` | Genera el snapshot público desde Firestore |
 | `pnpm env:check` | Diagnóstico de variables, Firebase, Auth y Cloudinary |
 | `pnpm user:create --email ... --name ... --role ...` | Primera cuenta |
 | `pnpm seed` | Contenido real |
@@ -200,6 +213,15 @@ El admin lee `.env` en tiempo de ejecución, no al compilar. `dist-server/` no c
 CI puede compilar sin credenciales. `pnpm build` limpia `dist-server/` antes de compilar para no
 dejar restos antiguos; `pnpm preview` lee `.env` desde la raíz del proyecto al arrancar.
 
+## Rebuild de la web
+
+- Crea un **Deploy Hook** en Vercel: Settings > Git > Deploy Hooks, rama `develop`, nombre
+  `admin-rebuild`.
+- Guarda la URL como `VERCEL_DEPLOY_HOOK_URL` en el entorno de Production del proyecto dev y en
+  `.env` local si vas a probarlo.
+- El botón «Actualizar web» del Topbar la usa. Si falta la variable, el panel muestra un error claro.
+- El hook es un secreto de servidor: no lo pongas en código ni lo imprimas.
+
 ## Errores frecuentes
 
 - **`FIREBASE_PRIVATE_KEY` inválida**: revisa que esté en una línea y con `\n` escapados.
@@ -211,6 +233,7 @@ dejar restos antiguos; `pnpm preview` lee `.env` desde la raíz del proyecto al 
   `true`.
 - **Cambios que no se ven tras editar**: reinicia `pnpm dev`. Vite puede quedarse con el module
   runner cerrado tras muchos cambios.
-- **Rutas rotas**: el admin también usa `getPath()`; no escribas `/admin` a mano.
-- **No se publica nada en la web**: es correcto en 0.2.0. La web pública no lee Firestore hasta
-  0.3.0.
+- **Rutas rotas**: el admin también usa `getPath()`; no escribas rutas a mano.
+- **La web no refleja un cambio**: pulsa «Actualizar web» o revisa `VERCEL_DEPLOY_HOOK_URL`. Si el
+  build falla, el error está en el log de Vercel.
+- **Faltan datos públicos al arrancar**: ejecuta `pnpm sync:public`.

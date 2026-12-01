@@ -1,5 +1,5 @@
 ---
-import { ExternalLink, Menu } from "@lucide/astro";
+import { ExternalLink, Menu, RefreshCw } from "@lucide/astro";
 
 import type { Crumb } from "@layouts/AdminLayout.astro";
 import type { SessionUser } from "@lib/auth/types";
@@ -42,6 +42,16 @@ const roleLabel = user.role === "admin" ? "Administración" : "Editora";
   </nav>
 
   <div class="topbar-right">
+    <button
+      class="topbar-link topbar-rebuild"
+      type="button"
+      data-rebuild-button
+      title="Regenera la web pública con el contenido actual"
+    >
+      <RefreshCw width="15" height="15" aria-hidden="true" />
+      Actualizar web
+    </button>
+    <span class="topbar-status" data-rebuild-status aria-live="polite"></span>
     <span class={`chip ${user.role === "admin" ? "chip-admin" : "chip-editor"}`}>{roleLabel}</span>
     <a class="topbar-link" href={getPath("/")}>
       Ver web
@@ -49,3 +59,50 @@ const roleLabel = user.role === "admin" ? "Administración" : "Editora";
     </a>
   </div>
 </header>
+
+<style>
+  .topbar-rebuild {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .topbar-rebuild:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .topbar-status {
+    max-width: 230px;
+    font: 600 11px/1.25 "Montserrat", sans-serif;
+    color: var(--adm-muted, #6b6b6b);
+  }
+
+  @media (max-width: 900px) {
+    .topbar-status {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { actions } from "astro:actions";
+
+  const button = document.querySelector<HTMLButtonElement>("[data-rebuild-button]");
+  const status = document.querySelector<HTMLElement>("[data-rebuild-status]");
+
+  button?.addEventListener("click", async () => {
+    if (!button || !status) return;
+
+    button.disabled = true;
+    status.textContent = "Pidiendo actualización…";
+
+    const { error } = await actions.rebuild.publicSite(new FormData());
+
+    status.textContent = error
+      ? error.message
+      : "Pedido enviado. La web se actualizará en 1 o 2 minutos.";
+    button.disabled = false;
+  });
+</script>
