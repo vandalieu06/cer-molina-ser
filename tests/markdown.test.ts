@@ -33,4 +33,11 @@ describe("render de markdown", () => {
   it("permite markdown vacío sin romper", () => {
     expect(renderMarkdown("")).toBe("");
   });
+
+  it("sustituye los em dash por guiones", () => {
+    const html = renderMarkdown("Un gato —invisible— vuelve a casa");
+
+    expect(html).not.toContain("—");
+    expect(html).toContain("-");
+  });
 });

@@ -1,0 +1,51 @@
+---
+import Container from "@components/ui/Container.astro";
+import Button from "@components/ui/Button.astro";
+import { getPath } from "@utils/paths";
+---
+
+<section class="relative overflow-hidden bg-gold-light py-16 text-deep md:py-20" aria-labelledby="voluntariado-cierre-title">
+  <div
+    class="pointer-events-none absolute -bottom-56 -right-40 h-[34rem] w-[34rem] rounded-full border border-deep/10"
+    aria-hidden="true"
+  >
+    <div class="absolute inset-16 rounded-full border border-deep/10"></div>
+    <div class="absolute inset-32 rounded-full border border-deep/10"></div>
+  </div>
+
+  <Container>
+    <div class="relative grid gap-8 md:grid-cols-[1fr_17rem] md:items-end md:gap-14" data-stagger>
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.17em] text-deep/70">
+          Únete
+        </p>
+        <h2 id="voluntariado-cierre-title" class="mt-3 max-w-[16ch] text-3xl font-extrabold tracking-tight text-deep md:text-4xl">
+          Únete a nuestra misión.
+        </h2>
+        <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-deep/80">
+          Para inscribirte, escríbenos un correo y te pediremos tus datos, tu
+          experiencia y tus áreas de interés. Después hablamos contigo para una
+          entrevista.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <Button href="mailto:cermolinadesegura@gmail.com" external>
+            Escríbenos
+          </Button>
+          <Button href={getPath("/donaciones")} variant="ghost">
+            Donar
+          </Button>
+        </div>
+      </div>
+
+      <div class="border-t border-deep/20 pt-5">
+        <p class="text-[10px] font-bold uppercase tracking-[0.15em] text-deep">
+          Formación
+        </p>
+        <p class="mt-4 text-[12px] leading-relaxed text-deep/70">
+          La formación inicial es obligatoria y la imparte la asociación.
+          cermolinadesegura@gmail.com · Molina de Segura.
+        </p>
+      </div>
+    </div>
+  </Container>
+</section>

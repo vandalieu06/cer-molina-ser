@@ -1,0 +1,79 @@
+---
+import Container from "@components/ui/Container.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
+import CatCard from "@components/ui/CatCard.astro";
+import Rail from "@components/ui/Rail.astro";
+import { relatedCats } from "@lib/public/select";
+import { getPath } from "@utils/paths";
+import type { PublicCat } from "@lib/public/schemas";
+
+interface Props {
+  cats: PublicCat[];
+  current: PublicCat;
+  availableCount: number;
+  adoptedCount: number;
+}
+
+const { cats, current, availableCount, adoptedCount } = Astro.props;
+
+const otros = relatedCats(cats, current);
+
+const copias: Record<
+  PublicCat["status"],
+  { title: string; text: string; linkLabel: string; href: string; label: string }
+> = {
+  available: {
+    title: "Otros gatos que esperan.",
+    text: "Cambiar de gato es tan fácil como cambiar de foto.",
+    linkLabel: `Ver los ${availableCount} en adopción`,
+    href: getPath("/adopciones/gatos"),
+    label: "Otros gatos en adopción",
+  },
+  adopted: {
+    title: "Otras historias con final feliz.",
+    text: "Gatos que también pasaron por CER y hoy viven en su hogar.",
+    linkLabel: `Ver los ${adoptedCount} adoptados`,
+    href: getPath("/adopciones/adoptados"),
+    label: "Otros gatos adoptados",
+  },
+  memory: {
+    title: "Los que no olvidamos.",
+    text: "Los gatos en memoria siguen teniendo su ficha publicada.",
+    linkLabel: "Ver gatos en adopción",
+    href: getPath("/adopciones/gatos"),
+    label: "Otros gatos en memoria",
+  },
+  foster: {
+    title: "Otros gatos de CER.",
+    text: "Gatos que también están en acogida o buscan familia.",
+    linkLabel: "Ver gatos en adopción",
+    href: getPath("/adopciones/gatos"),
+    label: "Otros gatos de CER",
+  },
+};
+
+const copia = copias[current.status];
+---
+
+{
+  otros.length > 0 && (
+    <section class="border-t border-line py-14 md:py-20">
+      <Container>
+        <SectionHead
+          eyebrow="Sigue mirando"
+          title={copia.title}
+          text={copia.text}
+          href={copia.href}
+          linkLabel={copia.linkLabel}
+        />
+        <Rail label={copia.label} class="mt-8">
+          {otros.map((cat) => (
+            <div class="w-[min(78vw,286px)]">
+              <CatCard cat={cat} showStatus />
+            </div>
+          ))}
+        </Rail>
+      </Container>
+    </section>
+  )
+}

@@ -1,16 +1,19 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from "@layouts/Layout.astro";
 import Hero from "@components/voluntariado/Hero.astro";
-import TiposVolutariado from "@components/voluntariado/TiposVoluntariado.astro";
+import TiposVoluntariado from "@components/voluntariado/TiposVoluntariado.astro";
 import Compromiso from "@components/voluntariado/Compromiso.astro";
 import Descargas from "@components/voluntariado/Descargas.astro";
-import FormVoluntariados from "@components/voluntariado/FormVoluntariados.astro";
+import Cierre from "@components/voluntariado/Cierre.astro";
 ---
 
-<Layout>
+<Layout
+  title="Voluntariado"
+  description="Formas de hacerte voluntario o voluntaria en CER Molina Segura: alimentación de colonias, capturas, redes, eventos y documentación."
+>
   <Hero />
-  <TiposVolutariado />
+  <TiposVoluntariado />
   <Compromiso />
   <Descargas />
-  <FormVoluntariados />
+  <Cierre />
 </Layout>

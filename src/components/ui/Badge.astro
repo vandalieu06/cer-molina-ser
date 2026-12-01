@@ -1,0 +1,21 @@
+---
+interface Props {
+  tone?: "maroon" | "gold" | "cream" | "dark";
+  class?: string;
+}
+
+const { tone = "maroon", class: className = "" } = Astro.props;
+
+const tones = {
+  maroon: "bg-maroon-500 text-cream",
+  gold: "bg-gold text-deep",
+  cream: "bg-paper text-deep",
+  dark: "bg-deep text-cream",
+};
+---
+
+<span
+  class={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] ${tones[tone]} ${className}`}
+>
+  <slot />
+</span>

@@ -1,16 +1,23 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from "@layouts/Layout.astro";
 import Hero from "@components/sobre-nosotros/Hero.astro";
 import History from "@components/sobre-nosotros/History.astro";
 import Valores from "@components/sobre-nosotros/Valores.astro";
 import MetodoCER from "@components/sobre-nosotros/MetodoCER.astro";
+import QueHace from "@components/sobre-nosotros/QueHace.astro";
 import Equipo from "@components/sobre-nosotros/Equipo.astro";
+import Cierre from "@components/sobre-nosotros/Cierre.astro";
 ---
 
-<Layout>
+<Layout
+  title="Sobre nosotros"
+  description="CER Molina Segura es una asociación de Molina de Segura dedicada al cuidado y la gestión ética de las colonias felinas. Conoce su historia, sus valores y su equipo."
+>
   <Hero />
   <History />
   <Valores />
   <MetodoCER />
+  <QueHace />
   <Equipo />
+  <Cierre />
 </Layout>

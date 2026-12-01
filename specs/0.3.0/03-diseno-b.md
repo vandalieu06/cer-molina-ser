@@ -2,7 +2,7 @@
 code: "03"
 title: "Diseño B · Casa de acogida en la web pública"
 project: "cer-molina-ser"
-status: proposed
+status: completed
 version: "0.3.0"
 date: 2026-12-01
 tags: [spec, sdd, diseño, frontend]

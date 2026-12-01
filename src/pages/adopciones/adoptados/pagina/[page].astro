@@ -17,8 +17,11 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 const adoptados = catsByStatus(getCats(), "adopted");
 const paginated = paginate(adoptados, page);
+
+const title = `Gatos adoptados · Página ${paginated.page}`;
+const description = `Página ${paginated.page} de ${paginated.pages} del historial de adopciones de CER Molina Segura: ${paginated.total} gatos que hoy viven con una familia.`;
 ---
 
-<Layout title={`Gatos adoptados · Página ${paginated.page} | CER Molina Segura`}>
+<Layout title={title} description={description}>
   <ListadoAdoptados paginated={paginated} />
 </Layout>

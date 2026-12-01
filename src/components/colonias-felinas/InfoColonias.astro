@@ -1,69 +1,71 @@
 ---
-import { Image } from "astro:assets";
-import { Info, Heart, Users } from "@lucide/astro";
-import imgColonia from "@assets/colonia-felina.webp";
+import { ArrowRight, Heart, Users } from "@lucide/astro";
+import Container from "@components/ui/Container.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import { getPath } from "@utils/paths";
 ---
 
-<section class="py-20 bg-cream flex justify-center">
-  <div class="w-full xl:max-w-7xl px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-      <div class="relative">
-        <div
-          class="absolute -bottom-6 -right-6 w-full h-full border-2 border-maroon-500 rounded-2xl -z-10"
-        >
+<section class="py-16 md:py-24" aria-labelledby="que-son-title">
+  <Container>
+    <div class="grid gap-8 md:grid-cols-[1.18fr_0.82fr] md:gap-14" data-stagger>
+      <div>
+        <Eyebrow>Convivencia urbana</Eyebrow>
+        <h2 id="que-son-title" class="mt-3 max-w-[19ch] text-3xl font-extrabold tracking-tight text-deep md:text-4xl">
+          ¿Qué son las colonias felinas?
+        </h2>
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-muted">
+          <p>
+            Una colonia felina es un grupo de gatos comunitarios que viven en
+            libertad en un entorno humano. No son gatos abandonados que puedan
+            ser adoptados fácilmente, sino animales vinculados a su territorio.
+          </p>
+          <p>
+            Por eso la herramienta es la gestión, no la adopción: una colonia
+            esterilizada, alimentada y con seguimiento se mantiene sana y
+            estable.
+          </p>
         </div>
-        <Image
-          src={imgColonia}
-          alt="Gatos en una colonia gestionada"
-          width={1200}
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 1024px) 560px, 90vw"
-          class="rounded-2xl shadow-2xl shadow-maroon-500/5 object-cover aspect-square md:aspect-video lg:aspect-square"
-        />
       </div>
 
-      <div>
-        <span
-          class="text-gold font-semibold tracking-widest uppercase text-sm font-sans"
-          >Convivencia Urbana</span
-        >
-        <h2
-          class="text-4xl md:text-5xl font-bold text-maroon-900 tracking-tight italic mt-2 mb-6 font-serif"
-        >
-          ¿Qué son las <span
-            class="text-maroon-500 underline decoration-gold"
-            >Colonias Felinas</span
-          >?
-        </h2>
-        <p class="text-neutral text-lg leading-relaxed mb-8 font-sans">
-          Una colonia felina es un grupo de gatos comunitarios que viven en
-          libertad en un entorno humano. No son gatos abandonados que puedan ser
-          adoptados fácilmente, sino animales vinculados a su territorio.
-        </p>
-
-        <div class="space-y-6">
-          <div class="flex gap-4">
-            <div class="text-maroon-500 mt-1"><Heart size={24} /></div>
-            <div>
-              <h4 class="font-bold text-maroon-900 font-serif">Gestión Ética</h4>
-              <p class="text-neutral text-sm font-sans">
-                Se gestionan mediante el método CER, asegurando que la población
-                no crezca y que los animales estén sanos.
-              </p>
-            </div>
-          </div>
-          <div class="flex gap-4">
-            <div class="text-maroon-500 mt-1"><Users size={24} /></div>
-            <div>
-              <h4 class="font-bold text-maroon-900 font-serif">Alimentadores Autorizados</h4>
-              <p class="text-neutral text-sm font-sans">
-                Personas voluntarias formadas que mantienen la zona limpia y
-                proporcionan alimento seco exclusivamente.
-              </p>
-            </div>
+      <div class="rounded-card border border-line bg-paper p-6 shadow-soft sm:p-7">
+        <div class="grid grid-cols-[44px_minmax(0,1fr)] items-start gap-4">
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-light text-deep">
+            <Heart size={21} stroke-width={1.9} aria-hidden="true" />
+          </span>
+          <div>
+            <h3 class="text-base font-extrabold tracking-tight text-deep">
+              Gestión ética
+            </h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">
+              Se gestiona con el método CER: la población no crece y los
+              animales permanecen sanos.
+            </p>
           </div>
         </div>
+
+        <div class="mt-5 grid grid-cols-[44px_minmax(0,1fr)] items-start gap-4 border-t border-line pt-5">
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-light text-deep">
+            <Users size={21} stroke-width={1.9} aria-hidden="true" />
+          </span>
+          <div>
+            <h3 class="text-base font-extrabold tracking-tight text-deep">
+              Alimentadores autorizados
+            </h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">
+              Personas voluntarias formadas que mantienen la zona limpia y
+              proporcionan alimento seco exclusivamente.
+            </p>
+          </div>
+        </div>
+
+        <a
+          href={getPath("/voluntariado")}
+          class="mt-5 inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-maroon-500 transition-colors hover:text-maroon-600"
+        >
+          Hazte alimentador/a
+          <ArrowRight size={15} aria-hidden="true" />
+        </a>
       </div>
     </div>
-  </div>
+  </Container>
 </section>

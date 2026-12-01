@@ -1,0 +1,121 @@
+---
+import Container from "@components/ui/Container.astro";
+import EmptyState from "@components/ui/EmptyState.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
+import NewsCard from "@components/noticias/NewsCard.astro";
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
+import type { PublicPost } from "@lib/public/schemas";
+
+interface Props {
+  posts: PublicPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+<section
+  id="lista-noticias"
+  class="scroll-mt-24 py-16 md:py-24"
+  aria-labelledby="lista-noticias-title"
+>
+  <Container>
+    <div class="relative">
+      <SectionHead
+        eyebrow="Entradas publicadas"
+        title={`${posts.length === 1 ? "Una entrada" : `${posts.length} entradas`}, una a una.`}
+        text="Cada noticia conserva su etiqueta y su fecha de publicación. Recórrelas deslizando o con las flechas."
+        id="lista-noticias-title"
+        class="md:pr-28"
+      />
+
+      {
+        posts.length > 0 && (
+          <div class="mt-6 flex justify-end gap-2.5 md:absolute md:bottom-0 md:right-0 md:mt-0">
+            <button
+              type="button"
+              class="grid h-11 w-11 place-items-center rounded-full border border-line-strong bg-paper text-deep transition-colors hover:bg-maroon-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+              data-news-prev
+              aria-label="Noticia anterior"
+            >
+              <ArrowLeft size={18} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              class="grid h-11 w-11 place-items-center rounded-full border border-line-strong bg-paper text-deep transition-colors hover:bg-maroon-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+              data-news-next
+              aria-label="Noticia siguiente"
+            >
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="mt-7 md:mt-8">
+      {
+        posts.length === 0 ? (
+          <EmptyState
+            title="Todavía no hay noticias publicadas"
+            text="CER Molina Segura no ha publicado ninguna entrada todavía. Cuando lo haga, aparecerá aquí."
+            href="/contacto"
+            linkLabel="Escribir a CER"
+          />
+        ) : (
+          <div
+            class="flex gap-4 overflow-x-auto pb-2 [scroll-snap-type:x_mandatory] [scrollbar-width:none] md:gap-5"
+            role="region"
+            aria-label="Noticias publicadas, lista desplazable"
+            tabindex="0"
+            data-news-rail
+            data-stagger
+          >
+            {posts.map((post) => (
+              <NewsCard
+                post={post}
+                class="w-[min(84vw,400px)] shrink-0 snap-start"
+              />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </Container>
+</section>
+
+<script>
+  const initialized = new WeakSet<Element>();
+  function initNewsRail() {
+    const rail = document.querySelector<HTMLElement>("[data-news-rail]");
+    if (!rail || initialized.has(rail)) return;
+    initialized.add(rail);
+      const prev = document.querySelector<HTMLButtonElement>("[data-news-prev]");
+      const next = document.querySelector<HTMLButtonElement>("[data-news-next]");
+
+      const step = () => {
+        const card = rail?.querySelector<HTMLElement>("article");
+        return card ? card.offsetWidth + 20 : 420;
+      };
+
+      const update = () => {
+        if (!rail || !prev || !next) return;
+        prev.disabled = rail.scrollLeft <= 4;
+        next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+      };
+
+      prev?.addEventListener("click", () => {
+        rail?.scrollBy({ left: -step(), behavior: "smooth" });
+      });
+      next?.addEventListener("click", () => {
+        rail?.scrollBy({ left: step(), behavior: "smooth" });
+      });
+      rail?.addEventListener("scroll", update, { passive: true });
+      update();
+  }
+  document.addEventListener("astro:page-load", initNewsRail);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNewsRail, { once: true });
+  } else {
+    initNewsRail();
+  }
+</script>

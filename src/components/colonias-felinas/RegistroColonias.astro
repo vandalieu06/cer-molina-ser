@@ -1,66 +1,98 @@
 ---
-import { MapPin, ClipboardCheck, Send, ArrowRight } from "@lucide/astro";
+import { ArrowRight, Mail } from "@lucide/astro";
+import Container from "@components/ui/Container.astro";
+import Button from "@components/ui/Button.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
+import { getPath } from "@utils/paths";
 
 const pasos = [
   {
-    icon: MapPin,
     title: "Localización",
-    desc: "Identifica el punto exacto de la colonia y el número aproximado de ejemplares.",
+    text: "Identifica el punto exacto de la colonia y el número aproximado de ejemplares.",
   },
   {
-    icon: ClipboardCheck,
     title: "Documentación",
-    desc: "Prepara fotos del lugar y una breve descripción del estado de los gatos.",
+    text: "Prepara fotos del lugar y una breve descripción del estado de los gatos.",
   },
   {
-    icon: Send,
-    title: "Solicitud Oficial",
-    desc: "Envía el formulario de registro para que el Ayuntamiento y CER Molina autoricen la gestión.",
+    title: "Solicitud y autorización",
+    text: "Pide el modelo de registro, complétalo con la localización y las fotos, y preséntalo para que el Ayuntamiento y CER Molina autoricen la gestión.",
   },
 ];
 ---
 
-<section class="py-20 bg-cream flex justify-center border-t border-cream-dark">
-  <div class="w-full xl:max-w-7xl px-6">
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <h2
-        class="text-3xl md:text-4xl font-bold text-maroon-900 italic tracking-tight mb-4 font-serif"
-      >
-        ¿Conoces una colonia sin registrar?
-      </h2>
-      <p class="text-neutral text-lg font-sans">
-        El registro es el primer paso para proteger a los gatos y obtener el
-        carnet oficial de alimentador/a.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-      {
-        pasos.map((paso, index) => (
-          <div class="bg-white p-8 rounded-2xl border border-cream-dark shadow-sm relative z-10">
-            <div class="w-14 h-14 bg-maroon-500 text-white rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-maroon-500/10">
-              <paso.icon size={28} />
-            </div>
-            <h3 class="text-xl font-bold text-maroon-900 mb-2 font-serif">
-              {index + 1}. {paso.title}
-            </h3>
-            <p class="text-neutral text-sm leading-relaxed font-sans">{paso.desc}</p>
-          </div>
-        ))
-      }
-    </div>
-
-    <div class="mt-16 flex justify-center">
-      <a
-        href="/recursos"
-        class="group flex items-center gap-3 px-8 py-4 bg-maroon-500 text-white font-bold rounded-2xl hover:bg-maroon-600 transition-all shadow-xl font-sans"
-      >
-        Descargar modelo de registro
-        <ArrowRight
-          size={20}
-          class="group-hover:translate-x-2 transition-transform"
+<section
+  id="registro"
+  class="scroll-mt-24 border-y border-line bg-paper py-16 md:py-24"
+  aria-labelledby="registro-title"
+>
+  <Container>
+    <div class="grid gap-8 md:grid-cols-[1.12fr_0.88fr] md:gap-14" data-stagger>
+      <div>
+        <SectionHead
+          eyebrow="Registro municipal"
+          title="¿Conoces una colonia sin registrar?"
+          text="Registrar una colonia es el primer paso para protegerla: habilita el carnet oficial de alimentador/a y la gestión de sus gatos."
+          id="registro-title"
         />
-      </a>
+
+        <ol class="mt-6">
+          {
+            pasos.map((paso, index) => (
+              <li class="grid grid-cols-[46px_minmax(0,1fr)] gap-4 border-t border-line py-4 last:border-b">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-maroon-500 text-lg font-black text-cream">
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 class="text-lg font-bold tracking-tight text-deep">
+                    {paso.title}
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">
+                    {paso.text}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <aside class="self-start rounded-card border border-line bg-cream p-6 shadow-soft sm:p-7 md:sticky md:top-28">
+        <Eyebrow>El trámite</Eyebrow>
+        <h3 class="mt-2 text-xl font-extrabold tracking-tight text-deep">
+          Tres pasos y un carnet.
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          La gestión la autorizan conjuntamente el Ayuntamiento de Molina de
+          Segura y CER Molina Segura.
+        </p>
+        <div class="mt-5">
+          <Button
+            href="mailto:cermolinadesegura@gmail.com?subject=Modelo%20de%20registro%20de%20colonia"
+            external
+          >
+            <Mail size={16} aria-hidden="true" />
+            Pedir el modelo
+          </Button>
+        </div>
+        <p class="mt-4 flex flex-wrap items-center gap-2 text-[11px] leading-relaxed text-muted">
+          <span class="inline-flex items-center rounded-full border border-gold/55 bg-gold-light px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-deep">
+            Pendiente de CER
+          </span>
+          El modelo descargable llegará a <a
+            href={getPath("/recursos")}
+            class="inline-flex min-h-11 items-center font-bold text-maroon-500 underline underline-offset-4"
+          >Recursos</a>.
+        </p>
+        <a
+          href="mailto:cermolinadesegura@gmail.com"
+          class="mt-1 inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-maroon-500"
+        >
+          ¿Dudas? Escríbenos
+          <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      </aside>
     </div>
-  </div>
+  </Container>
 </section>

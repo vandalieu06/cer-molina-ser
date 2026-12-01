@@ -1,59 +1,86 @@
 ---
-import { Package, ShieldAlert } from "@lucide/astro";
+import { ArrowRight, Building, HeartHandshake, Package } from "@lucide/astro";
+import Container from "@components/ui/Container.astro";
+
+const material = [
+  "Pienso seco y latas",
+  "Medicación básica",
+  "Mantas",
+  "Transportines",
+  "Arena",
+];
 ---
 
-<section class="py-20 bg-maroon-900 text-white flex justify-center">
-  <div class="w-full xl:max-w-7xl px-6 grid grid-cols-1 lg:grid-cols-2 gap-12">
-    <div
-      class="bg-white/5 p-8 rounded-2xl border border-maroon-700/30 backdrop-blur-sm"
-    >
-      <div class="flex items-center gap-4 mb-6">
-        <Package class="text-gold" size={32} />
-        <h2 class="text-3xl font-bold italic tracking-tight font-serif">Material</h2>
-      </div>
-      <p class="text-cream-dark/70 mb-6 leading-relaxed font-sans">
-        No todo es dinero. Necesitamos suministros constantes para nuestras
-        colonias y casas de acogida:
-      </p>
-      <ul class="grid grid-cols-2 gap-3 text-sm font-sans">
-        <li class="flex items-center gap-2">🔹 Pienso seco y latas</li>
-        <li class="flex items-center gap-2">🔹 Medicación básica</li>
-        <li class="flex items-center gap-2">🔹 Mantas y transportines</li>
-        <li class="flex items-center gap-2">🔹 Arena para gatos</li>
-      </ul>
-      <p class="mt-8 text-gold font-bold text-sm font-sans">
-        Puntos de recogida en Molina:
-        <span class="text-white font-normal underline">
-          Clínica Veterinaria X, Tienda Y.
+<section class="border-b border-line bg-paper pb-16 md:pb-24" aria-labelledby="otros-apoyos-title">
+  <Container>
+    <h2 id="otros-apoyos-title" class="sr-only">Otras formas de ayudar</h2>
+    <div class="grid gap-4 md:grid-cols-3 md:gap-5" data-stagger>
+      <article class="rounded-card border border-line bg-paper p-6">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-light text-deep">
+          <Package size={21} stroke-width={1.9} aria-hidden="true" />
         </span>
-      </p>
-    </div>
+        <h3 class="mt-4 text-xl font-extrabold tracking-tight text-deep">
+          Material
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Lo que más se necesita en casas de acogida y colonias.
+        </p>
+        <ul class="mt-4 flex flex-wrap gap-1.5">
+          {
+            material.map((item) => (
+              <li class="rounded-full bg-soft px-2.5 py-1 text-[11px] font-semibold text-ink">
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-4 flex flex-wrap items-center gap-2 text-[11px] leading-relaxed text-muted">
+          <span class="inline-flex items-center rounded-full border border-gold/55 bg-gold-light px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-deep">
+            Pendiente de CER
+          </span>
+          Puntos de recogida
+        </p>
+      </article>
 
-    <div
-      class="bg-white/5 p-8 rounded-2xl border border-maroon-700/30 backdrop-blur-sm"
-    >
-      <div class="flex items-center gap-4 mb-6">
-        <ShieldAlert class="text-gold" size={32} />
-        <h2 class="text-3xl font-bold italic tracking-tight font-serif">Apadrina</h2>
-      </div>
-      <p class="text-cream-dark/70 mb-6 leading-relaxed font-sans">
-        Si no puedes adoptar, puedes apadrinar a un gato específico o una
-        colonia entera, cubriendo sus gastos mensuales.
-      </p>
-      <div class="space-y-4">
-        <p
-          class="text-sm bg-maroon-700/30 p-4 rounded-xl border border-maroon-500/50 font-sans"
-        >
-          Recibirás fotos exclusivas y actualizaciones periódicas sobre el
-          estado de tu ahijado/a.
+      <article class="rounded-card border border-line bg-paper p-6">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-light text-deep">
+          <HeartHandshake size={21} stroke-width={1.9} aria-hidden="true" />
+        </span>
+        <h3 class="mt-4 text-xl font-extrabold tracking-tight text-deep">
+          Apadrinamiento
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Si no puedes adoptar, puedes apadrinar a un gato o una colonia.
+          Escríbenos y CER te cuenta cómo funciona.
         </p>
         <a
-          href="mailto:cermolinadesegura@gmail.com"
-          class="inline-block text-white font-bold border-b-2 border-gold pb-1 font-sans"
+          href="mailto:cermolinadesegura@gmail.com?subject=Apadrinamiento%20en%20CER"
+          class="mt-4 inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-maroon-500 transition-colors hover:text-maroon-600"
         >
-          Solicitar información de apadrinamiento
+          Escríbenos
+          <ArrowRight size={15} aria-hidden="true" />
         </a>
-      </div>
+      </article>
+
+      <article class="rounded-card border border-line bg-paper p-6">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-light text-deep">
+          <Building size={21} stroke-width={1.9} aria-hidden="true" />
+        </span>
+        <h3 class="mt-4 text-xl font-extrabold tracking-tight text-deep">
+          Empresas y colaboraciones
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          ¿Eres una empresa o un comercio? Escríbenos para colaborar con CER
+          Molina Segura.
+        </p>
+        <a
+          href="mailto:cermolinadesegura@gmail.com?subject=Colaboraci%C3%B3n%20con%20CER"
+          class="mt-4 inline-flex min-h-11 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-maroon-500 transition-colors hover:text-maroon-600"
+        >
+          Escribir a CER
+          <ArrowRight size={15} aria-hidden="true" />
+        </a>
+      </article>
     </div>
-  </div>
+  </Container>
 </section>

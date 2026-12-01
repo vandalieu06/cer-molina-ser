@@ -1,0 +1,56 @@
+---
+import Container from "@components/ui/Container.astro";
+import SectionHead from "@components/ui/SectionHead.astro";
+import CatCard from "@components/ui/CatCard.astro";
+import EmptyState from "@components/ui/EmptyState.astro";
+import { getCats } from "@lib/public/load";
+import { catsByStatus } from "@lib/public/select";
+import { getPath } from "@utils/paths";
+
+const available = catsByStatus(getCats(), "available");
+const total = available.length;
+const featured = available.filter((cat) => cat.featured);
+const cards = (featured.length > 0 ? featured : available).slice(0, 4);
+---
+
+<section class="py-16 lg:py-26" aria-labelledby="gatos-title">
+  <Container>
+    <div data-reveal>
+      <SectionHead
+        id="gatos-title"
+        eyebrow="Los que esperan"
+        title={`${total} gatos. ${total} maneras de entrar en casa.`}
+        text="Cada uno tiene su edad, su carácter y su ritmo. Toca una foto para leer su ficha entera."
+        href={getPath("/adopciones/gatos")}
+        linkLabel={`Ver los ${total}`}
+      />
+    </div>
+
+    {
+      total === 0 ? (
+        <EmptyState
+          class="mt-8"
+          title="Ahora mismo no hay gatos en adopción"
+          text="Las fichas se publican desde el backoffice. Vuelve pronto o escríbenos para preguntar por la próxima camada."
+          href="/adopciones"
+          linkLabel="Cómo adoptar"
+        />
+      ) : (
+        <div
+          class="mt-6 flex gap-3.5 overflow-x-auto pb-5 [scroll-snap-type:x_mandatory] [scrollbar-width:none] min-[900px]:mt-8 min-[900px]:gap-[22px] min-[900px]:overflow-visible min-[900px]:pb-0 min-[900px]:grid min-[900px]:grid-cols-4" data-stagger
+          role="region"
+          aria-label="Gatos en adopción, lista desplazable"
+          tabindex="0"
+        >
+          {cards.map((cat) => (
+            <CatCard
+              cat={cat}
+              class="w-[min(79vw,318px)] shrink-0 snap-start min-[900px]:w-auto min-[900px]:min-w-0 min-[900px]:shrink"
+              sizes="(min-width: 1024px) 25vw, 79vw"
+            />
+          ))}
+        </div>
+      )
+    }
+  </Container>
+</section>

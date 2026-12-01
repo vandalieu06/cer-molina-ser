@@ -1,52 +1,100 @@
 ---
-import { Picture } from "astro:assets";
-import bgImageWelcome from "@assets/web/home-hero.webp";
+import Button from "@components/ui/Button.astro";
+import { getCats } from "@lib/public/load";
+import { catImageAlt, catsByStatus } from "@lib/public/select";
+import { catImage, catSrcSet } from "@lib/public/images";
 import { getPath } from "@utils/paths";
-const alt =
-  "Foto de Batitay Japheth: https://www.pexels.com/es-es/foto/animal-mascota-cabeza-gato-16679036/";
+
+const available = catsByStatus(getCats(), "available");
+const cat = available.find((item) => item.featured) ?? available[0];
+
+const heroImage = cat?.mainImage ? catImage(cat.mainImage.url, 1040, 1300) : null;
+const heroSrcSet = cat?.mainImage
+  ? catSrcSet(cat.mainImage.url, [520, 780, 1040], 4 / 5)
+  : undefined;
+const catHref = cat
+  ? getPath(`/adopciones/gatos/${cat.slug}`)
+  : getPath("/adopciones/gatos");
+const catCaption = cat ? [cat.name, cat.age].filter(Boolean).join(" · ") : "";
 ---
 
-<section
-  class="relative isolate min-h-[60vh] py-12 flex items-center justify-center overflow-hidden"
->
-  <Picture
-    src={bgImageWelcome}
-    formats={["avif", "webp"]}
-    fallbackFormat="webp"
-    widths={[768, 1280, 1920]}
-    sizes="100vw"
-    alt=""
-    loading="eager"
-    fetchpriority="high"
-    decoding="async"
-    class="absolute inset-0 -z-20 h-full w-full object-cover"
-  />
-  <div
-    class="absolute inset-0 -z-10 bg-linear-to-r from-[#4f0000]/85 to-[#4f0000]/40"
-  >
-  </div>
+<section class="pt-3.5 lg:pt-5" aria-labelledby="portada-title">
+  <div class="mx-auto w-full max-w-7xl px-5 md:px-8 wide:px-12">
+    <div
+      class="grid items-center lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
+    >
+      {
+        cat && heroImage && (
+          <figure
+            class="group relative isolate order-1 m-0 overflow-hidden rounded-card border border-line/70 bg-[linear-gradient(155deg,#f8f1e6_0%,#efe5d6_58%,#f6eee2_100%)] shadow-soft lg:order-2 lg:col-start-2 lg:row-start-1"
+            data-reveal
+          >
+            <img
+              src={heroImage}
+              srcset={heroSrcSet}
+              sizes="(min-width: 1024px) 46vw, (min-width: 768px) 90vw, 100vw"
+              alt={catImageAlt(cat)}
+              width="1040"
+              height="1300"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="aspect-4/5 w-full scale-[1.01] object-cover object-[50%_44%] mix-blend-multiply [filter:saturate(.9)_contrast(1.03)] transition-transform duration-1000 ease-domestic group-hover:scale-[1.045] sm:max-h-[620px] lg:max-h-[720px]"
+            />
+            <figcaption
+              class="absolute left-3.5 top-3.5 z-20 flex flex-col gap-1 rounded-[14px] bg-gold px-3.5 py-2.5 text-deep shadow-soft lg:left-auto lg:right-3.5"
+            >
+              <span class="text-[8.5px] font-bold uppercase tracking-[0.14em]">
+                En adopción
+              </span>
+              <strong class="text-[13px] font-extrabold leading-tight tracking-[-0.01em]">
+                {catCaption}
+              </strong>
+            </figcaption>
+            <a
+              href={catHref}
+              class="absolute inset-0 z-30 rounded-card focus-visible:outline-offset-[-6px]"
+              aria-label={`Ver la ficha de ${cat.name}`}
+            >
+            </a>
+          </figure>
+        )
+      }
 
-  <div class="relative z-10 w-full xl:max-w-7xl px-6 flex flex-col gap-4">
-    <span
-      class="text-gold font-semibold tracking-widest uppercase text-sm font-sans"
-    >
-      CER Molina Segura
-    </span>
-    <h2
-      class="text-5xl md:text-7xl font-bold text-white tracking-tight font-serif"
-    >
-      Bienvenido
-    </h2>
-    <p class="text-cream-dark text-lg font-sans">
-      Buscamos a los mejores adoptantes del mundo
-    </p>
-    <a
-      href={getPath("/adopciones")}
-      class="w-max px-5 py-2 text-white bg-maroon-500 hover:bg-maroon-600 font-medium rounded-lg cursor-pointer transition-colors duration-300 ease-in-out font-sans"
-      type="button"
-    >
-      Informate ahora
-    </a>
+      <div
+        class="relative z-10 order-2 mx-2.5 mt-3.5 rounded-card border border-line/80 bg-paper px-4 pb-5 pt-6 shadow-card sm:mx-6 sm:px-8 sm:pb-7 sm:pt-8 lg:order-1 lg:col-start-1 lg:row-start-1 lg:m-0 lg:mr-[-78px] lg:px-10 lg:pb-9 lg:pt-11 xl:px-[46px] xl:pb-10 xl:pt-12"
+        data-reveal
+        style="--delay:70ms"
+      >
+        <p class="mb-3.5 flex items-center gap-2.5 whitespace-nowrap text-[9.5px] font-bold uppercase leading-[1.25] tracking-[0.08em] text-maroon-500 before:h-0.5 before:w-5 before:flex-none before:bg-gold before:content-[''] sm:text-[11px] sm:tracking-[0.18em]">
+          CER Molina Segura · Colonias felinas
+        </p>
+        <h1
+          id="portada-title"
+          class="max-w-[11ch] text-[clamp(2.6rem,7.2vw,4.4rem)] lg:text-[clamp(3rem,4.7vw,4.55rem)]"
+        >
+          Hazles un sitio en casa.
+        </h1>
+        <p class="mt-3.5 max-w-[46ch] text-[clamp(1rem,1.4vw,1.12rem)] leading-relaxed text-muted">
+          {
+            available.length > 0
+              ? `${available.length} gatos rescatados en Molina de Segura esperan una familia. CER los cuida, los conoce y te acompaña hasta que cruzan tu puerta.`
+              : "Ahora mismo no hay gatos en adopción, pero CER sigue cuidando las colonias felinas de Molina de Segura. Escríbenos si quieres adoptar o ayudar."
+          }
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-2.5">
+          <Button href={getPath("/adopciones/gatos")}>
+            Conocer a los gatos
+          </Button>
+          <Button href={getPath("/adopciones")} variant="ghost">
+            Cómo adoptar
+          </Button>
+        </div>
+        <p class="mt-4 border-t border-line pt-3.5 text-[11px] font-medium leading-relaxed tracking-[0.01em] text-muted">
+          Adopción responsable · Contrato, microchip y compromiso de
+          esterilización
+        </p>
+      </div>
+    </div>
   </div>
 </section>
-

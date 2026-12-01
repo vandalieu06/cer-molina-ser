@@ -1,5 +1,10 @@
 ---
-import GaleriaGatos from "@components/adopciones/GaleriaGatos.astro";
+import Container from "@components/ui/Container.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import CatCard from "@components/ui/CatCard.astro";
+import EmptyState from "@components/ui/EmptyState.astro";
+import Pager from "@components/ui/Pager.astro";
+import Migas from "@components/adopciones/Migas.astro";
 import { getPath } from "@utils/paths";
 import type { Paginated } from "@lib/public/select";
 import type { PublicCat } from "@lib/public/schemas";
@@ -10,79 +15,121 @@ export interface Props {
 
 const { paginated } = Astro.props;
 
-function pageHref(page: number): string {
-  return page <= 1
-    ? getPath("/adopciones/adoptados")
-    : getPath(`/adopciones/adoptados/pagina/${page}`);
-}
-
-const numbers = Array.from({ length: paginated.pages }, (_, index) => index + 1);
+const primero = (paginated.page - 1) * paginated.perPage + 1;
+const ultimo = primero + paginated.items.length - 1;
 ---
 
-<section class="py-20 bg-maroon-900 text-cream">
-  <div class="w-full xl:max-w-7xl px-6 mx-auto">
-    <a
-      href={getPath("/adopciones/gatos")}
-      class="text-cream-dark/80 text-sm font-sans hover:text-white transition-colors"
+<header class="border-b border-line bg-cream">
+  <Container class="pt-4 pb-10 md:pt-6 md:pb-14">
+    <Migas
+      trail={[
+        { label: "Inicio", href: "/" },
+        { label: "Adopciones", href: "/adopciones" },
+        { label: "Adoptados" },
+      ]}
+    />
+
+    <div class="mt-4 grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-16">
+      <div>
+        <Eyebrow class="mt-2">Historial de adopciones</Eyebrow>
+        <h1
+          class="mt-4 max-w-[15ch] text-4xl font-extrabold tracking-tight text-deep sm:text-5xl lg:text-6xl"
+        >
+          Ya encontraron su familia.
+        </h1>
+        <p class="mt-5 max-w-[56ch] text-base leading-relaxed text-muted md:text-lg">
+          {paginated.total} gatos que pasaron por CER y hoy viven en su hogar. Esto
+          es historial: no es una lista de gatos en adopción.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 md:pb-2">
+        <span
+          class="text-4xl font-black leading-none tracking-tight text-maroon-500 tabular-nums md:text-6xl"
+        >
+          {paginated.total}
+        </span>
+        <span
+          class="text-[9.5px] font-bold uppercase leading-tight tracking-[0.14em] text-muted"
+        >
+          gatos<br />adoptados
+        </span>
+      </div>
+    </div>
+  </Container>
+</header>
+
+<section class="py-10 md:py-14">
+  <Container>
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+        Página {paginated.page} de {paginated.pages}
+      </p>
+      <a
+        href={getPath("/adopciones/gatos")}
+        class="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-maroon-500 transition-colors hover:text-maroon-600"
+      >
+        <span aria-hidden="true">&larr;</span>
+        Volver a gatos en adopción
+      </a>
+    </div>
+
+    <h2 class="sr-only">Historial de adopciones</h2>
+
+    {
+      paginated.items.length === 0 ? (
+        <EmptyState
+          title="Todavía no hay adopciones publicadas"
+          text="Cuando CER publique el historial, aparecerá aquí. Mientras tanto, puedes conocer a los gatos que buscan familia."
+          href="/adopciones/gatos"
+          linkLabel="Ver gatos en adopción"
+          class="mt-4"
+        />
+      ) : (
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4" data-stagger>
+          {paginated.items.map((cat) => (
+            <CatCard cat={cat} showStatus class="h-full" />
+          ))}
+        </div>
+      )
+    }
+
+    {
+      paginated.pages > 1 && (
+        <div class="mt-10 flex flex-col items-center gap-4">
+          <Pager
+            page={paginated.page}
+            pages={paginated.pages}
+            basePath="/adopciones/adoptados/pagina"
+            firstPagePath="/adopciones/adoptados"
+          />
+          <p class="text-center text-[12.5px] leading-relaxed text-muted">
+            Del {primero} al {ultimo} de {paginated.total}. Cada ficha abre la
+            página real del gato.
+          </p>
+        </div>
+      )
+    }
+
+    <div
+      class="mt-8 flex flex-col gap-4 rounded-card border border-line bg-paper p-6 md:flex-row md:items-center md:justify-between md:p-8"
     >
-      &larr; Volver a gatos en adopción
-    </a>
-    <h1 class="text-4xl md:text-5xl font-bold font-serif mt-4 mb-3">
-      Gatos adoptados
-    </h1>
-    <p class="text-lg text-cream-dark font-sans max-w-2xl">
-      {paginated.total} gatos que pasaron por CER y hoy viven con una familia.
-      Es historial, no una lista de adopción.
-    </p>
-  </div>
+      <div>
+        <Eyebrow>Si buscas adoptar</Eyebrow>
+        <h2 class="mt-2 max-w-[22ch] text-2xl font-extrabold tracking-tight text-deep md:text-3xl">
+          Los que esperan siguen en la galería.
+        </h2>
+        <p class="mt-2 max-w-[54ch] text-[15px] leading-relaxed text-muted">
+          Estos gatos ya están en casa. Si quieres adoptar, empieza por los que
+          buscan familia ahora.
+        </p>
+      </div>
+      <a
+        href={getPath("/adopciones/gatos")}
+        class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-maroon-500 px-6 text-sm font-bold text-cream transition-colors hover:bg-maroon-600"
+      >
+        Ver gatos en adopción
+      </a>
+    </div>
+  </Container>
 </section>
-
-<GaleriaGatos
-  cats={paginated.items}
-  titulo="Historial de adopciones"
-  subtitulo={`Página ${paginated.page} de ${paginated.pages}`}
-  bgClass="bg-cream"
-/>
-
-<nav
-  class="pb-20 bg-cream flex justify-center"
-  aria-label="Paginación de gatos adoptados"
->
-  <div class="w-full xl:max-w-7xl px-6 flex flex-wrap items-center justify-center gap-2">
-    {
-      paginated.hasPrev && (
-        <a
-          href={pageHref(paginated.page - 1)}
-          class="px-4 py-2 rounded-xl border border-cream-dark text-neutral font-sans hover:border-maroon-500 hover:text-maroon-500 transition-colors"
-        >
-          Anterior
-        </a>
-      )
-    }
-    {
-      numbers.map((page) => (
-        <a
-          href={pageHref(page)}
-          aria-current={page === paginated.page ? "page" : undefined}
-          class={`px-4 py-2 rounded-xl font-sans transition-colors ${
-            page === paginated.page
-              ? "bg-maroon-500 text-cream"
-              : "border border-cream-dark text-neutral hover:border-maroon-500 hover:text-maroon-500"
-          }`}
-        >
-          {page}
-        </a>
-      ))
-    }
-    {
-      paginated.hasNext && (
-        <a
-          href={pageHref(paginated.page + 1)}
-          class="px-4 py-2 rounded-xl border border-cream-dark text-neutral font-sans hover:border-maroon-500 hover:text-maroon-500 transition-colors"
-        >
-          Siguiente
-        </a>
-      )
-    }
-  </div>
-</nav>

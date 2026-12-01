@@ -1,239 +1,320 @@
 ---
 import { Image } from "astro:assets";
 import { ChevronDown, Menu, X } from "@lucide/astro";
-import Link from "@components/global/Link.astro";
 import { pages, type Page } from "@data/pages";
 import { getPath } from "@utils/paths";
 import imglogo from "@assets/logo.webp";
 
 const { pathname } = Astro.url;
-const normalizedPathname = pathname.replace(/\/$/, "");
+const current = pathname.replace(/\/$/, "") || "/";
+
+const isActive = (url: string) => {
+  const target = getPath(url).replace(/\/$/, "") || "/";
+  return current === target;
+};
+
+const hasActiveChild = (page: Page) =>
+  Boolean(
+    page.children?.some((child) => {
+      const target = getPath(child.url).replace(/\/$/, "") || "/";
+      return current === target || current.startsWith(`${target}/`);
+    }),
+  );
 ---
 
-<header class="py-1 flex justify-center relative bg-cream">
-  <div class="w-full xl:max-w-7xl px-6 flex justify-between items-center">
-    <!-- Logo -->
-    <div class="z-50">
-      <a href={getPath("/")}>
-        <Image
-          src={imglogo}
-          alt="Logo de Cer Molina de Segura"
-          width={200}
-          widths={[100, 200]}
-          sizes="100px"
-          class="w-25"
-          loading="eager"
-        />
-      </a>
-    </div>
+<header
+  transition:persist
+  class="sticky top-0 z-40 border-b border-transparent bg-cream/90 backdrop-blur-md [&.is-scrolled]:border-line"
+>
+  <div
+    class="mx-auto flex min-h-[72px] w-full max-w-7xl items-center justify-between gap-3 px-5 md:px-8 lg:min-h-20 wide:px-12"
+  >
+    <a
+      class="flex min-h-11 min-w-0 flex-none items-center gap-2.5 py-2 text-deep"
+      href={getPath("/")}
+      aria-label="CER Molina Segura, inicio"
+    >
+      <Image
+        src={imglogo}
+        alt=""
+        width={48}
+        widths={[48, 96]}
+        sizes="48px"
+        class="h-[42px] w-[42px] flex-none object-contain mix-blend-multiply lg:h-12 lg:w-12"
+        loading="eager"
+      />
+      <span class="min-w-0">
+        <span
+          class="block whitespace-nowrap text-[14px] font-extrabold leading-[1.05] tracking-[-0.02em] text-deep min-[420px]:text-[15px] lg:text-[17px]"
+        >
+          CER Molina Segura
+        </span>
+        <span
+          class="mt-1 block whitespace-nowrap text-[8.5px] font-semibold uppercase leading-[1.2] tracking-[0.12em] text-muted min-[420px]:text-[9px] lg:text-[9.5px]"
+        >
+          Colonias felinas · Murcia
+        </span>
+      </span>
+    </a>
 
-    <!-- Navegación Desktop / Tablet -->
-    <nav class="hidden lg:flex items-center">
-      <ul class="flex items-center gap-x-6">
+    <nav class="hidden items-center min-[1200px]:flex" aria-label="Navegación principal">
+      <ul class="flex items-center gap-0 text-[11.5px] font-semibold xl:text-[12px]">
         {
-          pages.map((page: Page) => {
-            const isActive =
-              normalizedPathname === getPath(page.url).replace(/\/$/, "");
+          pages.map((page) => {
             if (page.children) {
-              const hasActiveChild = page.children.some(
-                (child) =>
-                  normalizedPathname === getPath(child.url).replace(/\/$/, ""),
-              );
+              const active = hasActiveChild(page);
               return (
-                <li class="relative group">
-                  <button
-                    class={`flex items-center gap-1 text-sm font-bold transition-all font-sans hover:text-maroon-500 cursor-pointer ${
-                      hasActiveChild ? "text-maroon-500" : "text-neutral"
+                <li class="group relative">
+                  <a
+                    href={getPath(page.url)}
+                    class={`flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-2 transition-colors hover:bg-soft hover:text-maroon-500 xl:px-2 ${
+                      active ? "text-maroon-500" : "text-ink"
                     }`}
+                    aria-haspopup="true"
                   >
                     {page.title}
-                    <ChevronDown class="w-4 h-4 transition-transform group-hover:rotate-180" />
-                  </button>
-                  <div class="absolute top-full left-0 mt-2 bg-cream rounded-xl shadow-lg border border-maroon-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 min-w-44 py-2 z-50">
-                    {page.children.map((child) => {
-                      const isChildActive =
-                        normalizedPathname ===
-                        getPath(child.url).replace(/\/$/, "");
-                      return (
+                    <ChevronDown
+                      class="h-3.5 w-3.5 flex-none opacity-70 transition-transform group-hover:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </a>
+                  <ul class="invisible absolute left-0 top-full z-50 mt-2 min-w-56 rounded-card-sm border border-line bg-paper p-2 opacity-0 shadow-soft transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    {page.children.map((child) => (
+                      <li>
                         <a
                           href={getPath(child.url)}
-                          class={`block px-4 py-2 text-sm font-sans transition-colors ${
-                            isChildActive
-                              ? "text-maroon-500 bg-maroon-50 font-bold"
-                              : "text-neutral hover:text-maroon-500 hover:bg-maroon-50"
+                          class={`block min-h-11 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors hover:bg-soft hover:text-maroon-500 ${
+                            isActive(child.url) ? "text-maroon-500" : "text-ink"
                           }`}
                         >
                           {child.title}
                         </a>
-                      );
-                    })}
-                  </div>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               );
             }
+
             return (
-              <Link
-                url={getPath(page.url)}
-                text={page.title}
-                isActive={isActive}
-                isDesktop={true}
-              />
+              <li>
+                <a
+                  href={getPath(page.url)}
+                  aria-current={isActive(page.url) ? "page" : undefined}
+                  class={`flex min-h-11 items-center whitespace-nowrap rounded-full px-1.5 py-2 transition-colors hover:bg-soft hover:text-maroon-500 xl:px-2 ${
+                    isActive(page.url) || (page.url === "/" && current === "/")
+                      ? "text-maroon-500"
+                      : "text-ink"
+                  }`}
+                >
+                  {page.title}
+                </a>
+              </li>
             );
           })
         }
       </ul>
     </nav>
 
-    <!-- Botón Menú Móvil -->
     <button
       id="menu-toggle"
+      type="button"
+      class="flex min-h-12 min-w-[92px] flex-none items-center justify-center gap-2.5 rounded-full border border-line-strong bg-paper px-4 text-[11px] font-bold uppercase tracking-[0.12em] text-deep min-[1200px]:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
       aria-label="Abrir menú"
-      class="lg:hidden z-50 p-2 focus:outline-none group text-maroon-900"
     >
-      <div class="relative w-6 h-6">
-        <div
-          id="menu-icon-container"
-          class="absolute inset-0 transition-all duration-300 scale-100 opacity-100 rotate-0"
-        >
-          <Menu class="w-6 h-6" />
-        </div>
-        <div
-          id="close-icon-container"
-          class="absolute inset-0 transition-all duration-300 scale-50 opacity-0 -rotate-90"
-        >
-          <X class="w-6 h-6" />
-        </div>
-      </div>
+      <span>Menú</span>
+      <span class="relative h-3 w-5" aria-hidden="true">
+        <Menu id="menu-icon" class="h-5 w-5" />
+        <X id="close-icon" class="absolute inset-0 hidden h-5 w-5" />
+      </span>
     </button>
-
-    <!-- Menú Móvil Fullscreen -->
-    <div
-      id="mobile-menu"
-      class="fixed inset-0 bg-cream/98 backdrop-blur-xl z-40 flex flex-col items-center justify-center transition-all duration-500 ease-in-out opacity-0 pointer-events-none -translate-y-2.5"
-    >
-      <nav class="text-center overflow-y-auto max-h-screen py-20">
-        <ul class="flex flex-col gap-8">
-          {
-            pages.map((page: Page) => {
-              const isActive =
-                normalizedPathname === getPath(page.url).replace(/\/$/, "");
-              if (page.children) {
-                const hasActiveChild = page.children.some(
-                  (child) =>
-                    normalizedPathname ===
-                    getPath(child.url).replace(/\/$/, ""),
-                );
-                return (
-                  <li>
-                    <button
-                      class={`flex items-center justify-center gap-2 text-2xl font-bold tracking-tight transition-colors cursor-pointer w-full ${
-                        hasActiveChild ? "text-maroon-500" : "text-neutral"
-                      }`}
-                      data-submenu-toggle
-                    >
-                      {page.title}
-                      <ChevronDown class="w-5 h-5 transition-transform" />
-                    </button>
-                    <ul class="mt-4 space-y-4 hidden" data-submenu>
-                      {page.children.map((child) => {
-                        const isChildActive =
-                          normalizedPathname ===
-                          getPath(child.url).replace(/\/$/, "");
-                        return (
-                          <li>
-                            <a
-                              href={getPath(child.url)}
-                              class={`mobile-link text-lg font-bold tracking-tight transition-colors cursor-pointer ${
-                                isChildActive
-                                  ? "text-maroon-500"
-                                  : "text-neutral"
-                              }`}
-                            >
-                              {child.title}
-                            </a>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </li>
-                );
-              }
-              return (
-                <Link
-                  url={getPath(page.url)}
-                  text={page.title}
-                  isActive={isActive}
-                  isDesktop={false}
-                />
-              );
-            })
-          }
-        </ul>
-      </nav>
-    </div>
   </div>
 </header>
 
+<div
+  id="mobile-menu"
+  class="invisible fixed inset-0 top-0 z-30 flex flex-col overflow-y-auto bg-cream px-5 pb-10 pt-24 opacity-0 transition-all duration-300 min-[1200px]:hidden"
+  aria-hidden="true"
+>
+    <p class="mb-6 text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
+      CER Molina Segura
+    </p>
+    <nav aria-label="Navegación móvil">
+      <ul class="flex flex-col gap-1">
+        {
+          pages.map((page) => {
+            if (page.children) {
+              return (
+                <li>
+                  <button
+                    type="button"
+                    class="mobile-sub-toggle flex min-h-12 w-full items-center justify-between border-b border-line/70 py-2 text-left text-xl font-extrabold text-deep"
+                    aria-expanded="false"
+                  >
+                    {page.title}
+                    <ChevronDown class="h-5 w-5" aria-hidden="true" />
+                  </button>
+                  <ul class="mobile-sub hidden py-2 pl-3" data-submenu>
+                    {page.children.map((child) => (
+                      <li>
+                        <a
+                          href={getPath(child.url)}
+                          class="mobile-link block py-2.5 text-base font-semibold text-ink"
+                        >
+                          {child.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            }
+
+            return (
+              <li>
+                <a
+                  href={getPath(page.url)}
+                  class="mobile-link block border-b border-line/70 py-3 text-xl font-extrabold text-deep"
+                  aria-current={isActive(page.url) ? "page" : undefined}
+                >
+                  {page.title}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="mt-8 flex flex-col gap-3">
+      <a
+        href={getPath("/adopciones/gatos")}
+        class="inline-flex min-h-12 items-center justify-center rounded-full bg-maroon-500 px-6 text-sm font-bold text-cream"
+      >
+        Ver los gatos
+      </a>
+      <a
+        href={getPath("/adopciones")}
+        class="inline-flex min-h-12 items-center justify-center rounded-full border border-line-strong px-6 text-sm font-bold text-deep"
+      >
+        Cómo adoptar
+      </a>
+      <a
+        href="mailto:cermolinadesegura@gmail.com"
+        class="mt-2 text-center text-sm font-semibold text-maroon-500"
+      >
+        cermolinadesegura@gmail.com
+      </a>
+    </div>
+  </div>
+
 <script>
-  const btn = document.getElementById("menu-toggle");
-  const menu = document.getElementById("mobile-menu");
-  const menuIcon = document.getElementById("menu-icon-container");
-  const closeIcon = document.getElementById("close-icon-container");
-  const body = document.body;
-  const mobileLinks = document.querySelectorAll(".mobile-link");
+  let setMenu: (open: boolean) => void = () => {};
+  const initializedHeaders = new WeakSet<Element>();
 
-  function toggleMenu() {
-    const isOpen = menu?.classList.contains("opacity-100");
+  function updateNavState() {
+    const current = location.pathname.replace(/\/$/, "") || "/";
+    document
+      .querySelectorAll<HTMLAnchorElement>(
+        'header nav[aria-label="Navegación principal"] a[href]',
+      )
+      .forEach((link) => {
+        const target =
+          new URL(link.href, location.origin).pathname.replace(/\/$/, "") || "/";
+        const hasPopup = link.hasAttribute("aria-haspopup");
+        const active = hasPopup
+          ? current === target || current.startsWith(`${target}/`)
+          : current === target;
 
-    if (!isOpen) {
-      menu?.classList.remove(
-        "opacity-0",
-        "pointer-events-none",
-        "translate-y-[-10px]",
-      );
-      menu?.classList.add(
-        "opacity-100",
-        "pointer-events-auto",
-        "translate-y-0",
-      );
-      menuIcon?.classList.remove("opacity-100", "scale-100", "rotate-0");
-      menuIcon?.classList.add("opacity-0", "scale-50", "rotate-90");
-      closeIcon?.classList.remove("opacity-0", "scale-50", "-rotate-90");
-      closeIcon?.classList.add("opacity-100", "scale-100", "rotate-0");
-      body.style.overflow = "hidden";
-    } else {
-      menu?.classList.remove(
-        "opacity-100",
-        "pointer-events-auto",
-        "translate-y-0",
-      );
-      menu?.classList.add(
-        "opacity-0",
-        "pointer-events-none",
-        "translate-y-[-10px]",
-      );
-      menuIcon?.classList.add("opacity-100", "scale-100", "rotate-0");
-      menuIcon?.classList.remove("opacity-0", "scale-50", "rotate-90");
-      closeIcon?.classList.add("opacity-0", "scale-50", "-rotate-90");
-      closeIcon?.classList.remove("opacity-100", "scale-100", "rotate-0");
-      body.style.overflow = "";
+        link.classList.toggle("text-maroon-500", active);
+        link.classList.toggle("text-ink", !active);
+        if (active && !hasPopup) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+  }
+
+  function initHeader() {
+    const header = document.querySelector("header");
+    if (!header || initializedHeaders.has(header)) return;
+    initializedHeaders.add(header);
+
+    const toggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    const menuIcon = document.getElementById("menu-icon");
+    const closeIcon = document.getElementById("close-icon");
+    const body = document.body;
+
+    setMenu = (open: boolean) => {
+      if (!menu || !toggle) return;
+      menu.classList.toggle("is-open", open);
+      menu.classList.toggle("invisible", !open);
+      menu.classList.toggle("opacity-0", !open);
+      menu.classList.toggle("opacity-100", open);
+      menu.setAttribute("aria-hidden", String(!open));
+      toggle.setAttribute("aria-expanded", String(open));
+      menuIcon?.classList.toggle("hidden", open);
+      closeIcon?.classList.toggle("hidden", !open);
+      body.style.overflow = open ? "hidden" : "";
+
+      if (!open) {
+        menu.querySelectorAll("[data-submenu]").forEach((submenu) => {
+          submenu.classList.add("hidden");
+        });
+        menu.querySelectorAll(".mobile-sub-toggle").forEach((button) => {
+          button.setAttribute("aria-expanded", "false");
+        });
+      }
+    };
+
+    toggle?.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      setMenu(open);
+    });
+
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => setMenu(false));
+    });
+
+    document.querySelectorAll(".mobile-sub-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const submenu = button.nextElementSibling;
+        if (!submenu) return;
+        const open = submenu.classList.contains("hidden");
+        submenu.classList.toggle("hidden", !open);
+        button.setAttribute("aria-expanded", String(open));
+      });
+    });
+
+    const onScroll = () => {
+      document
+        .querySelector("header")
+        ?.classList.toggle("is-scrolled", window.scrollY > 4);
+    };
+    onScroll();
+
+    if (!(window as Window & { __headerScroll?: boolean }).__headerScroll) {
+      (window as Window & { __headerScroll?: boolean }).__headerScroll = true;
+      window.addEventListener("scroll", onScroll, { passive: true });
     }
   }
 
-  btn?.addEventListener("click", toggleMenu);
-  mobileLinks.forEach((link) => {
-    link.addEventListener("click", toggleMenu);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
   });
 
-  document.querySelectorAll("[data-submenu-toggle]").forEach((toggleBtn) => {
-    toggleBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const submenu = toggleBtn.nextElementSibling;
-      if (submenu?.hasAttribute("data-submenu")) {
-        submenu.classList.toggle("hidden");
-        const chevron = toggleBtn.querySelector(".lucide-chevron-down");
-        chevron?.classList.toggle("rotate-180");
-      }
-    });
+  document.addEventListener("astro:before-swap", () => {
+    setMenu(false);
+    document.body.style.overflow = "";
   });
+  document.addEventListener("astro:page-load", () => {
+    initHeader();
+    updateNavState();
+  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initHeader, { once: true });
+  } else {
+    initHeader();
+  }
 </script>

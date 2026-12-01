@@ -1,0 +1,48 @@
+---
+import { getCats } from "@lib/public/load";
+import { catStats, catsByStatus } from "@lib/public/select";
+
+const available = catsByStatus(getCats(), "available");
+const stats = catStats(available);
+
+const items = [
+  { value: stats.total, label: "gatos en adopción" },
+  { value: stats.males, label: "machos" },
+  { value: stats.females, label: "hembras" },
+  { value: stats.kittens, label: "gatitos" },
+];
+---
+
+<section class="mt-8.5 border-y border-line" aria-label="Cifras de adopción">
+  <div class="mx-auto w-full max-w-7xl px-5 md:px-8 wide:px-12">
+    <ul class="grid grid-cols-2 md:grid-cols-4" data-stagger>
+      {
+        items.map((item, index) => (
+          <li
+            class={`flex flex-col gap-1 py-5 md:border-b-0 md:px-6 md:py-6.5 ${
+              index % 2 === 0
+                ? "border-r border-line pr-4"
+                : "pl-[18px]"
+            } ${index < 2 ? "border-b border-line" : ""} ${
+              index < 3 ? "md:border-r md:border-line" : ""
+            } ${index === 0 ? "md:pl-0" : ""} ${
+              index === 3 ? "md:pr-0" : ""
+            }`}
+            data-reveal
+            style={`--delay:${index * 60}ms`}
+          >
+            <span
+              class="text-[clamp(2.7rem,6vw,4.1rem)] font-black leading-[0.9] tracking-[-0.06em] text-maroon-500 tabular-nums"
+              data-count={item.value}
+            >
+              {item.value}
+            </span>
+            <span class="text-[9.5px] font-bold uppercase leading-[1.3] tracking-[0.15em] text-muted">
+              {item.label}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

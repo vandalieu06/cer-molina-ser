@@ -1,21 +1,23 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import Hero from "@components/donaciones/Hero.astro";
+import Usos from "@components/donaciones/Usos.astro";
 import FormasDonar from "@components/donaciones/FormasDonar.astro";
 import OtrosApoyos from "@components/donaciones/OtrosApoyos.astro";
-import Eventos from "@components/donaciones/Eventos.astro";
-import { getPath } from "@utils/paths";
+import Transparencia from "@components/donaciones/Transparencia.astro";
+import Faq from "@components/donaciones/Faq.astro";
+import Cierre from "@components/donaciones/Cierre.astro";
 ---
 
-<Layout>
+<Layout
+  title="Donaciones"
+  description="Cómo donar a CER Molina Segura: transferencia bancaria, Teaming, material y apadrinamiento. Cada aportación tiene un destino concreto."
+>
   <Hero />
+  <Usos />
   <FormasDonar />
   <OtrosApoyos />
-  <Eventos />
-  <section class="py-12 flex flex-col items-center text-center bg-cream">
-    <p class="text-neutral italic font-sans">¿Eres una empresa?</p>
-    <a href={getPath("/contacto")} class="text-maroon-500 font-bold font-sans">
-      Colabora con nosotros
-    </a>
-  </section>
+  <Transparencia />
+  <Faq />
+  <Cierre />
 </Layout>

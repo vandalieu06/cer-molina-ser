@@ -1,0 +1,61 @@
+---
+import { getPath } from "@utils/paths";
+
+interface Props {
+  page: number;
+  pages: number;
+  basePath: string;
+  firstPagePath: string;
+}
+
+const { page, pages, basePath, firstPagePath } = Astro.props;
+
+function hrefFor(target: number): string {
+  return target <= 1
+    ? getPath(firstPagePath)
+    : getPath(`${basePath}/${target}`);
+}
+
+const numbers = Array.from({ length: pages }, (_, index) => index + 1);
+---
+
+<nav
+  class="flex flex-wrap items-center justify-center gap-2"
+  aria-label="Paginación"
+>
+  {
+    page > 1 && (
+      <a
+        href={hrefFor(page - 1)}
+        class="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-4 text-sm font-bold text-deep transition-colors hover:border-maroon-500 hover:text-maroon-500"
+      >
+        Anterior
+      </a>
+    )
+  }
+  {
+    numbers.map((number) => (
+      <a
+        href={hrefFor(number)}
+        aria-current={number === page ? "page" : undefined}
+        class={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-4 text-sm font-bold transition-colors ${
+          number === page
+            ? "bg-maroon-500 text-cream"
+            : "border border-line text-deep hover:border-maroon-500 hover:text-maroon-500"
+        }`}
+      >
+        {number}
+      </a>
+    ))
+  }
+  {
+    page < pages && (
+      <a
+        href={hrefFor(page + 1)}
+        class="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-4 text-sm font-bold text-deep transition-colors hover:border-maroon-500 hover:text-maroon-500"
+      >
+        Siguiente
+      </a>
+    )
+  }
+</nav>

@@ -22,6 +22,7 @@ function cat(overrides: Partial<PublicCat> = {}): PublicCat {
     status: "available",
     sex: "m",
     age: "",
+    color: "",
     character: "",
     note: "",
     description: "",

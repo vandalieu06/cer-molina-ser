@@ -3,34 +3,237 @@ import "@css/global.css";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import { getPath } from "@utils/paths";
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
   title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
 }
 
-const { title = "CER Molina Segura" } = Astro.props;
+const {
+  title = "CER Molina Segura",
+  description = "CER Molina Segura cuida las colonias felinas y busca familia a los gatos de Molina de Segura, Murcia.",
+  image,
+  noindex = false,
+} = Astro.props;
+
+const pageTitle = title.includes("CER Molina Segura")
+  ? title
+  : `${title} · CER Molina Segura`;
+const canonical = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : undefined;
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#800000" />
     <link rel="icon" type="image/svg+xml" href={getPath("/logo.jpg")} />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="CER Molina Segura" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {image && <meta property="og:image" content={image} />}
+
+    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={image} />}
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/montserrat-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
+    <link
+      rel="preload"
+      href="/fonts/montserrat-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <ClientRouter />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
     <Header />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
+
+    <script>
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const initializedMains = new WeakSet<Element>();
+      let observer: IntersectionObserver | null = null;
+
+      function applyStagger(root: Document | HTMLElement) {
+        root.querySelectorAll<HTMLElement>("[data-stagger]").forEach((group) => {
+          Array.from(group.children).forEach((child, index) => {
+            if (!(child instanceof HTMLElement)) return;
+            const target = child.hasAttribute("data-reveal")
+              ? child
+              : (child.querySelector<HTMLElement>("[data-reveal]") ?? child);
+            if (!target.hasAttribute("data-reveal")) {
+              target.setAttribute("data-reveal", "");
+            }
+            if (!target.style.getPropertyValue("--delay")) {
+              target.style.setProperty(
+                "--delay",
+                `${Math.min(index, 6) * 50}ms`,
+              );
+            }
+          });
+        });
+      }
+
+      function prepareReveals(root: Document | HTMLElement) {
+        root
+          .querySelectorAll<HTMLElement>("main > *:not(script):not(style)")
+          .forEach((block) => {
+            if (
+              !block.hasAttribute("data-reveal") &&
+              !block.querySelector("[data-reveal]")
+            ) {
+              block.setAttribute("data-reveal", "");
+            }
+          });
+        applyStagger(root);
+      }
+
+      function bootReveals() {
+        const main = document.querySelector("main");
+        if (!main || initializedMains.has(main)) return;
+        initializedMains.add(main);
+
+        prepareReveals(document);
+
+        const elements = document.querySelectorAll<HTMLElement>(
+          "[data-reveal]:not(.is-visible)",
+        );
+
+        if (!reducedMotion && "IntersectionObserver" in window) {
+          observer ??= new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add("is-visible");
+                observer?.unobserve(entry.target);
+              }
+            },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+          );
+          elements.forEach((element) => observer?.observe(element));
+        } else {
+          elements.forEach((element) => element.classList.add("is-visible"));
+        }
+      }
+
+      const countedElements = new WeakSet<Element>();
+      let counterObserver: IntersectionObserver | null = null;
+
+      function animateCounter(element: HTMLElement) {
+        const target = Number(element.dataset.count) || 0;
+        if (reducedMotion) {
+          element.textContent = String(target);
+          return;
+        }
+
+        const duration = 900;
+        const start = performance.now();
+        element.textContent = "0";
+
+        const step = (now: number) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          element.textContent = String(Math.round(target * eased));
+          if (progress < 1) requestAnimationFrame(step);
+          else element.textContent = String(target);
+        };
+
+        requestAnimationFrame(step);
+      }
+
+      function initCounters() {
+        const elements = Array.from(
+          document.querySelectorAll<HTMLElement>("[data-count]"),
+        ).filter((element) => (element.dataset.count ?? "") !== "");
+        if (elements.length === 0) return;
+
+        if (reducedMotion || !("IntersectionObserver" in window)) {
+          elements.forEach((element) => {
+            element.textContent = element.dataset.count ?? element.textContent;
+          });
+          return;
+        }
+
+        counterObserver ??= new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              counterObserver?.unobserve(entry.target);
+              animateCounter(entry.target as HTMLElement);
+            });
+          },
+          { threshold: 0.45 },
+        );
+
+        elements.forEach((element) => {
+          if (countedElements.has(element)) return;
+          countedElements.add(element);
+          element.textContent = "0";
+          counterObserver?.observe(element);
+        });
+      }
+
+      document.addEventListener("astro:before-swap", (event) => {
+        const newDocument = (event as Event & { newDocument?: Document })
+          .newDocument;
+        if (newDocument) prepareReveals(newDocument);
+      });
+      document.addEventListener("astro:page-load", () => {
+        bootReveals();
+        initCounters();
+      });
+      if (document.readyState === "loading") {
+        document.addEventListener(
+          "DOMContentLoaded",
+          () => {
+            bootReveals();
+            initCounters();
+          },
+          { once: true },
+        );
+      } else {
+        bootReveals();
+        initCounters();
+      }
+    </script>
+
+    <style>
+      #main:focus {
+        outline: none;
+      }
+    </style>
   </body>
 </html>

@@ -13,20 +13,24 @@ export type Page = {
 
 export const pages: Page[] = [
   { title: "Inicio", url: `/` },
-  { title: "Sobre Nosotros", url: `/sobre-nosotros` },
+  { title: "Sobre nosotros", url: `/sobre-nosotros` },
   {
     title: "Adopciones",
     url: `/adopciones`,
     children: [
-      { title: "Ver adopciones", url: `/adopciones` },
       { title: "Gatos en adopción", url: `/adopciones/gatos` },
+      { title: "Adoptados", url: `/adopciones/adoptados` },
+      { title: "Cómo adoptar", url: `/adopciones` },
     ],
   },
-  { title: "Colonias Felinas", url: `/colonias-felinas` },
+  { title: "Colonias felinas", url: `/colonias-felinas` },
   { title: "Voluntariado", url: `/voluntariado` },
-  { title: "Hazte Socio/a", url: `/socios` },
+  { title: "Hazte socio/a", url: `/socios` },
   { title: "Donaciones", url: `/donaciones` },
   { title: "Recursos", url: `/recursos` },
   { title: "Noticias", url: `/noticias` },
   { title: "Contacto", url: `/contacto` },
 ];
+
+/** Enlaces legales que solo van en el pie. */
+export const legalPages: SubPage[] = [{ title: "Privacidad", url: "/privacidad" }];

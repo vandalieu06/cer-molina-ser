@@ -49,6 +49,7 @@ export function toPublicCat(_id: string, data: RawDoc): PublicCat {
     status: parsed.status,
     sex: parsed.sex,
     age: parsed.age,
+    color: parsed.color,
     character: parsed.character,
     note: parsed.note,
     description: parsed.description,

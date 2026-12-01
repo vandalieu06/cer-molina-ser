@@ -1,0 +1,28 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "ghost" | "outline" | "gold";
+  external?: boolean;
+  class?: string;
+}
+
+const { href, variant = "primary", external = false, class: className = "" } = Astro.props;
+
+const base =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold transition-colors";
+const variants = {
+  primary: "bg-maroon-500 text-cream hover:bg-maroon-600",
+  ghost: "border border-line-strong text-deep hover:border-maroon-500 hover:text-maroon-500",
+  outline: "border border-cream/40 text-cream hover:bg-cream hover:text-deep",
+  gold: "bg-gold text-deep hover:bg-gold-light",
+};
+---
+
+<a
+  href={href}
+  class={`${base} ${variants[variant]} ${className}`}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+>
+  <slot />
+</a>

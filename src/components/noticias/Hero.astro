@@ -1,0 +1,83 @@
+---
+import Container from "@components/ui/Container.astro";
+import Button from "@components/ui/Button.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import { Cat } from "@lucide/astro";
+import { cloudinaryImage } from "@lib/public/images";
+import { getPath } from "@utils/paths";
+import type { PublicPost } from "@lib/public/schemas";
+
+interface Props {
+  post?: PublicPost;
+}
+
+const { post } = Astro.props;
+const cover = post?.cover;
+---
+
+<div class="pt-5 md:pt-8">
+  <Container>
+    <nav
+      class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-muted"
+      aria-label="Migas de pan"
+    >
+      <a
+        href={getPath("/")}
+        class="inline-flex min-h-11 items-center transition-colors hover:text-maroon-500"
+      >
+        Inicio
+      </a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" class="text-deep">Noticias</span>
+    </nav>
+
+    <div class="mt-1 grid items-center lg:grid-cols-2">
+      {
+        cover ? (
+          <figure data-reveal class="relative order-1 overflow-hidden rounded-card border border-line/70 bg-[linear-gradient(155deg,#f8f1e6_0%,#efe5d6_58%,#f6eee2_100%)] shadow-soft lg:order-2">
+            <img
+              src={cloudinaryImage(cover.url, 960, 1200)}
+              alt={post?.coverAlt || post?.title || "Noticias de CER Molina Segura"}
+              width="960"
+              height="720"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="aspect-4/3 max-h-[34rem] w-full object-cover mix-blend-multiply [filter:saturate(.94)_contrast(1.02)] md:max-h-[560px] lg:aspect-5/4 lg:max-h-[640px] xl:aspect-4/3 xl:max-h-[660px]"
+            />
+            <figcaption class="absolute left-4 top-4 lg:left-auto lg:right-4 flex flex-col gap-0.5 rounded-2xl bg-gold px-3.5 py-2.5 text-deep shadow-soft">
+              <span class="text-[8.5px] font-bold uppercase tracking-[0.14em]">
+                Noticias
+              </span>
+              <strong class="text-[13px] font-extrabold leading-tight">
+                CER Molina Segura
+              </strong>
+            </figcaption>
+          </figure>
+        ) : (
+          <div class="order-1 hidden rounded-card border border-line/70 bg-soft p-10 text-line-strong lg:order-2 lg:flex lg:aspect-4/5 lg:items-center lg:justify-center">
+            <Cat size={72} stroke-width={1.2} aria-hidden="true" />
+          </div>
+        )
+      }
+
+      <div data-reveal style="--delay:70ms" class="relative z-10 order-2 -mt-6 rounded-card border border-line/80 bg-paper p-6 shadow-card sm:p-8 lg:order-1 lg:-mr-[78px] lg:mt-0 lg:px-10 lg:pb-9 lg:pt-11 xl:px-[46px] xl:pb-10 xl:pt-12">
+        <Eyebrow>Blog oficial</Eyebrow>
+        <h1 class="mt-3 text-[clamp(2.6rem,5.4vw,4.45rem)] font-extrabold tracking-[-0.048em] text-deep">
+          Actualidad <span class="text-maroon-500">y campañas</span>.
+        </h1>
+        <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-muted">
+          Las campañas, adopciones y novedades que CER Molina Segura publica
+          sobre su trabajo con las colonias felinas.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <Button href="#lista-noticias">Ver las entradas</Button>
+          <Button href={getPath("/contacto")} variant="ghost">Contacto</Button>
+        </div>
+        <p class="mt-5 border-t border-line pt-4 text-[11px] font-medium leading-relaxed text-muted">
+          Campaña · Éxito · Adopción · Legal
+        </p>
+      </div>
+    </div>
+  </Container>
+</div>

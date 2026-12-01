@@ -1,0 +1,69 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/ui/Container.astro";
+import Migas from "@components/adopciones/Migas.astro";
+import FichaHero from "@components/adopciones/ficha/FichaHero.astro";
+import FichaPanels from "@components/adopciones/ficha/FichaPanels.astro";
+import FichaDetalle from "@components/adopciones/ficha/FichaDetalle.astro";
+import OtrosGatos from "@components/adopciones/ficha/OtrosGatos.astro";
+import FichaCta from "@components/adopciones/ficha/FichaCta.astro";
+import { getCats } from "@lib/public/load";
+import {
+  catsByStatus,
+  catMetaDescription,
+  catPageTitle,
+} from "@lib/public/select";
+import { cloudinaryOgImage } from "@lib/public/images";
+import type { PublicCat } from "@lib/public/schemas";
+
+export function getStaticPaths() {
+  return getCats().map((cat) => ({
+    params: { slug: cat.slug },
+    props: { cat },
+  }));
+}
+
+interface Props {
+  cat: PublicCat;
+}
+
+const { cat } = Astro.props;
+
+const cats = getCats();
+const availableCount = catsByStatus(cats, "available").length;
+const adoptedCount = catsByStatus(cats, "adopted").length;
+
+const title = catPageTitle(cat);
+const description = catMetaDescription(cat);
+const image = cat.mainImage
+  ? cloudinaryOgImage(cat.mainImage.url)
+  : undefined;
+---
+
+<Layout title={title} description={description} image={image}>
+  <article>
+    <Container class="pt-4 md:pt-6">
+      <Migas
+        trail={[
+          { label: "Inicio", href: "/" },
+          { label: "Gatos en adopción", href: "/adopciones/gatos" },
+          { label: cat.name },
+        ]}
+      />
+
+      <FichaHero cat={cat} />
+
+      {cat.status === "available" && <FichaPanels />}
+
+      <FichaDetalle cat={cat} />
+    </Container>
+
+    <OtrosGatos
+      cats={cats}
+      current={cat}
+      availableCount={availableCount}
+      adoptedCount={adoptedCount}
+    />
+    <FichaCta availableCount={availableCount} />
+  </article>
+</Layout>

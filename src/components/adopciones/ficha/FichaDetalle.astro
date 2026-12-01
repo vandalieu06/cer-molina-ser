@@ -1,0 +1,69 @@
+---
+import { catImageAlt } from "@lib/public/select";
+import { cloudinaryImage } from "@lib/public/images";
+import type { PublicCat } from "@lib/public/schemas";
+
+interface Props {
+  cat: PublicCat;
+}
+
+const { cat } = Astro.props;
+
+const parrafos = cat.description
+  .split(/\n{2,}/)
+  .map((parrafo) => parrafo.trim())
+  .filter(Boolean);
+
+const galeria = cat.gallery;
+const altBase = catImageAlt(cat);
+---
+
+{
+  (parrafos.length > 0 || galeria.length > 0) && (
+    <div class="mt-10 md:mt-14">
+      {parrafos.length > 0 && (
+        <section class="max-w-[68ch]">
+          <h2 class="text-2xl font-extrabold tracking-tight text-deep md:text-3xl">
+            Sobre {cat.name}
+          </h2>
+          <div class="mt-4 space-y-4 text-base leading-relaxed text-ink">
+            {parrafos.map((parrafo) => (
+              <p>{parrafo}</p>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {galeria.length > 0 && (
+        <section class={parrafos.length > 0 ? "mt-10 md:mt-12" : ""}>
+          <h2 class="text-2xl font-extrabold tracking-tight text-deep md:text-3xl">
+            Más fotos de {cat.name}
+          </h2>
+          <ul class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {galeria.map((foto) => (
+              <li>
+                <a
+                  href={foto.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group block overflow-hidden rounded-card-sm border border-line bg-soft"
+                >
+                  <img
+                    src={cloudinaryImage(foto.url, 480, 480)}
+                    alt={foto.alt.trim() || altBase}
+                    width="480"
+                    height="480"
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                  <span class="sr-only"> (se abre en una pestaña nueva)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  )
+}

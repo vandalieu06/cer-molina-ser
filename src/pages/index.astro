@@ -1,12 +1,23 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from "@layouts/Layout.astro";
 import Hero from "@components/home/Hero.astro";
-import Services from "@components/home/Services.astro";
+import Stats from "@components/home/Stats.astro";
+import FeaturedCats from "@components/home/FeaturedCats.astro";
+import ProcessBand from "@components/home/ProcessBand.astro";
+import AdoptedRail from "@components/home/AdoptedRail.astro";
 import Notices from "@components/home/Notices.astro";
+import FinalCta from "@components/home/FinalCta.astro";
 ---
 
-<Layout>
+<Layout
+  title="CER Molina Segura · Adopta un gato y cambia su historia"
+  description="CER Molina Segura cuida las colonias felinas de Molina de Segura y busca familia a sus gatos. Conoce a los que esperan, cómo adoptar y el historial de los ya adoptados."
+>
   <Hero />
-  <Services />
+  <Stats />
+  <FeaturedCats />
+  <ProcessBand />
+  <AdoptedRail />
   <Notices />
+  <FinalCta />
 </Layout>

@@ -1,7 +1,31 @@
-<header class="bg-cream py-12 flex justify-center border-b border-cream-dark">
-  <div class="w-full xl:max-w-7xl px-6">
-    <h1 class="text-5xl font-bold text-maroon-900 tracking-tight font-serif">
-      Adopta <span class="text-maroon-500 italic">Con Responsabilidad</span>
-    </h1>
-  </div>
+---
+import Container from "@components/ui/Container.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import Migas from "@components/adopciones/Migas.astro";
+import { getPath } from "@utils/paths";
+---
+
+<header class="border-b border-line bg-cream">
+  <Container class="pt-4 pb-12 md:pt-6 md:pb-16">
+    <Migas
+      trail={[
+        { label: "Inicio", href: "/" },
+        { label: "Adopciones", href: "/adopciones" },
+        { label: "Cómo adoptar" },
+      ]}
+    />
+
+    <div class="mt-4">
+      <Eyebrow class="mt-2">Adopción responsable</Eyebrow>
+      <h1
+        class="mt-4 max-w-[15ch] text-4xl font-extrabold tracking-tight text-deep sm:text-5xl lg:text-6xl"
+      >
+        Cómo adoptar, paso a paso.
+      </h1>
+      <p class="mt-5 max-w-[56ch] text-base leading-relaxed text-muted md:text-lg">
+        CER busca familias para los gatos que rescata. El proceso es el mismo
+        para todos: conocerse, encajar y firmar un compromiso.
+      </p>
+    </div>
+  </Container>
 </header>

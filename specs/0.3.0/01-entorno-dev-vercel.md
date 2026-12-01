@@ -2,7 +2,7 @@
 code: "01"
 title: "Entorno dev en Vercel con adaptador condicional"
 project: "cer-molina-ser"
-status: in-progress
+status: completed
 version: "0.3.0"
 date: 2026-12-01
 tags: [spec, sdd, vercel, deploy]

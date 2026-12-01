@@ -1,0 +1,72 @@
+---
+import { ArrowRight, Calendar, Cat } from "@lucide/astro";
+import { formatPostDate } from "@lib/public/select";
+import { cloudinaryImage } from "@lib/public/images";
+import { getPath } from "@utils/paths";
+import type { PublicPost } from "@lib/public/schemas";
+
+interface Props {
+  post: PublicPost;
+  class?: string;
+}
+
+const { post, class: className = "" } = Astro.props;
+const href = getPath(`/noticias/${post.slug}`);
+---
+
+<article
+  class={`group flex flex-col overflow-hidden rounded-card border border-line bg-paper transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-soft ${className}`}
+>
+  <div class="relative overflow-hidden bg-soft">
+    {
+      post.cover ? (
+        <img
+          src={cloudinaryImage(post.cover.url, 800, 450)}
+          alt={post.coverAlt || post.title}
+          width="800"
+          height="450"
+          loading="lazy"
+          decoding="async"
+          class="aspect-video w-full object-cover transition-transform duration-500 ease-domestic group-hover:scale-105"
+        />
+      ) : (
+        <span class="flex aspect-video w-full items-center justify-center bg-soft text-line-strong">
+          <Cat size={44} stroke-width={1.4} aria-hidden="true" />
+        </span>
+      )
+    }
+  </div>
+
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <span
+        class="inline-flex items-center rounded-full bg-gold-light px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-deep"
+      >
+        {post.tag}
+      </span>
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-muted">
+        <Calendar size={13} aria-hidden="true" />
+        <time datetime={post.date}>{formatPostDate(post.date)}</time>
+      </span>
+    </div>
+
+    <h3 class="text-xl font-extrabold leading-snug tracking-tight text-deep sm:text-2xl">
+      <a href={href} class="transition-colors hover:text-maroon-500">
+        {post.title}
+      </a>
+    </h3>
+
+    <a
+      href={href}
+      class="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-[10.5px] font-bold uppercase tracking-[0.08em] text-maroon-500 transition-colors hover:text-maroon-600"
+      aria-label={`Leer la noticia: ${post.title}`}
+    >
+      Leer noticia completa
+      <ArrowRight
+        size={15}
+        aria-hidden="true"
+        class="transition-transform duration-200 group-hover:translate-x-1"
+      />
+    </a>
+  </div>
+</article>

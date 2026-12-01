@@ -1,10 +1,17 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from "@layouts/Layout.astro";
 import Hero from "@components/socios/Hero.astro";
 import Beneficios from "@components/socios/Beneficios.astro";
+import Cuota from "@components/socios/Cuota.astro";
+import Cierre from "@components/socios/Cierre.astro";
 ---
 
-<Layout>
+<Layout
+  title="Hazte socio/a"
+  description="Hazte socio o socia de CER Molina Segura y sostén durante todo el año el cuidado de las colonias felinas y las adopciones."
+>
   <Hero />
   <Beneficios />
+  <Cuota />
+  <Cierre />
 </Layout>

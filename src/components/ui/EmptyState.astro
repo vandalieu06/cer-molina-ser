@@ -1,0 +1,30 @@
+---
+import { getPath } from "@utils/paths";
+
+interface Props {
+  title: string;
+  text: string;
+  href?: string;
+  linkLabel?: string;
+  class?: string;
+}
+
+const { title, text, href, linkLabel, class: className = "" } = Astro.props;
+---
+
+<div
+  class={`rounded-card border border-dashed border-line-strong bg-paper/70 px-6 py-12 text-center ${className}`}
+>
+  <p class="text-xl font-extrabold text-deep">{title}</p>
+  <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">{text}</p>
+  {
+    href && linkLabel && (
+      <a
+        href={getPath(href)}
+        class="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-line-strong px-5 text-sm font-bold text-deep transition-colors hover:border-maroon-500 hover:text-maroon-500"
+      >
+        {linkLabel}
+      </a>
+    )
+  }
+</div>

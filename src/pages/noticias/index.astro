@@ -1,76 +1,19 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import { Calendar, ArrowRight } from "@lucide/astro";
+import Layout from "@layouts/Layout.astro";
+import Hero from "@components/noticias/Hero.astro";
+import Lista from "@components/noticias/Lista.astro";
 import { getPosts } from "@lib/public/load";
-import { cloudinaryImage } from "@lib/public/images";
-import { getPath } from "@utils/paths";
+import { cloudinaryOgImage } from "@lib/public/images";
 
 const posts = getPosts();
+const firstCover = posts.find((post) => post.cover)?.cover;
 ---
 
-<Layout title="Noticias | CER Molina Segura">
-  <header class="bg-cream py-16 flex justify-center border-b border-cream-dark">
-    <div class="w-full xl:max-w-7xl px-6">
-      <span
-        class="text-gold font-semibold tracking-widest uppercase text-sm font-sans"
-      >
-        Blog Oficial
-      </span>
-      <h1 class="text-5xl font-bold text-maroon-900 tracking-tight mt-2 font-serif">
-        Actualidad <span class="text-maroon-500 italic">y Campañas</span>
-      </h1>
-    </div>
-  </header>
-
-  <section class="py-20 flex justify-center bg-cream">
-    <div class="w-full xl:max-w-7xl px-6">
-      {
-        posts.length === 0 ? (
-          <p class="text-neutral font-sans">Todavía no hay noticias publicadas.</p>
-        ) : (
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {posts.map((post) => (
-              <article class="bg-white rounded-xl overflow-hidden shadow-sm border border-cream-dark hover:shadow-xl hover:shadow-maroon-500/5 transition-all group flex flex-col">
-                <div class="aspect-video overflow-hidden bg-cream-dark">
-                  {post.cover ? (
-                    <img
-                      src={cloudinaryImage(post.cover.url, 720, 405)}
-                      alt={post.coverAlt || post.title}
-                      width="720"
-                      height="405"
-                      loading="lazy"
-                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  ) : null}
-                </div>
-                <div class="p-8 flex flex-col flex-1">
-                  <div class="flex items-center gap-3 mb-4">
-                    <span class="bg-maroon-100 text-maroon-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider font-sans">
-                      {post.tag}
-                    </span>
-                    <div class="flex items-center text-neutral-light text-sm font-sans">
-                      <Calendar size={14} class="mr-1" />
-                      {post.date}
-                    </div>
-                  </div>
-                  <h2 class="text-2xl font-bold text-maroon-900 mb-4 leading-tight group-hover:text-maroon-500 transition-colors font-serif">
-                    {post.title}
-                  </h2>
-                  <p class="text-neutral mb-8 line-clamp-3 italic font-sans">
-                    {post.excerpt}
-                  </p>
-                  <a
-                    href={getPath(`/noticias/${post.slug}`)}
-                    class="mt-auto flex items-center gap-2 text-maroon-500 font-black uppercase text-xs tracking-[0.2em] hover:gap-4 transition-all font-sans"
-                  >
-                    Leer noticia completa <ArrowRight size={16} />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        )
-      }
-    </div>
-  </section>
+<Layout
+  title="Noticias y campañas"
+  description="Campañas, adopciones y novedades de CER Molina Segura, la asociación que cuida las colonias felinas de Molina de Segura."
+  image={firstCover ? cloudinaryOgImage(firstCover.url) : undefined}
+>
+  <Hero post={posts[0]} />
+  <Lista posts={posts} />
 </Layout>
