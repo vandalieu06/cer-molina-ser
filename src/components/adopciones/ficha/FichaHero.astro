@@ -126,7 +126,7 @@ const cta = buildCta();
 ---
 
 <div
-  class="relative grid gap-0 lg:grid-cols-[minmax(0,1.16fr)_minmax(360px,0.84fr)] lg:items-end"
+  class="relative grid gap-0 lg:grid-cols-[minmax(0,1.16fr)_minmax(360px,0.84fr)] lg:items-end lg:gap-8"
 >
   <figure
     class="relative isolate m-0 overflow-hidden rounded-card border border-line/75 bg-soft"
@@ -150,15 +150,15 @@ const cta = buildCta();
         </div>
       )
     }
-    <span class="absolute left-3.5 top-3.5">
-      <Badge tone={tono}>{label}</Badge>
-    </span>
   </figure>
 
   <div
-    class="relative z-10 mt-4 rounded-card border border-line bg-paper p-6 shadow-card md:mx-7 md:mt-0 md:p-8 lg:mx-0 lg:mb-10 lg:-ml-16 lg:p-9 xl:-ml-24"
+    class="relative z-10 mt-4 rounded-card border border-line bg-paper p-6 shadow-card md:mx-7 md:mt-0 md:p-8 lg:mx-0 lg:mb-10 lg:p-9"
   >
-    <Eyebrow>Ficha de adopción</Eyebrow>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <Eyebrow>Ficha de adopción</Eyebrow>
+      <Badge tone={tono}>{label}</Badge>
+    </div>
     <h1
       id="ficha-nombre"
       class="mt-2 text-4xl font-extrabold leading-none tracking-tight text-deep sm:text-5xl lg:text-[4.2rem]"

@@ -124,12 +124,13 @@ const hasActiveChild = (page: Page) =>
       </span>
     </button>
   </div>
+</header>
 
-  <div
-    id="mobile-menu"
-    class="invisible fixed inset-0 top-0 z-30 flex flex-col overflow-y-auto bg-cream px-5 pb-10 pt-24 opacity-0 transition-all duration-300 lg:hidden"
-    aria-hidden="true"
-  >
+<div
+  id="mobile-menu"
+  class="invisible fixed inset-0 top-0 z-30 flex flex-col overflow-y-auto bg-cream px-5 pb-10 pt-24 opacity-0 transition-all duration-300 lg:hidden"
+  aria-hidden="true"
+>
     <p class="mb-6 text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
       CER Molina Segura
     </p>
@@ -201,7 +202,6 @@ const hasActiveChild = (page: Page) =>
       </a>
     </div>
   </div>
-</header>
 
 <script>
   const toggle = document.getElementById("menu-toggle");

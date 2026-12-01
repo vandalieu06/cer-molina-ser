@@ -67,19 +67,19 @@ const tone =
         </div>
       )
     }
-    {
-      showStatus && (
-        <span class="absolute left-4 top-4">
-          <Badge tone={tone}>{CAT_STATUS_LABELS[cat.status]}</Badge>
-        </span>
-      )
-    }
   </figure>
   <div class="p-5">
     <div class="flex items-start justify-between gap-3">
       <h3 class="text-lg font-extrabold leading-tight text-deep">{cat.name}</h3>
       {cat.age && <span class="shrink-0 text-xs font-semibold text-muted">{cat.age}</span>}
     </div>
+    {
+      showStatus && (
+        <span class="mt-2 inline-flex">
+          <Badge tone={tone}>{CAT_STATUS_LABELS[cat.status]}</Badge>
+        </span>
+      )
+    }
     {
       showCharacter && cat.character && (
         <p class="mt-1.5 line-clamp-2 text-sm leading-snug text-muted">
