@@ -2,7 +2,7 @@
 code: "04"
 title: "Ficha pública de gato"
 project: "cer-molina-ser"
-status: proposed
+status: in-progress
 version: "0.3.0"
 date: 2026-12-01
 tags: [spec, sdd, adopciones, ficha]

@@ -2,7 +2,7 @@
 code: "02"
 title: "Capa de datos públicos desde Firestore dev"
 project: "cer-molina-ser"
-status: in-progress
+status: completed
 version: "0.3.0"
 date: 2026-12-01
 tags: [spec, sdd, datos, firestore, sync]
