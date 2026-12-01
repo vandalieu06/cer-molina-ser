@@ -1,0 +1,252 @@
+---
+import { TriangleAlert } from "@lucide/astro";
+import Badge from "@components/ui/Badge.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import Button from "@components/ui/Button.astro";
+import {
+  catImageAlt,
+  CAT_SEX_LABELS,
+  CAT_STATUS_LABELS,
+} from "@lib/public/select";
+import { cloudinaryImage, cloudinarySrcSet } from "@lib/public/images";
+import { ADOPTION_FORM_URL } from "@data/links";
+import { getPath } from "@utils/paths";
+import type { PublicCat } from "@lib/public/schemas";
+
+interface Props {
+  cat: PublicCat;
+}
+
+const { cat } = Astro.props;
+
+const label = CAT_STATUS_LABELS[cat.status];
+const alt = catImageAlt(cat);
+const image = cat.mainImage ? cloudinaryImage(cat.mainImage.url, 900, 1125) : null;
+const srcset = cat.mainImage
+  ? cloudinarySrcSet(cat.mainImage.url, [360, 540, 720, 900], 4 / 5)
+  : undefined;
+
+const tono =
+  cat.status === "available"
+    ? "maroon"
+    : cat.status === "memory"
+      ? "dark"
+      : "cream";
+
+const meta = [cat.sex ? CAT_SEX_LABELS[cat.sex] : "", cat.age].filter(Boolean);
+
+const facts = [
+  cat.sex ? { label: "Sexo", value: CAT_SEX_LABELS[cat.sex] } : null,
+  cat.age ? { label: "Edad", value: cat.age } : null,
+  cat.color ? { label: "Color", value: cat.color } : null,
+  { label: "Estado", value: label },
+].filter((fact): fact is { label: string; value: string } => fact !== null);
+
+const colClasses = [
+  "grid-cols-1",
+  "grid-cols-2",
+  "grid-cols-3",
+  "grid-cols-2 md:grid-cols-4",
+];
+const cols = colClasses[Math.min(facts.length - 1, colClasses.length - 1)] ?? "grid-cols-3";
+
+const noteRaw = cat.note.replace(/^caso especial:\s*/i, "").trim();
+const note = noteRaw ? noteRaw.charAt(0).toUpperCase() + noteRaw.slice(1) : "";
+
+interface Action {
+  label: string;
+  href: string;
+  variant: "primary" | "ghost";
+  external?: boolean;
+}
+
+interface Cta {
+  note: string;
+  actions: Action[];
+  help: string;
+}
+
+function buildCta(): Cta {
+  switch (cat.status) {
+    case "available":
+      return {
+        note: "",
+        actions: [
+          {
+            label: "Solicitar adopción",
+            href: ADOPTION_FORM_URL,
+            variant: "primary",
+            external: true,
+          },
+          { label: "Cómo adoptar", href: getPath("/adopciones"), variant: "ghost" },
+        ],
+        help: "La solicitud se rellena en el formulario externo de CER (Google Forms).",
+      };
+    case "adopted":
+      return {
+        note: "Este gato ya encontró familia. Su ficha forma parte del historial de adopciones de CER.",
+        actions: [
+          {
+            label: "Ver gatos adoptados",
+            href: getPath("/adopciones/adoptados"),
+            variant: "ghost",
+          },
+        ],
+        help: "",
+      };
+    case "memory":
+      return {
+        note: "Este gato está en memoria. Su ficha se queda publicada como recuerdo.",
+        actions: [
+          {
+            label: "Ver gatos en adopción",
+            href: getPath("/adopciones/gatos"),
+            variant: "ghost",
+          },
+        ],
+        help: "",
+      };
+    case "foster":
+      return {
+        note: "Este gato está en acogida, no en adopción.",
+        actions: [
+          { label: "Cómo adoptar", href: getPath("/adopciones"), variant: "ghost" },
+          {
+            label: "Ver gatos en adopción",
+            href: getPath("/adopciones/gatos"),
+            variant: "ghost",
+          },
+        ],
+        help: "",
+      };
+  }
+}
+
+const cta = buildCta();
+---
+
+<div
+  class="relative grid gap-0 lg:grid-cols-[minmax(0,1.16fr)_minmax(360px,0.84fr)] lg:items-end"
+>
+  <figure
+    class="relative isolate m-0 overflow-hidden rounded-card border border-line/75 bg-soft"
+  >
+    {
+      image ? (
+        <img
+          src={image}
+          srcset={srcset}
+          sizes="(min-width: 1024px) 46vw, 100vw"
+          alt={alt}
+          width="900"
+          height="1125"
+          fetchpriority="high"
+          decoding="async"
+          class="aspect-[4/5] w-full object-cover object-[50%_40%]"
+        />
+      ) : (
+        <div class="flex aspect-[4/5] w-full items-center justify-center text-sm font-semibold text-muted">
+          Foto pendiente
+        </div>
+      )
+    }
+    <span class="absolute left-3.5 top-3.5">
+      <Badge tone={tono}>{label}</Badge>
+    </span>
+  </figure>
+
+  <div
+    class="relative z-10 mt-4 rounded-card border border-line bg-paper p-6 shadow-card md:mx-7 md:mt-0 md:p-8 lg:mx-0 lg:mb-10 lg:-ml-16 lg:p-9 xl:-ml-24"
+  >
+    <Eyebrow>Ficha de adopción</Eyebrow>
+    <h1
+      id="ficha-nombre"
+      class="mt-2 text-4xl font-extrabold leading-none tracking-tight text-deep sm:text-5xl lg:text-[4.2rem]"
+    >
+      {cat.name}
+    </h1>
+
+    {
+      meta.length > 0 && (
+        <p class="mt-2.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted">
+          {meta.join(" · ")}
+        </p>
+      )
+    }
+
+    {
+      cat.character && (
+        <p class="mt-3.5 text-[1.15rem] font-semibold leading-snug tracking-tight text-deep md:text-[1.35rem]">
+          {cat.character}
+        </p>
+      )
+    }
+
+    {
+      note && (
+        <div class="mt-4 grid grid-cols-[20px_minmax(0,1fr)] gap-2.5 rounded-2xl bg-gold-light px-4 py-3.5 text-deep">
+          <TriangleAlert
+            size={19}
+            stroke-width={1.9}
+            class="mt-0.5"
+            aria-hidden="true"
+          />
+          <div>
+            <p class="text-[9.5px] font-extrabold uppercase tracking-[0.13em]">
+              Caso especial
+            </p>
+            <p class="mt-1 text-[13.5px] font-medium leading-relaxed">{note}</p>
+          </div>
+        </div>
+      )
+    }
+
+    <dl
+      class={`mt-5 grid border-y border-line py-3 ${cols}`}
+    >
+      {
+        facts.map((fact, index) => (
+          <div
+            class={`min-w-0 ${index > 0 ? "border-l border-line pl-3" : "pr-2"}`}
+          >
+            <dt class="text-[8.5px] font-bold uppercase tracking-[0.13em] text-muted">
+              {fact.label}
+            </dt>
+            <dd class="mt-1 text-[13px] font-bold leading-snug text-deep">
+              {fact.value}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    {
+      cta.note && (
+        <p class="mt-4 rounded-2xl bg-soft px-4 py-3 text-[13.5px] leading-relaxed text-muted">
+          {cta.note}
+        </p>
+      )
+    }
+
+    <div class="mt-5 flex flex-col gap-2.5">
+      {
+        cta.actions.map((action) => (
+          <Button
+            href={action.href}
+            variant={action.variant}
+            external={action.external}
+            class="w-full"
+          >
+            {action.label}
+          </Button>
+        ))
+      }
+    </div>
+
+    {
+      cta.help && (
+        <p class="mt-3 text-[11.5px] leading-snug text-muted">{cta.help}</p>
+      )
+    }
+  </div>
+</div>

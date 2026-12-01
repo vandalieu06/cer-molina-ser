@@ -1,0 +1,76 @@
+---
+import { Plus } from "@lucide/astro";
+import Container from "@components/ui/Container.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+
+const preguntas = [
+  {
+    q: "¿Cómo empiezo la adopción?",
+    a: "Rellenando el formulario inicial de CER. Te preguntarán por tu estilo de vida, tu experiencia con gatos y el hogar que puedes ofrecer.",
+  },
+  {
+    q: "¿Qué incluye la adopción?",
+    a: "Contrato de adopción, microchip y compromiso de esterilización. La visita de pre-adopción se hace si es posible para asegurar la seguridad felina. El estado veterinario concreto de cada gato aún no está publicado en su ficha.",
+  },
+  {
+    q: "¿Puedo adoptar desde fuera de Murcia?",
+    a: "CER no publica una restricción general. En las fichas de Lila y Noa sí se indica adopción en Murcia: preferible en el caso de Lila y solo en Murcia en el de Noa. Lo mejor es preguntar por el caso concreto en el formulario.",
+  },
+  {
+    q: "¿Cuánto cuesta adoptar?",
+    a: "CER no publica una aportación económica en su web. Ese dato está pendiente de CER.",
+  },
+  {
+    q: "¿Qué pasa después de la entrega?",
+    a: "El seguimiento posterior a la adopción no está publicado; queda pendiente de CER. La asociación sí entrega contrato, microchip y compromiso de esterilización.",
+  },
+  {
+    q: "¿Y si no puedo adoptar?",
+    a: "CER también trabaja con socios, donaciones y voluntariado. Puedes apoyar la asociación por otras vías, sin adoptar.",
+  },
+];
+---
+
+<section class="py-16 md:py-24">
+  <Container>
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-start lg:gap-16">
+      <div>
+        <Eyebrow>Dudas</Eyebrow>
+        <h2 class="mt-3 max-w-[11ch] text-3xl font-extrabold tracking-tight text-deep md:text-4xl">
+          Preguntas frecuentes.
+        </h2>
+        <p class="mt-3 max-w-[38ch] text-[14.5px] leading-relaxed text-muted">
+          Solo respondemos lo que CER tiene publicado. Lo que falta, aparece
+          como pendiente.
+        </p>
+      </div>
+
+      <div class="min-w-0">
+        {
+          preguntas.map((pregunta) => (
+            <details class="group border-t border-line last:border-b">
+              <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-5 py-3 text-[15.5px] font-bold leading-snug tracking-tight text-deep transition-colors hover:text-maroon-500 [&::-webkit-details-marker]:hidden">
+                <span>{pregunta.q}</span>
+                <span
+                  class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line-strong text-deep transition-colors group-open:border-maroon-500 group-open:bg-maroon-500 group-open:text-cream"
+                  aria-hidden="true"
+                >
+                  <Plus
+                    size={14}
+                    stroke-width={2}
+                    class="transition-transform duration-300 group-open:rotate-45"
+                  />
+                </span>
+              </summary>
+              <div class="pb-5 pr-6 md:pr-10">
+                <p class="max-w-[64ch] text-[15px] leading-relaxed text-muted">
+                  {pregunta.a}
+                </p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>

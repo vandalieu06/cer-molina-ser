@@ -1,7 +1,78 @@
-<header class="bg-cream py-12 flex justify-center border-b border-cream-dark">
-  <div class="w-full xl:max-w-7xl px-6">
-    <h1 class="text-5xl font-bold text-maroon-900 tracking-tight font-serif">
-      Adopta <span class="text-maroon-500 italic">Con Responsabilidad</span>
-    </h1>
-  </div>
+---
+import Container from "@components/ui/Container.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import Button from "@components/ui/Button.astro";
+import Migas from "@components/adopciones/Migas.astro";
+import { getCats } from "@lib/public/load";
+import { catsByStatus } from "@lib/public/select";
+import { ADOPTION_FORM_URL } from "@data/links";
+import { getPath } from "@utils/paths";
+
+const cats = getCats();
+const enAdopcion = catsByStatus(cats, "available").length;
+const adoptados = catsByStatus(cats, "adopted").length;
+---
+
+<header class="border-b border-line bg-cream">
+  <Container class="pt-4 pb-12 md:pt-6 md:pb-16">
+    <Migas
+      trail={[
+        { label: "Inicio", href: "/" },
+        { label: "Adopciones", href: "/adopciones" },
+        { label: "Cómo adoptar" },
+      ]}
+    />
+
+    <div class="mt-4 grid gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-16">
+      <div>
+        <Eyebrow class="mt-2">Adopción responsable</Eyebrow>
+        <h1
+          class="mt-4 max-w-[15ch] text-4xl font-extrabold tracking-tight text-deep sm:text-5xl lg:text-6xl"
+        >
+          Cómo adoptar, paso a paso.
+        </h1>
+        <p class="mt-5 max-w-[56ch] text-base leading-relaxed text-muted md:text-lg">
+          CER busca familias para los gatos que rescata. El proceso es el mismo
+          para todos: conocerse, encajar y firmar un compromiso.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href={getPath("/adopciones/gatos")}>
+            Ver los {enAdopcion} gatos en adopción
+          </Button>
+          <Button href={ADOPTION_FORM_URL} variant="ghost" external>
+            Ir al formulario
+          </Button>
+        </div>
+      </div>
+
+      <dl
+        class="flex gap-8 border-t border-line pt-6 md:gap-10 md:border-0 md:pb-2 md:pt-0"
+      >
+        <div>
+          <dt
+            class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted"
+          >
+            Buscan familia
+          </dt>
+          <dd
+            class="mt-1 text-4xl font-black leading-none tracking-tight text-maroon-500 tabular-nums md:text-5xl"
+          >
+            {enAdopcion}
+          </dd>
+        </div>
+        <div>
+          <dt
+            class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted"
+          >
+            Ya en casa
+          </dt>
+          <dd
+            class="mt-1 text-4xl font-black leading-none tracking-tight text-deep tabular-nums md:text-5xl"
+          >
+            {adoptados}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </Container>
 </header>

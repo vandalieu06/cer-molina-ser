@@ -1,0 +1,49 @@
+---
+import { getPath } from "@utils/paths";
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  trail: Crumb[];
+  class?: string;
+}
+
+const { trail, class: className = "" } = Astro.props;
+---
+
+<nav
+  class={`text-xs font-semibold leading-snug text-muted ${className}`}
+  aria-label="Migas de pan"
+>
+  <ol class="flex flex-wrap items-center gap-x-1">
+    {
+      trail.map((crumb, index) => (
+        <li class="flex items-center gap-x-1">
+          {index > 0 && (
+            <span aria-hidden="true" class="text-line-strong">
+              /
+            </span>
+          )}
+          {crumb.href ? (
+            <a
+              href={getPath(crumb.href)}
+              class="inline-flex min-h-11 items-center px-1 transition-colors hover:text-maroon-500"
+            >
+              {crumb.label}
+            </a>
+          ) : (
+            <span
+              aria-current="page"
+              class="inline-flex min-h-11 items-center px-1 text-deep"
+            >
+              {crumb.label}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

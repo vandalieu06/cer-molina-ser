@@ -1,138 +1,466 @@
 ---
-import { catImageAlt, CAT_STATUS_LABELS } from "@lib/public/select";
-import { cloudinaryImage } from "@lib/public/images";
+import { Search, X } from "@lucide/astro";
+import Container from "@components/ui/Container.astro";
+import Eyebrow from "@components/ui/Eyebrow.astro";
+import CatCard from "@components/ui/CatCard.astro";
+import EmptyState from "@components/ui/EmptyState.astro";
+import Migas from "@components/adopciones/Migas.astro";
+import { ageBand } from "@lib/public/select";
+import { getPath } from "@utils/paths";
 import type { PublicCat } from "@lib/public/schemas";
 
 export interface Props {
   cats: PublicCat[];
-  titulo: string;
-  subtitulo?: string;
-  bgClass?: string;
-  showStatus?: boolean;
+  memoria: PublicCat[];
+  adoptedCount: number;
 }
 
-const { cats, titulo, subtitulo, bgClass = "", showStatus = false } = Astro.props;
+const { cats, memoria, adoptedCount } = Astro.props;
+
+const total = cats.length;
+
+const normalize = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+
+const sexos = [
+  { value: "todos", label: "Todos" },
+  { value: "m", label: "Machos" },
+  { value: "h", label: "Hembras" },
+];
+
+const edades = [
+  { value: "todos", label: "Todas" },
+  { value: "gatito", label: "Gatitos" },
+  { value: "joven", label: "Jóvenes" },
+  { value: "adulto", label: "Adultos" },
+];
+
+const botonFiltro =
+  "min-h-11 whitespace-nowrap rounded-full px-3.5 text-xs font-semibold text-ink transition-colors hover:bg-paper/70 hover:text-maroon-500 aria-pressed:bg-maroon-500 aria-pressed:text-cream aria-pressed:shadow-[0_5px_14px_rgba(74,4,4,0.2)]";
 ---
 
-<section class={`py-20 ${bgClass}`}>
-  <div class="w-full xl:max-w-7xl px-6 mx-auto">
-    <h2 class="text-3xl md:text-4xl font-bold text-maroon-900 italic mb-2 font-serif">
-      {titulo}
-    </h2>
-    {subtitulo && <p class="text-neutral-light font-sans mb-10">{subtitulo}</p>}
+<header class="border-b border-line bg-cream">
+  <Container class="pt-4 pb-10 md:pt-6 md:pb-14">
+    <Migas
+      trail={[
+        { label: "Inicio", href: "/" },
+        { label: "Adopciones", href: "/adopciones" },
+        { label: "Gatos en adopción" },
+      ]}
+    />
+
+    <div class="mt-4 grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-16">
+      <div>
+        <Eyebrow class="mt-2">Directorio de adopción</Eyebrow>
+        <h1
+          class="mt-4 max-w-[14ch] text-4xl font-extrabold tracking-tight text-deep sm:text-5xl lg:text-6xl"
+        >
+          Gatos que buscan casa.
+        </h1>
+        <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-muted md:text-lg">
+          {total} gatos de CER, todos con ficha. Filtra por sexo o edad, o busca
+          por nombre.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 md:pb-2">
+        <span
+          data-count
+          class="text-4xl font-black leading-none tracking-tight text-maroon-500 tabular-nums md:text-6xl"
+        >
+          {total}
+        </span>
+        <span
+          class="text-[9.5px] font-bold uppercase leading-tight tracking-[0.14em] text-muted"
+        >
+          gatos<br />en adopción
+        </span>
+      </div>
+    </div>
+  </Container>
+</header>
+
+<section class="py-8 md:py-12" data-galeria>
+  <Container>
+    <form
+      class="grid gap-3 rounded-card-sm border border-line bg-paper p-3 shadow-soft md:grid-cols-2 md:gap-4 md:p-4 lg:grid-cols-[auto_auto_minmax(240px,1fr)] lg:items-end lg:gap-5"
+      role="search"
+      aria-label="Filtrar gatos"
+      data-filtros
+    >
+      <div class="min-w-0">
+        <span
+          id="filtro-sexo"
+          class="mb-1.5 block text-[9.5px] font-bold uppercase tracking-[0.15em] text-muted"
+        >
+          Sexo
+        </span>
+        <div
+          class="flex max-w-full gap-1 overflow-x-auto rounded-full bg-soft p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="group"
+          aria-labelledby="filtro-sexo"
+        >
+          {
+            sexos.map((sexo) => (
+              <button
+                type="button"
+                class={botonFiltro}
+                data-filter="sex"
+                data-value={sexo.value}
+                aria-pressed={sexo.value === "todos" ? "true" : "false"}
+              >
+                {sexo.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="min-w-0">
+        <span
+          id="filtro-edad"
+          class="mb-1.5 block text-[9.5px] font-bold uppercase tracking-[0.15em] text-muted"
+        >
+          Edad
+        </span>
+        <div
+          class="flex max-w-full gap-1 overflow-x-auto rounded-full bg-soft p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="group"
+          aria-labelledby="filtro-edad"
+        >
+          {
+            edades.map((edad) => (
+              <button
+                type="button"
+                class={botonFiltro}
+                data-filter="age"
+                data-value={edad.value}
+                aria-pressed={edad.value === "todos" ? "true" : "false"}
+              >
+                {edad.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="min-w-0 md:col-span-2 lg:col-span-1">
+        <label
+          for="filtro-q"
+          class="mb-1.5 block text-[9.5px] font-bold uppercase tracking-[0.15em] text-muted"
+        >
+          Buscar por nombre
+        </label>
+        <div class="relative">
+          <Search
+            size={18}
+            stroke-width={1.9}
+            class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
+            aria-hidden="true"
+          />
+          <input
+            id="filtro-q"
+            data-search
+            name="q"
+            type="search"
+            placeholder="Blas, Wanda, Lila…"
+            autocomplete="off"
+            spellcheck="false"
+            class="min-h-12 w-full rounded-full border border-line-strong bg-cream pl-11 pr-14 text-base font-medium text-ink transition-colors placeholder:font-normal placeholder:text-muted focus:border-maroon-500 focus:bg-paper"
+          />
+          <button
+            type="button"
+            data-clear
+            hidden
+            aria-label="Borrar búsqueda"
+            class="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-soft text-deep transition-colors hover:bg-soft-2"
+          >
+            <X size={15} stroke-width={2} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <h2 class="sr-only">Gatos en adopción</h2>
+
+    <div class="mt-3 mb-1 flex min-h-11 items-center justify-between gap-3">
+      <p
+        class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted"
+        role="status"
+        aria-live="polite"
+        data-live
+      >
+        <strong class="text-xs font-extrabold tracking-[0.02em] text-deep">
+          {total}
+        </strong>{" "}
+        gatos con estos filtros
+      </p>
+      <button
+        type="button"
+        data-reset
+        hidden
+        class="min-h-11 text-[11px] font-bold uppercase tracking-[0.05em] text-maroon-500 underline underline-offset-4 transition-colors hover:text-deep"
+      >
+        Quitar filtros
+      </button>
+    </div>
+
+    <noscript>
+      <p
+        class="mt-2 rounded-xl border border-line bg-paper px-4 py-3 text-sm leading-relaxed text-muted"
+      >
+        Los filtros necesitan JavaScript. Abajo están los {total} gatos en
+        adopción, todos visibles.
+      </p>
+    </noscript>
 
     {
-      cats.length === 0 ? (
-        <p class="text-neutral font-sans">
-          No hay fichas publicadas en este momento.
-        </p>
+      total === 0 ? (
+        <EmptyState
+          title="No hay fichas publicadas"
+          text="Ahora mismo CER no tiene gatos en adopción publicados. Vuelve más adelante o consulta el historial de adoptados."
+          href="/adopciones/adoptados"
+          linkLabel="Ver gatos adoptados"
+          class="mt-4"
+        />
       ) : (
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {cats.map((cat) => {
-            const alt = catImageAlt(cat);
-            const large = cat.mainImage
-              ? cloudinaryImage(cat.mainImage.url, 1200, 1500)
-              : "";
-            return (
-              <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                <button
-                  class="w-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-maroon-500/50 disabled:cursor-default"
-                  data-lightbox-src={large}
-                  data-lightbox-alt={alt}
-                  aria-label={`Ver imagen ampliada de ${cat.name}`}
-                  disabled={!cat.mainImage}
-                >
-                  {cat.mainImage ? (
-                    <img
-                      src={cloudinaryImage(cat.mainImage.url, 560, 700)}
-                      alt={alt}
-                      width="560"
-                      height="700"
-                      loading="lazy"
-                      class="w-full h-80 object-cover"
-                    />
-                  ) : (
-                    <div class="w-full h-80 bg-cream-dark flex items-center justify-center text-neutral font-sans text-sm">
-                      Sin foto
-                    </div>
-                  )}
-                </button>
-                <div class="p-5">
-                  <h3 class="text-xl font-bold text-maroon-900 font-serif">
-                    {cat.name}
-                  </h3>
-                  <p class="text-sm text-neutral font-sans mt-1">
-                    {[cat.age, cat.character].filter(Boolean).join(" · ")}
-                  </p>
-                  {showStatus && (
-                    <span class="inline-block mt-3 bg-maroon-100 text-maroon-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider font-sans">
-                      {CAT_STATUS_LABELS[cat.status]}
-                    </span>
-                  )}
-                </div>
-              </article>
-            );
-          })}
+        <div
+          class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+          data-grid
+        >
+          {cats.map((cat) => (
+            <div
+              data-cat-item
+              data-sex={cat.sex}
+              data-age={ageBand(cat.age)}
+              data-name={normalize(cat.name)}
+              class="min-w-0"
+            >
+              <CatCard cat={cat} class="h-full" />
+            </div>
+          ))}
         </div>
       )
     }
-  </div>
+
+    <div
+      data-empty
+      hidden
+      class="mt-4 flex flex-col items-center rounded-card border border-dashed border-line-strong bg-paper px-6 py-11 text-center"
+    >
+      <span
+        class="grid h-20 w-20 place-items-center rounded-full bg-gold-light text-2xl font-black text-deep"
+        aria-hidden="true"
+      >
+        0
+      </span>
+      <h2 class="mt-4 max-w-[18ch] text-2xl font-extrabold tracking-tight text-deep">
+        No hay ningún gato con esos filtros.
+      </h2>
+      <p class="mt-2 max-w-[42ch] text-[15px] leading-relaxed text-muted">
+        Prueba con otro sexo o edad, o busca otro nombre. Los {total} siguen
+        aquí.
+      </p>
+      <button
+        type="button"
+        data-reset
+        class="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-maroon-500 px-6 text-sm font-bold text-cream transition-colors hover:bg-maroon-600"
+      >
+        Ver los {total} gatos
+      </button>
+    </div>
+
+    <div
+      class="mt-6 flex flex-col gap-4 rounded-card border border-line bg-paper p-6 md:flex-row md:items-center md:justify-between md:p-8"
+    >
+      <div>
+        <Eyebrow>Antes de decidir</Eyebrow>
+        <h2 class="mt-2 max-w-[20ch] text-2xl font-extrabold tracking-tight text-deep md:text-3xl">
+          Una adopción se piensa en casa.
+        </h2>
+        <p class="mt-2 max-w-[54ch] text-[15px] leading-relaxed text-muted">
+          Lee cómo es el proceso y qué pide CER antes de enviar la solicitud. Si
+          tienes dudas, escríbenos.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={getPath("/adopciones")}
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-maroon-500 px-6 text-sm font-bold text-cream transition-colors hover:bg-maroon-600"
+        >
+          Cómo adoptar
+        </a>
+        <a
+          href="mailto:cermolinadesegura@gmail.com"
+          class="inline-flex min-h-12 items-center justify-center rounded-full border border-line-strong px-6 text-sm font-bold text-deep transition-colors hover:border-maroon-500 hover:text-maroon-500"
+        >
+          Escribir a CER
+        </a>
+      </div>
+    </div>
+  </Container>
 </section>
 
+{
+  memoria.length > 0 && (
+    <section class="border-t border-line bg-cream py-14 md:py-16">
+      <Container>
+        <div class="grid gap-6 rounded-card border border-line bg-soft/60 p-6 md:grid-cols-[minmax(0,1fr)_200px] md:items-center md:gap-10 md:p-8">
+          <div>
+            <Eyebrow>En memoria</Eyebrow>
+            <h2 class="mt-2 max-w-[18ch] text-2xl font-extrabold tracking-tight text-deep md:text-3xl">
+              Los que no olvidamos.
+            </h2>
+            <p class="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-muted">
+              Los gatos en memoria siguen teniendo su ficha publicada en la web.
+              Su historia forma parte de CER.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-x-6 gap-y-1">
+              {memoria.map((cat) => (
+                <a
+                  href={getPath(`/adopciones/gatos/${cat.slug}`)}
+                  class="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-maroon-500 transition-colors hover:text-maroon-600"
+                >
+                  Ver la ficha de {cat.name}
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="grid max-w-[200px] grid-cols-1 gap-4">
+            {memoria.map((cat) => (
+              <CatCard cat={cat} showStatus sizes="200px" />
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-4 rounded-card border border-line bg-paper p-6 md:flex-row md:items-center md:justify-between md:p-8">
+          <div>
+            <Eyebrow>Ya encontraron familia</Eyebrow>
+            <h2 class="mt-2 max-w-[22ch] text-2xl font-extrabold tracking-tight text-deep md:text-3xl">
+              {adoptedCount} gatos adoptados tienen su historial.
+            </h2>
+            <p class="mt-2 max-w-[54ch] text-[15px] leading-relaxed text-muted">
+              Su historia está en un apartado propio, separada de los gatos que
+              siguen esperando.
+            </p>
+          </div>
+          <a
+            href={getPath("/adopciones/adoptados")}
+            class="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-line-strong px-6 text-sm font-bold text-deep transition-colors hover:border-maroon-500 hover:text-maroon-500"
+          >
+            Ver los adoptados
+          </a>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
 <script>
-  const lightboxTriggers = document.querySelectorAll("[data-lightbox-src]");
-  let lightboxEl: HTMLDivElement | null = null;
+  const root = document.querySelector<HTMLElement>("[data-galeria]");
+  const form = document.querySelector<HTMLFormElement>("[data-filtros]");
 
-  function openLightbox(src: string, alt: string) {
-    closeLightbox();
-    lightboxEl = document.createElement("div");
-    lightboxEl.className =
-      "fixed inset-0 z-50 flex items-center justify-center bg-black/80";
-    lightboxEl.setAttribute("role", "dialog");
-    lightboxEl.setAttribute("aria-label", "Vista ampliada de la imagen");
+  if (root) {
+    const items = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-cat-item]"),
+    );
+    const buttons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+    );
+    const search = root.querySelector<HTMLInputElement>("[data-search]");
+    const clear = root.querySelector<HTMLButtonElement>("[data-clear]");
+    const resets = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-reset]"),
+    );
+    const live = root.querySelector<HTMLElement>("[data-live]");
+    const counter = document.querySelector<HTMLElement>("[data-count]");
+    const empty = root.querySelector<HTMLElement>("[data-empty]");
 
-    const closeBtn = document.createElement("button");
-    closeBtn.className =
-      "absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center text-2xl hover:bg-white/40 transition-colors z-10";
-    closeBtn.innerHTML = "\u00d7";
-    closeBtn.setAttribute("aria-label", "Cerrar");
-    closeBtn.addEventListener("click", closeLightbox);
+    const state = { sex: "todos", age: "todos", query: "" };
 
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = alt;
-    img.className = "max-w-[95vw] max-h-[95vh] object-contain rounded-2xl shadow-2xl";
+    const normalize = (value: string) =>
+      value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
 
-    lightboxEl.appendChild(closeBtn);
-    lightboxEl.appendChild(img);
-    document.body.appendChild(lightboxEl);
-    document.body.style.overflow = "hidden";
+    const render = () => {
+      let visible = 0;
 
-    lightboxEl.addEventListener("click", (e: MouseEvent) => {
-      if (e.target === lightboxEl) closeLightbox();
-    });
+      for (const item of items) {
+        const matchSex = state.sex === "todos" || item.dataset.sex === state.sex;
+        const matchAge = state.age === "todos" || item.dataset.age === state.age;
+        const matchQuery =
+          !state.query || (item.dataset.name ?? "").includes(state.query);
+        const match = matchSex && matchAge && matchQuery;
 
-    document.addEventListener("keydown", handleEsc);
-  }
+        item.hidden = !match;
+        if (match) visible += 1;
+      }
 
-  function closeLightbox() {
-    if (lightboxEl) {
-      lightboxEl.remove();
-      lightboxEl = null;
-      document.body.style.overflow = "";
+      for (const button of buttons) {
+        const group = button.dataset.filter as "sex" | "age";
+        button.setAttribute(
+          "aria-pressed",
+          String(state[group] === button.dataset.value),
+        );
+      }
+
+      const active =
+        state.sex !== "todos" || state.age !== "todos" || state.query !== "";
+
+      for (const button of resets) button.hidden = !active;
+      if (clear) clear.hidden = state.query === "";
+      if (empty) empty.hidden = visible > 0;
+
+      if (counter) counter.textContent = String(visible);
+      if (live) {
+        live.innerHTML = `<strong class="text-xs font-extrabold tracking-[0.02em] text-deep">${visible}</strong> ${
+          visible === 1 ? "gato" : "gatos"
+        } con estos filtros`;
+      }
+    };
+
+    const resetAll = () => {
+      state.sex = "todos";
+      state.age = "todos";
+      state.query = "";
+      if (search) search.value = "";
+      render();
+    };
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const group = button.dataset.filter as "sex" | "age";
+        const value = button.dataset.value ?? "todos";
+        state[group] = state[group] === value && value !== "todos" ? "todos" : value;
+        render();
+      });
     }
-    document.removeEventListener("keydown", handleEsc);
-  }
 
-  function handleEsc(e: KeyboardEvent) {
-    if (e.key === "Escape") closeLightbox();
-  }
-
-  lightboxTriggers.forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const src = trigger.getAttribute("data-lightbox-src");
-      const alt = trigger.getAttribute("data-lightbox-alt") || "";
-      if (src) openLightbox(src, alt);
+    search?.addEventListener("input", () => {
+      state.query = normalize(search.value);
+      render();
     });
-  });
+
+    clear?.addEventListener("click", () => {
+      state.query = "";
+      if (search) {
+        search.value = "";
+        search.focus();
+      }
+      render();
+    });
+
+    for (const button of resets) button.addEventListener("click", resetAll);
+
+    form?.addEventListener("submit", (event) => event.preventDefault());
+  }
 </script>

@@ -1,34 +1,24 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import AdoptarAhora from "@components/adopciones/AdoptarAhora.astro";
+import Hero from "@components/adopciones/Hero.astro";
 import ProcesoAdopcion from "@components/adopciones/ProcesoAdopcion.astro";
+import Requisitos from "@components/adopciones/Requisitos.astro";
+import FaqAdopcion from "@components/adopciones/FaqAdopcion.astro";
+import AdoptarAhora from "@components/adopciones/AdoptarAhora.astro";
 import FinalesFelices from "@components/adopciones/FinalesFelices.astro";
 import FormularioAdopcion from "@components/adopciones/FormularioAdopcion.astro";
-import { getPath } from "@utils/paths";
+
+const title = "Cómo adoptar";
+const description =
+  "Cómo adoptar un gato con CER Molina Segura: formulario, entrevista y visita, contrato, microchip y compromiso de esterilización. Proceso y requisitos reales.";
 ---
 
-<Layout>
-  <AdoptarAhora />
+<Layout title={title} description={description}>
+  <Hero />
   <ProcesoAdopcion />
+  <Requisitos />
+  <FaqAdopcion />
+  <AdoptarAhora />
   <FinalesFelices />
-  <section class="py-20 bg-white border-y border-cream-dark flex justify-center">
-    <div class="w-full xl:max-w-7xl px-6 text-center">
-      <h2
-        class="text-3xl md:text-4xl font-bold text-maroon-900 italic mb-4 font-serif"
-      >
-        Conoce a nuestros gatos
-      </h2>
-      <p class="text-neutral font-sans mb-8 max-w-xl mx-auto">
-        Todos ellos están esperando una segunda oportunidad. Mira sus fichas y
-        decide si quieres adoptar.
-      </p>
-      <a
-        href={getPath("/adopciones/gatos")}
-        class="inline-block bg-maroon-500 text-cream px-8 py-3 rounded-xl font-bold font-sans hover:bg-maroon-600 transition-colors"
-      >
-        Ver todos los gatos &rarr;
-      </a>
-    </div>
-  </section>
   <FormularioAdopcion />
 </Layout>

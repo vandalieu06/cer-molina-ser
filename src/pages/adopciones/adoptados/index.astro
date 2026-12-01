@@ -6,8 +6,11 @@ import { catsByStatus, paginate } from "@lib/public/select";
 
 const adoptados = catsByStatus(getCats(), "adopted");
 const paginated = paginate(adoptados, 1);
+
+const title = "Gatos adoptados";
+const description = `Historial de las ${paginated.total} adopciones de CER Molina Segura: gatos que pasaron por la asociación y hoy viven con una familia.`;
 ---
 
-<Layout title="Gatos adoptados | CER Molina Segura">
+<Layout title={title} description={description}>
   <ListadoAdoptados paginated={paginated} />
 </Layout>
