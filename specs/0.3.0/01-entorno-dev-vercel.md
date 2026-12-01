@@ -200,6 +200,8 @@ histórico, se hace en una spec aparte.
   permite cambiar de base sin tocar plantillas.
 - **`imageService: false`:** las fotos de sección se optimizan en build con `sharp`; las de gatos
   vienen ya transformadas de Cloudinary. No hace falta la Image Optimization de Vercel.
+- **`firebase-admin` 13.x, no 14:** la 14 arrastra `jwks-rsa@4` con `jose@6`, que es ESM puro, y
+  las funciones de Vercel fallan con `ERR_REQUIRE_ESM` al cargar Auth. La 13 usa `jose@4` CommonJS.
 - **`buildCommand` en `vercel.json`:** queda versionado junto al código y evita que un cambio en el
   panel desactive el sync sin dejar rastro en Git.
 - **CI sin build:** el build necesita Firestore. Un fixture de CI para simular datos se descarta

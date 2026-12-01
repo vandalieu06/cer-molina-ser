@@ -237,3 +237,5 @@ dejar restos antiguos; `pnpm preview` lee `.env` desde la raíz del proyecto al 
 - **La web no refleja un cambio**: pulsa «Actualizar web» o revisa `VERCEL_DEPLOY_HOOK_URL`. Si el
   build falla, el error está en el log de Vercel.
 - **Faltan datos públicos al arrancar**: ejecuta `pnpm sync:public`.
+- **`ERR_REQUIRE_ESM` al abrir `/admin` en Vercel**: `firebase-admin@14` arrastra `jose@6` ESM.
+  Este repo usa la rama 13, que trae `jose@4` CommonJS. No subas a 14 sin revisar ese árbol.
