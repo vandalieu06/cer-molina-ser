@@ -3,7 +3,7 @@ import { Copy } from "@lucide/astro";
 import Container from "@components/ui/Container.astro";
 import Button from "@components/ui/Button.astro";
 import { getCats } from "@lib/public/load";
-import { cloudinaryImage } from "@lib/public/images";
+import { catImage } from "@lib/public/images";
 
 const IBAN = "ES27 0049 4677 2128 1617 3399";
 const BENEFICIARIO = "ASOCIACION COLONIAS FELINAS CER MOLINA DE SEGURA";
@@ -14,12 +14,12 @@ const photo = ariel?.mainImage;
 
 <section class="pb-16 md:pb-24" aria-labelledby="donaciones-cierre-title">
   <Container>
-    <div class="grid overflow-hidden rounded-card bg-deep text-cream shadow-card md:grid-cols-[0.86fr_1.14fr]">
+    <div class="grid overflow-hidden rounded-card bg-deep text-cream shadow-card md:grid-cols-[0.86fr_1.14fr]" data-reveal>
       <figure class="relative min-h-[15rem] overflow-hidden bg-maroon-900 md:min-h-full">
         {
           photo ? (
             <img
-              src={cloudinaryImage(photo.url, 720, 720)}
+              src={catImage(photo.url, 720, 720)}
               alt={ariel?.alt || "Retrato de Ariel, un gato adoptado"}
               width="720"
               height="720"

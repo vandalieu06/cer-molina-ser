@@ -7,7 +7,7 @@ const { class: className = "" } = Astro.props;
 ---
 
 <p
-  class={`text-[11px] font-bold uppercase tracking-[0.18em] text-maroon-500 ${className}`}
+  class={`flex items-center gap-2.5 text-[10.5px] font-bold uppercase leading-[1.25] tracking-[0.17em] text-maroon-500 before:h-0.5 before:w-5 before:flex-none before:bg-gold before:content-[''] ${className}`}
 >
   <slot />
 </p>

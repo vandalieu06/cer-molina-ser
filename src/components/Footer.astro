@@ -12,10 +12,15 @@ const year = new Date().getFullYear();
 const siteLinks = [
   { title: "Inicio", url: "/" },
   { title: "Sobre nosotros", url: "/sobre-nosotros" },
-  { title: "Adopciones", url: "/adopciones" },
-  { title: "Gatos en adopción", url: "/adopciones/gatos" },
-  { title: "Adoptados", url: "/adopciones/adoptados" },
-  { title: "Cómo adoptar", url: "/adopciones" },
+  {
+    title: "Adopciones",
+    url: "/adopciones",
+    children: [
+      { title: "Gatos en adopción", url: "/adopciones/gatos" },
+      { title: "Adoptados", url: "/adopciones/adoptados" },
+      { title: "Cómo adoptar", url: "/adopciones" },
+    ],
+  },
   { title: "Colonias felinas", url: "/colonias-felinas" },
   { title: "Voluntariado", url: "/voluntariado" },
   { title: "Noticias", url: "/noticias" },
@@ -25,17 +30,16 @@ const helpLinks = [
   { title: "Hazte socio/a", url: "/socios" },
   { title: "Donaciones", url: "/donaciones" },
   { title: "Recursos", url: "/recursos" },
-  { title: "Contacto", url: "/contacto" },
 ];
 ---
 
-<footer class="bg-deep text-cream">
+<footer transition:persist class="bg-deep text-cream">
   <div
-    class="mx-auto grid w-full max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 md:px-8 lg:grid-cols-[1.5fr_1fr_0.9fr_1.2fr] lg:px-10"
+    class="mx-auto grid w-full max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 md:px-8 lg:grid-cols-[1.5fr_1fr_0.9fr_1.2fr] wide:px-12"
   >
     <div>
       <a
-        class="inline-flex items-center gap-3"
+        class="inline-flex min-h-11 items-center"
         href={getPath("/")}
         aria-label="CER Molina Segura, inicio"
       >
@@ -45,14 +49,14 @@ const helpLinks = [
           width={52}
           widths={[52, 104]}
           sizes="52px"
-          class="h-13 w-13 object-contain"
+          class="h-13 w-13 rounded-full bg-white object-contain p-1"
           loading="lazy"
         />
-        <span class="text-lg font-extrabold tracking-tight text-cream">
-          CER Molina Segura
-        </span>
       </a>
-      <p class="mt-5 max-w-sm text-sm leading-relaxed text-cream/75">
+      <p class="mt-3 text-[19px] font-extrabold leading-tight tracking-[-0.03em] text-cream">
+        CER Molina Segura
+      </p>
+      <p class="mt-2.5 max-w-[34ch] text-sm leading-relaxed text-cream/75">
         Cuidamos las colonias felinas de Molina de Segura y acompañamos a cada
         gato hasta una familia. Tu ayuda hace posible su segunda oportunidad.
       </p>
@@ -101,6 +105,20 @@ const helpLinks = [
               >
                 {link.title}
               </a>
+              {link.children && (
+                <ul class="mt-2 flex flex-col gap-2 border-l border-cream/20 pl-3">
+                  {link.children.map((child) => (
+                    <li>
+                      <a
+                        href={getPath(child.url)}
+                        class="inline-block text-[13px] text-cream/70 transition-colors hover:text-cream"
+                      >
+                        {child.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))
         }
@@ -132,6 +150,14 @@ const helpLinks = [
         Contacto
       </h2>
       <ul class="mt-5 flex flex-col gap-3 text-sm text-cream/75">
+        <li>
+          <a
+            href={getPath("/contacto")}
+            class="inline-block text-cream/75 transition-colors hover:text-cream"
+          >
+            Página de contacto
+          </a>
+        </li>
         <li class="flex items-start gap-2.5">
           <MapPin size={16} class="mt-1 shrink-0 text-gold" aria-hidden="true" />
           <span>Molina de Segura, Murcia<br />Asociación Colonias Felinas CER</span>
@@ -148,7 +174,7 @@ const helpLinks = [
       </ul>
       <a
         href={getPath("/donaciones")}
-        class="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-bold text-deep transition-colors hover:bg-gold-light"
+        class="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-gold px-6 text-[11px] font-bold uppercase tracking-[0.12em] text-deep transition-colors hover:bg-gold-light"
       >
         Donar ahora
       </a>
@@ -157,10 +183,14 @@ const helpLinks = [
 
   <div class="border-t border-cream/10">
     <div
-      class="mx-auto flex w-full max-w-7xl flex-col gap-3 px-5 py-6 text-xs text-cream/55 md:flex-row md:items-center md:justify-between md:px-8 lg:px-10"
+      class="mx-auto flex w-full max-w-7xl flex-col gap-3 px-5 py-6 text-xs text-cream/70 md:flex-row md:items-center md:justify-between md:px-8 wide:px-12"
     >
       <p>© {year} CER Molina Segura. Todos los derechos reservados.</p>
-      <p>Hecho con cuidado en Molina de Segura, Murcia.</p>
+      <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <a href={getPath("/donaciones")} class="transition-colors hover:text-gold-light">Donaciones</a>
+        <span aria-hidden="true" class="text-cream/30">·</span>
+        <a href="mailto:cermolinadesegura@gmail.com" class="transition-colors hover:text-gold-light">Escríbenos</a>
+      </p>
     </div>
   </div>
 </footer>

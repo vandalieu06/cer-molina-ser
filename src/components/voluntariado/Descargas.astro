@@ -29,7 +29,7 @@ const documentos = resourcesForSection(getResources(), "voluntariado");
             linkLabel="Escribir a CER"
           />
         ) : (
-          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
             {documentos.map((documento) => (
               <a
                 href={documento.url}

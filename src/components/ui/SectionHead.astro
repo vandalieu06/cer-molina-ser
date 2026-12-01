@@ -23,30 +23,43 @@ const {
 ---
 
 <div
-  class={`flex flex-col gap-6 md:flex-row md:items-end md:justify-between ${className}`}
+  class={`flex flex-col gap-[18px] md:flex-row md:items-end md:justify-between md:gap-10 ${className}`}
+  data-reveal
 >
-  <div class="max-w-2xl">
-    {eyebrow && (
-      <p class="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-maroon-500">
-        {eyebrow}
-      </p>
-    )}
+  <div class="max-w-[720px]">
+    {
+      eyebrow && (
+        <p class="mb-3.5 flex items-center gap-2.5 text-[10.5px] font-bold uppercase leading-[1.25] tracking-[0.17em] text-maroon-500 before:h-0.5 before:w-5 before:flex-none before:bg-gold before:content-['']">
+          {eyebrow}
+        </p>
+      )
+    }
     <h2
       id={id}
-      class="text-3xl font-extrabold tracking-tight text-deep md:text-4xl"
+      class="max-w-[18ch] text-[clamp(1.9rem,3.9vw,3rem)] font-extrabold tracking-[-0.04em] text-deep"
     >
       {title}
     </h2>
-    {text && <p class="mt-4 text-base leading-relaxed text-muted">{text}</p>}
+    {
+      text && (
+        <p class="mt-3 max-w-[54ch] text-base leading-relaxed text-muted">
+          {text}
+        </p>
+      )
+    }
   </div>
   {
     href && linkLabel && (
       <a
         href={href}
-        class="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-maroon-500 transition-colors hover:text-maroon-600"
+        class="group inline-flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap text-[12px] font-bold uppercase leading-[1.2] tracking-[0.08em] text-maroon-500 transition-colors hover:text-maroon-600"
       >
         {linkLabel}
-        <ArrowRight size={17} aria-hidden="true" />
+        <ArrowRight
+          size={16}
+          class="transition-transform duration-200 ease-domestic group-hover:translate-x-1"
+          aria-hidden="true"
+        />
       </a>
     )
   }

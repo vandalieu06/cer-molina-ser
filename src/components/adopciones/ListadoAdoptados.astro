@@ -86,7 +86,7 @@ const ultimo = primero + paginated.items.length - 1;
           class="mt-4"
         />
       ) : (
-        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4">
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4" data-stagger>
           {paginated.items.map((cat) => (
             <CatCard cat={cat} showStatus class="h-full" />
           ))}

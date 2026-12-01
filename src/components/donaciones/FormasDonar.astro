@@ -10,7 +10,7 @@ const BENEFICIARIO = "ASOCIACION COLONIAS FELINAS CER MOLINA DE SEGURA";
 
 <section
   id="formas-donar"
-  class="scroll-mt-24 border-y border-line bg-paper py-16 md:py-24"
+  class="scroll-mt-24 border-t border-line bg-paper pb-6 pt-16 md:pb-6 md:pt-24"
   aria-labelledby="formas-title"
 >
   <Container>
@@ -21,7 +21,7 @@ const BENEFICIARIO = "ASOCIACION COLONIAS FELINAS CER MOLINA DE SEGURA";
       id="formas-title"
     />
 
-    <div class="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-5">
+    <div class="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-5" data-stagger>
       <article class="flex flex-col rounded-card border border-line bg-cream p-6 sm:p-7" data-copy-wrap>
         <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-maroon-500">
           Transferencia
@@ -90,21 +90,35 @@ const BENEFICIARIO = "ASOCIACION COLONIAS FELINAS CER MOLINA DE SEGURA";
 </section>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>("[data-copy-iban]").forEach((button) => {
-    button.addEventListener("click", async () => {
-      const iban = button.dataset.iban ?? "";
-      const wrap = button.closest("[data-copy-wrap]");
-      const status = wrap?.querySelector<HTMLElement>("[data-copy-status]") ?? null;
+  const initialized = new WeakSet<Element>();
+  function initCopyIban() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-copy-iban]");
+    if (buttons.length === 0) return;
 
-      try {
-        await navigator.clipboard.writeText(iban);
-        if (status) status.textContent = "IBAN copiado.";
-      } catch {
-        if (status) {
-          status.textContent =
-            "No se ha podido copiar. Selecciona el IBAN y cópialo a mano.";
+    buttons.forEach((button) => {
+      if (initialized.has(button)) return;
+      initialized.add(button);
+      button.addEventListener("click", async () => {
+        const iban = button.dataset.iban ?? "";
+        const wrap = button.closest("[data-copy-wrap]");
+        const status = wrap?.querySelector<HTMLElement>("[data-copy-status]") ?? null;
+
+        try {
+          await navigator.clipboard.writeText(iban);
+          if (status) status.textContent = "IBAN copiado.";
+        } catch {
+          if (status) {
+            status.textContent =
+              "No se ha podido copiar. Selecciona el IBAN y cópialo a mano.";
+          }
         }
-      }
+      });
     });
-  });
+  }
+  document.addEventListener("astro:page-load", initCopyIban);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCopyIban, { once: true });
+  } else {
+    initCopyIban();
+  }
 </script>

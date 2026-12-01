@@ -38,7 +38,7 @@ const posts = getPosts().slice(0, 3);
           linkLabel="Ir a noticias"
         />
       ) : (
-        <div class="mt-7 grid grid-cols-1 gap-6 md:mt-8.5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-7 grid grid-cols-1 gap-6 md:mt-8.5 md:grid-cols-2 lg:grid-cols-3" data-stagger>
           {posts.map((post, index) => {
             const href = getPath(`/noticias/${post.slug}`);
             const src = post.cover

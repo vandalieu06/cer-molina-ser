@@ -23,37 +23,42 @@ const hasActiveChild = (page: Page) =>
 ---
 
 <header
-  class="sticky top-0 z-40 border-b border-line/80 bg-cream/90 backdrop-blur-md"
+  transition:persist
+  class="sticky top-0 z-40 border-b border-transparent bg-cream/90 backdrop-blur-md [&.is-scrolled]:border-line"
 >
   <div
-    class="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8 lg:px-10"
+    class="mx-auto flex min-h-[72px] w-full max-w-7xl items-center justify-between gap-3 px-5 md:px-8 lg:min-h-20 wide:px-12"
   >
     <a
-      class="flex min-h-11 items-center gap-3"
+      class="flex min-h-11 min-w-0 flex-none items-center gap-2.5 py-2 text-deep"
       href={getPath("/")}
       aria-label="CER Molina Segura, inicio"
     >
       <Image
         src={imglogo}
         alt=""
-        width={44}
-        widths={[44, 88]}
-        sizes="44px"
-        class="h-11 w-11 object-contain"
+        width={48}
+        widths={[48, 96]}
+        sizes="48px"
+        class="h-[42px] w-[42px] flex-none object-contain mix-blend-multiply lg:h-12 lg:w-12"
         loading="eager"
       />
-      <span class="hidden md:block">
-        <span class="block text-sm font-extrabold leading-tight text-deep">
+      <span class="min-w-0">
+        <span
+          class="block whitespace-nowrap text-[14px] font-extrabold leading-[1.05] tracking-[-0.02em] text-deep min-[420px]:text-[15px] lg:text-[17px]"
+        >
           CER Molina Segura
         </span>
-        <span class="hidden text-[11px] font-semibold uppercase tracking-[0.16em] text-muted xl:block">
+        <span
+          class="mt-1 block whitespace-nowrap text-[8.5px] font-semibold uppercase leading-[1.2] tracking-[0.12em] text-muted min-[420px]:text-[9px] lg:text-[9.5px]"
+        >
           Colonias felinas · Murcia
         </span>
       </span>
     </a>
 
-    <nav class="hidden items-center lg:flex" aria-label="Navegación principal">
-      <ul class="flex items-center gap-3 text-[12px] font-bold xl:gap-5 xl:text-[13px]">
+    <nav class="hidden items-center min-[1200px]:flex" aria-label="Navegación principal">
+      <ul class="flex items-center gap-0 text-[11.5px] font-semibold xl:text-[12px]">
         {
           pages.map((page) => {
             if (page.children) {
@@ -62,14 +67,14 @@ const hasActiveChild = (page: Page) =>
                 <li class="group relative">
                   <a
                     href={getPath(page.url)}
-                    class={`flex min-h-11 items-center gap-1 whitespace-nowrap transition-colors hover:text-maroon-500 ${
+                    class={`flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-2 transition-colors hover:bg-soft hover:text-maroon-500 xl:px-2 ${
                       active ? "text-maroon-500" : "text-ink"
                     }`}
                     aria-haspopup="true"
                   >
                     {page.title}
                     <ChevronDown
-                      class="h-3.5 w-3.5 transition-transform group-hover:rotate-180"
+                      class="h-3.5 w-3.5 flex-none opacity-70 transition-transform group-hover:rotate-180"
                       aria-hidden="true"
                     />
                   </a>
@@ -78,7 +83,7 @@ const hasActiveChild = (page: Page) =>
                       <li>
                         <a
                           href={getPath(child.url)}
-                          class={`block rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors hover:bg-soft hover:text-maroon-500 ${
+                          class={`block min-h-11 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors hover:bg-soft hover:text-maroon-500 ${
                             isActive(child.url) ? "text-maroon-500" : "text-ink"
                           }`}
                         >
@@ -96,8 +101,10 @@ const hasActiveChild = (page: Page) =>
                 <a
                   href={getPath(page.url)}
                   aria-current={isActive(page.url) ? "page" : undefined}
-                  class={`flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-maroon-500 ${
-                    isActive(page.url) ? "text-maroon-500" : "text-ink"
+                  class={`flex min-h-11 items-center whitespace-nowrap rounded-full px-1.5 py-2 transition-colors hover:bg-soft hover:text-maroon-500 xl:px-2 ${
+                    isActive(page.url) || (page.url === "/" && current === "/")
+                      ? "text-maroon-500"
+                      : "text-ink"
                   }`}
                 >
                   {page.title}
@@ -112,13 +119,13 @@ const hasActiveChild = (page: Page) =>
     <button
       id="menu-toggle"
       type="button"
-      class="flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-xs font-bold uppercase tracking-[0.12em] text-deep lg:hidden"
+      class="flex min-h-12 min-w-[92px] flex-none items-center justify-center gap-2.5 rounded-full border border-line-strong bg-paper px-4 text-[11px] font-bold uppercase tracking-[0.12em] text-deep min-[1200px]:hidden"
       aria-controls="mobile-menu"
       aria-expanded="false"
       aria-label="Abrir menú"
     >
       <span>Menú</span>
-      <span class="relative h-4 w-5" aria-hidden="true">
+      <span class="relative h-3 w-5" aria-hidden="true">
         <Menu id="menu-icon" class="h-5 w-5" />
         <X id="close-icon" class="absolute inset-0 hidden h-5 w-5" />
       </span>
@@ -128,7 +135,7 @@ const hasActiveChild = (page: Page) =>
 
 <div
   id="mobile-menu"
-  class="invisible fixed inset-0 top-0 z-30 flex flex-col overflow-y-auto bg-cream px-5 pb-10 pt-24 opacity-0 transition-all duration-300 lg:hidden"
+  class="invisible fixed inset-0 top-0 z-30 flex flex-col overflow-y-auto bg-cream px-5 pb-10 pt-24 opacity-0 transition-all duration-300 min-[1200px]:hidden"
   aria-hidden="true"
 >
     <p class="mb-6 text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
@@ -204,54 +211,110 @@ const hasActiveChild = (page: Page) =>
   </div>
 
 <script>
-  const toggle = document.getElementById("menu-toggle");
-  const menu = document.getElementById("mobile-menu");
-  const menuIcon = document.getElementById("menu-icon");
-  const closeIcon = document.getElementById("close-icon");
-  const body = document.body;
+  let setMenu: (open: boolean) => void = () => {};
+  const initializedHeaders = new WeakSet<Element>();
 
-  function setMenu(open: boolean) {
-    if (!menu || !toggle) return;
-    menu.classList.toggle("is-open", open);
-    menu.classList.toggle("invisible", !open);
-    menu.classList.toggle("opacity-0", !open);
-    menu.classList.toggle("opacity-100", open);
-    menu.setAttribute("aria-hidden", String(!open));
-    toggle.setAttribute("aria-expanded", String(open));
-    menuIcon?.classList.toggle("hidden", open);
-    closeIcon?.classList.toggle("hidden", !open);
-    body.style.overflow = open ? "hidden" : "";
+  function updateNavState() {
+    const current = location.pathname.replace(/\/$/, "") || "/";
+    document
+      .querySelectorAll<HTMLAnchorElement>(
+        'header nav[aria-label="Navegación principal"] a[href]',
+      )
+      .forEach((link) => {
+        const target =
+          new URL(link.href, location.origin).pathname.replace(/\/$/, "") || "/";
+        const hasPopup = link.hasAttribute("aria-haspopup");
+        const active = hasPopup
+          ? current === target || current.startsWith(`${target}/`)
+          : current === target;
 
-    if (!open) {
-      menu.querySelectorAll("[data-submenu]").forEach((submenu) => {
-        submenu.classList.add("hidden");
+        link.classList.toggle("text-maroon-500", active);
+        link.classList.toggle("text-ink", !active);
+        if (active && !hasPopup) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
       });
-      menu.querySelectorAll(".mobile-sub-toggle").forEach((button) => {
-        button.setAttribute("aria-expanded", "false");
-      });
-    }
   }
 
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    setMenu(open);
-  });
+  function initHeader() {
+    const header = document.querySelector("header");
+    if (!header || initializedHeaders.has(header)) return;
+    initializedHeaders.add(header);
 
-  document.querySelectorAll(".mobile-link").forEach((link) => {
-    link.addEventListener("click", () => setMenu(false));
-  });
+    const toggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    const menuIcon = document.getElementById("menu-icon");
+    const closeIcon = document.getElementById("close-icon");
+    const body = document.body;
 
-  document.querySelectorAll(".mobile-sub-toggle").forEach((button) => {
-    button.addEventListener("click", () => {
-      const submenu = button.nextElementSibling;
-      if (!submenu) return;
-      const open = submenu.classList.contains("hidden");
-      submenu.classList.toggle("hidden", !open);
-      button.setAttribute("aria-expanded", String(open));
+    setMenu = (open: boolean) => {
+      if (!menu || !toggle) return;
+      menu.classList.toggle("is-open", open);
+      menu.classList.toggle("invisible", !open);
+      menu.classList.toggle("opacity-0", !open);
+      menu.classList.toggle("opacity-100", open);
+      menu.setAttribute("aria-hidden", String(!open));
+      toggle.setAttribute("aria-expanded", String(open));
+      menuIcon?.classList.toggle("hidden", open);
+      closeIcon?.classList.toggle("hidden", !open);
+      body.style.overflow = open ? "hidden" : "";
+
+      if (!open) {
+        menu.querySelectorAll("[data-submenu]").forEach((submenu) => {
+          submenu.classList.add("hidden");
+        });
+        menu.querySelectorAll(".mobile-sub-toggle").forEach((button) => {
+          button.setAttribute("aria-expanded", "false");
+        });
+      }
+    };
+
+    toggle?.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      setMenu(open);
     });
-  });
+
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => setMenu(false));
+    });
+
+    document.querySelectorAll(".mobile-sub-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const submenu = button.nextElementSibling;
+        if (!submenu) return;
+        const open = submenu.classList.contains("hidden");
+        submenu.classList.toggle("hidden", !open);
+        button.setAttribute("aria-expanded", String(open));
+      });
+    });
+
+    const onScroll = () => {
+      document
+        .querySelector("header")
+        ?.classList.toggle("is-scrolled", window.scrollY > 4);
+    };
+    onScroll();
+
+    if (!(window as Window & { __headerScroll?: boolean }).__headerScroll) {
+      (window as Window & { __headerScroll?: boolean }).__headerScroll = true;
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+  }
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") setMenu(false);
   });
+
+  document.addEventListener("astro:before-swap", () => {
+    setMenu(false);
+    document.body.style.overflow = "";
+  });
+  document.addEventListener("astro:page-load", () => {
+    initHeader();
+    updateNavState();
+  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initHeader, { once: true });
+  } else {
+    initHeader();
+  }
 </script>

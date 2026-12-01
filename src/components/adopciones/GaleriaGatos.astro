@@ -91,6 +91,7 @@ const botonFiltro =
       role="search"
       aria-label="Filtrar gatos"
       data-filtros
+      data-reveal
     >
       <div class="min-w-0">
         <span
@@ -231,6 +232,7 @@ const botonFiltro =
         <div
           class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
           data-grid
+          data-stagger
         >
           {cats.map((cat) => (
             <div
@@ -332,7 +334,7 @@ const botonFiltro =
             </div>
           </div>
 
-          <div class="grid max-w-[200px] grid-cols-1 gap-4">
+          <div class="grid max-w-[200px] grid-cols-1 gap-4" data-stagger>
             {memoria.map((cat) => (
               <CatCard cat={cat} showStatus sizes="200px" />
             ))}
@@ -363,104 +365,147 @@ const botonFiltro =
 }
 
 <script>
-  const root = document.querySelector<HTMLElement>("[data-galeria]");
-  const form = document.querySelector<HTMLFormElement>("[data-filtros]");
+  const initialized = new WeakSet<Element>();
 
-  if (root) {
-    const items = Array.from(
-      root.querySelectorAll<HTMLElement>("[data-cat-item]"),
-    );
-    const buttons = Array.from(
-      root.querySelectorAll<HTMLButtonElement>("[data-filter]"),
-    );
-    const search = root.querySelector<HTMLInputElement>("[data-search]");
-    const clear = root.querySelector<HTMLButtonElement>("[data-clear]");
-    const resets = Array.from(
-      root.querySelectorAll<HTMLButtonElement>("[data-reset]"),
-    );
-    const live = root.querySelector<HTMLElement>("[data-live]");
-    const counter = document.querySelector<HTMLElement>("[data-count]");
-    const empty = root.querySelector<HTMLElement>("[data-empty]");
+  function initGaleria() {
+    const root = document.querySelector<HTMLElement>("[data-galeria]");
+    const form = document.querySelector<HTMLFormElement>("[data-filtros]");
+    if (!root || initialized.has(root)) return;
+    initialized.add(root);
 
-    const state = { sex: "todos", age: "todos", query: "" };
-
-    const normalize = (value: string) =>
-      value
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .trim();
-
-    const render = () => {
-      let visible = 0;
-
-      for (const item of items) {
-        const matchSex = state.sex === "todos" || item.dataset.sex === state.sex;
-        const matchAge = state.age === "todos" || item.dataset.age === state.age;
-        const matchQuery =
-          !state.query || (item.dataset.name ?? "").includes(state.query);
-        const match = matchSex && matchAge && matchQuery;
-
-        item.hidden = !match;
-        if (match) visible += 1;
-      }
-
-      for (const button of buttons) {
-        const group = button.dataset.filter as "sex" | "age";
-        button.setAttribute(
-          "aria-pressed",
-          String(state[group] === button.dataset.value),
+      if (root) {
+        const items = Array.from(
+          root.querySelectorAll<HTMLElement>("[data-cat-item]"),
         );
+        const buttons = Array.from(
+          root.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+        );
+        const search = root.querySelector<HTMLInputElement>("[data-search]");
+        const clear = root.querySelector<HTMLButtonElement>("[data-clear]");
+        const resets = Array.from(
+          root.querySelectorAll<HTMLButtonElement>("[data-reset]"),
+        );
+        const live = root.querySelector<HTMLElement>("[data-live]");
+        const counter = document.querySelector<HTMLElement>("[data-count]");
+        const empty = root.querySelector<HTMLElement>("[data-empty]");
+
+        const state = { sex: "todos", age: "todos", query: "" };
+
+        const normalize = (value: string) =>
+          value
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+
+        const render = () => {
+          let visible = 0;
+
+          for (const item of items) {
+            const matchSex = state.sex === "todos" || item.dataset.sex === state.sex;
+            const matchAge = state.age === "todos" || item.dataset.age === state.age;
+            const matchQuery =
+              !state.query || (item.dataset.name ?? "").includes(state.query);
+            const match = matchSex && matchAge && matchQuery;
+
+            item.hidden = !match;
+            if (match) visible += 1;
+          }
+
+          for (const button of buttons) {
+            const group = button.dataset.filter as "sex" | "age";
+            button.setAttribute(
+              "aria-pressed",
+              String(state[group] === button.dataset.value),
+            );
+          }
+
+          const active =
+            state.sex !== "todos" || state.age !== "todos" || state.query !== "";
+
+          for (const button of resets) button.hidden = !active;
+          if (clear) clear.hidden = state.query === "";
+          if (empty) empty.hidden = visible > 0;
+
+          if (counter) counter.textContent = String(visible);
+          if (live) {
+            live.innerHTML = `<strong class="text-xs font-extrabold tracking-[0.02em] text-deep">${visible}</strong> ${
+              visible === 1 ? "gato" : "gatos"
+            } con estos filtros`;
+          }
+
+          const reduced = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          if (!reduced && counter) {
+            counter.classList.remove("count-pop");
+            void counter.offsetWidth;
+            counter.classList.add("count-pop");
+          }
+
+          if (!reduced) {
+            const visibleCards = items
+              .filter((item) => !item.hidden)
+              .map((item) => item.querySelector<HTMLElement>("[data-reveal]"))
+              .filter((card): card is HTMLElement => card !== null);
+
+            visibleCards.forEach((card, index) => {
+              card.classList.remove("is-visible");
+              card.style.setProperty(
+                "--delay",
+                `${Math.min(index, 8) * 45}ms`,
+              );
+            });
+
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                visibleCards.forEach((card) => card.classList.add("is-visible"));
+              });
+            });
+          }
+        };
+
+        const resetAll = () => {
+          state.sex = "todos";
+          state.age = "todos";
+          state.query = "";
+          if (search) search.value = "";
+          render();
+        };
+
+        for (const button of buttons) {
+          button.addEventListener("click", () => {
+            const group = button.dataset.filter as "sex" | "age";
+            const value = button.dataset.value ?? "todos";
+            state[group] = state[group] === value && value !== "todos" ? "todos" : value;
+            render();
+          });
+        }
+
+        search?.addEventListener("input", () => {
+          state.query = normalize(search.value);
+          render();
+        });
+
+        clear?.addEventListener("click", () => {
+          state.query = "";
+          if (search) {
+            search.value = "";
+            search.focus();
+          }
+          render();
+        });
+
+        for (const button of resets) button.addEventListener("click", resetAll);
+
+        form?.addEventListener("submit", (event) => event.preventDefault());
       }
+  }
 
-      const active =
-        state.sex !== "todos" || state.age !== "todos" || state.query !== "";
-
-      for (const button of resets) button.hidden = !active;
-      if (clear) clear.hidden = state.query === "";
-      if (empty) empty.hidden = visible > 0;
-
-      if (counter) counter.textContent = String(visible);
-      if (live) {
-        live.innerHTML = `<strong class="text-xs font-extrabold tracking-[0.02em] text-deep">${visible}</strong> ${
-          visible === 1 ? "gato" : "gatos"
-        } con estos filtros`;
-      }
-    };
-
-    const resetAll = () => {
-      state.sex = "todos";
-      state.age = "todos";
-      state.query = "";
-      if (search) search.value = "";
-      render();
-    };
-
-    for (const button of buttons) {
-      button.addEventListener("click", () => {
-        const group = button.dataset.filter as "sex" | "age";
-        const value = button.dataset.value ?? "todos";
-        state[group] = state[group] === value && value !== "todos" ? "todos" : value;
-        render();
-      });
-    }
-
-    search?.addEventListener("input", () => {
-      state.query = normalize(search.value);
-      render();
-    });
-
-    clear?.addEventListener("click", () => {
-      state.query = "";
-      if (search) {
-        search.value = "";
-        search.focus();
-      }
-      render();
-    });
-
-    for (const button of resets) button.addEventListener("click", resetAll);
-
-    form?.addEventListener("submit", (event) => event.preventDefault());
+  document.addEventListener("astro:page-load", initGaleria);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initGaleria, { once: true });
+  } else {
+    initGaleria();
   }
 </script>

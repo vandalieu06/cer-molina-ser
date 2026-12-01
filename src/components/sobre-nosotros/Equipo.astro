@@ -8,20 +8,35 @@ import { teamDisplayName } from "@lib/public/select";
 import { cloudinaryImage, cloudinarySrcSet } from "@lib/public/images";
 
 const equipo = getTeam();
+
+// Áreas reales del prototipo que todavía no tienen ficha publicada. No se
+// inventan nombres: solo se muestra el área y el aviso de pendiente.
+const areasPendientes = [
+  "Coordinación",
+  "Alimentación de colonias",
+  "Capturas y traslados",
+  "Adopciones",
+  "Casas de acogida",
+  "Carnets de alimentador/a",
+  "Redes sociales",
+  "Eventos y mercadillos",
+  "Documentación y censos",
+  "Formación de voluntariado",
+];
 ---
 
 <section class="py-16 md:py-24" aria-labelledby="equipo-title">
   <Container>
     <SectionHead
       eyebrow="Las personas"
-      title="El equipo."
-      text="Las personas que CER Molina Segura ha publicado. El resto de áreas se irá incorporando desde la asociación."
+      title="El equipo, área por área."
+      text="CER Molina Segura se levanta muchas manos: estos son los frentes de trabajo de la asociación. Nombres y fotos, pendientes de CER."
       id="equipo-title"
     />
 
     <div class="mt-8 md:mt-10">
       {
-        equipo.length === 0 ? (
+        equipo.length === 0 && areasPendientes.length === 0 ? (
           <EmptyState
             title="Equipo pendiente de CER"
             text="La asociación todavía no ha publicado las fichas de su equipo. Cuando lo haga, aparecerán aquí con su nombre, su área y su foto."
@@ -29,18 +44,18 @@ const equipo = getTeam();
             linkLabel="Escribir a CER"
           />
         ) : (
-          <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4" data-stagger>
             {equipo.map((member) => {
               const name = teamDisplayName(member);
               const photo = member.photo;
               return (
-                <li class="rounded-card border border-line bg-paper p-3 transition-colors hover:border-line-strong sm:p-4">
-                  <div class="relative aspect-square overflow-hidden rounded-card-sm bg-soft">
+                <li class="overflow-hidden rounded-card-sm border border-line bg-paper p-2.5 transition-colors hover:border-line-strong">
+                  <div class="relative aspect-square overflow-hidden rounded-[14px] bg-soft">
                     {photo ? (
                       <img
                         src={cloudinaryImage(photo.url, 520, 520)}
                         srcset={cloudinarySrcSet(photo.url, [320, 520, 680], 1)}
-                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 44vw, 88vw"
+                        sizes="(min-width: 1024px) 23vw, (min-width: 640px) 31vw, 46vw"
                         alt={member.alt || `Retrato de ${name}`}
                         width="520"
                         height="520"
@@ -50,22 +65,22 @@ const equipo = getTeam();
                       />
                     ) : (
                       <div class="flex h-full w-full flex-col items-center justify-center gap-2 text-line-strong">
-                        <UserRound size={48} stroke-width={1.3} aria-hidden="true" />
-                        <span class="text-[11px] font-semibold text-muted">
+                        <UserRound size={44} stroke-width={1.2} aria-hidden="true" />
+                        <span class="text-[10px] font-semibold text-muted">
                           Foto pendiente
                         </span>
                       </div>
                     )}
                   </div>
-                  <div class="px-1 pb-1 pt-3">
-                    <h3 class="text-base font-extrabold leading-snug text-deep">
+                  <div class="px-0.5 pb-0.5 pt-3">
+                    <h3 class="text-[15px] font-extrabold leading-snug text-deep">
                       {name}
                     </h3>
-                    <p class="mt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-maroon-500">
+                    <p class="mt-1 text-[9px] font-bold uppercase tracking-[0.12em] text-maroon-500">
                       {member.role}
                     </p>
                     {member.bio && (
-                      <p class="mt-2 text-[13px] leading-relaxed text-muted">
+                      <p class="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-muted">
                         {member.bio}
                       </p>
                     )}
@@ -73,6 +88,25 @@ const equipo = getTeam();
                 </li>
               );
             })}
+
+            {areasPendientes.map((area) => (
+              <li class="overflow-hidden rounded-card-sm border border-line bg-paper p-2.5">
+                <div class="relative flex aspect-square items-center justify-center rounded-[14px] bg-soft">
+                  <span class="absolute left-2.5 top-2.5 rounded-full bg-gold-light px-2 py-1 text-[8px] font-bold uppercase leading-none tracking-[0.08em] text-deep">
+                    Foto de ejemplo
+                  </span>
+                  <UserRound size={44} stroke-width={1.1} class="text-line-strong" aria-hidden="true" />
+                </div>
+                <div class="px-0.5 pb-0.5 pt-3">
+                  <h3 class="text-[13px] font-extrabold leading-snug text-deep">
+                    {area}
+                  </h3>
+                  <span class="mt-2 inline-flex rounded-full bg-gold-light px-2 py-1 text-[8px] font-bold uppercase leading-none tracking-[0.08em] text-deep">
+                    Pendiente de CER
+                  </span>
+                </div>
+              </li>
+            ))}
           </ul>
         )
       }

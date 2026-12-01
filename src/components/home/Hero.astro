@@ -2,17 +2,15 @@
 import Button from "@components/ui/Button.astro";
 import { getCats } from "@lib/public/load";
 import { catImageAlt, catsByStatus } from "@lib/public/select";
-import { cloudinaryImage, cloudinarySrcSet } from "@lib/public/images";
+import { catImage, catSrcSet } from "@lib/public/images";
 import { getPath } from "@utils/paths";
 
 const available = catsByStatus(getCats(), "available");
 const cat = available.find((item) => item.featured) ?? available[0];
 
-const heroImage = cat?.mainImage
-  ? cloudinaryImage(cat.mainImage.url, 1040, 1300)
-  : null;
+const heroImage = cat?.mainImage ? catImage(cat.mainImage.url, 1040, 1300) : null;
 const heroSrcSet = cat?.mainImage
-  ? cloudinarySrcSet(cat.mainImage.url, [520, 780, 1040], 4 / 5)
+  ? catSrcSet(cat.mainImage.url, [520, 780, 1040], 4 / 5)
   : undefined;
 const catHref = cat
   ? getPath(`/adopciones/gatos/${cat.slug}`)
@@ -21,7 +19,7 @@ const catCaption = cat ? [cat.name, cat.age].filter(Boolean).join(" · ") : "";
 ---
 
 <section class="pt-3.5 lg:pt-5" aria-labelledby="portada-title">
-  <div class="mx-auto w-full max-w-7xl px-5 md:px-8 lg:px-10">
+  <div class="mx-auto w-full max-w-7xl px-5 md:px-8 wide:px-12">
     <div
       class="grid items-center lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]"
     >
@@ -41,7 +39,7 @@ const catCaption = cat ? [cat.name, cat.age].filter(Boolean).join(" · ") : "";
               loading="eager"
               fetchpriority="high"
               decoding="async"
-              class="aspect-[4/5] w-full object-contain object-[50%_44%] transition-transform duration-1000 ease-domestic group-hover:scale-[1.03] md:max-h-[620px] lg:max-h-[720px] lg:object-cover"
+              class="aspect-4/5 w-full scale-[1.01] object-cover object-[50%_44%] mix-blend-multiply [filter:saturate(.9)_contrast(1.03)] transition-transform duration-1000 ease-domestic group-hover:scale-[1.045] sm:max-h-[620px] lg:max-h-[720px]"
             />
             <figcaption
               class="absolute left-3.5 top-3.5 z-20 flex flex-col gap-1 rounded-[14px] bg-gold px-3.5 py-2.5 text-deep shadow-soft lg:left-auto lg:right-3.5"
@@ -64,7 +62,7 @@ const catCaption = cat ? [cat.name, cat.age].filter(Boolean).join(" · ") : "";
       }
 
       <div
-        class="relative z-10 order-2 mx-2.5 mt-3.5 rounded-card border border-line/80 bg-paper px-4 pb-5 pt-6 shadow-card sm:mx-6 sm:px-8 sm:pb-7 sm:pt-8 lg:order-1 lg:col-start-1 lg:row-start-1 lg:m-0 lg:mr-[-80px] lg:px-10 lg:pb-9 lg:pt-11"
+        class="relative z-10 order-2 mx-2.5 mt-3.5 rounded-card border border-line/80 bg-paper px-4 pb-5 pt-6 shadow-card sm:mx-6 sm:px-8 sm:pb-7 sm:pt-8 lg:order-1 lg:col-start-1 lg:row-start-1 lg:m-0 lg:mr-[-78px] lg:px-10 lg:pb-9 lg:pt-11 xl:px-[46px] xl:pb-10 xl:pt-12"
         data-reveal
         style="--delay:70ms"
       >

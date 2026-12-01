@@ -1,6 +1,5 @@
 ---
 import { TriangleAlert } from "@lucide/astro";
-import Badge from "@components/ui/Badge.astro";
 import Eyebrow from "@components/ui/Eyebrow.astro";
 import Button from "@components/ui/Button.astro";
 import {
@@ -8,7 +7,7 @@ import {
   CAT_SEX_LABELS,
   CAT_STATUS_LABELS,
 } from "@lib/public/select";
-import { cloudinaryImage, cloudinarySrcSet } from "@lib/public/images";
+import { catImage, catSrcSet } from "@lib/public/images";
 import { ADOPTION_FORM_URL } from "@data/links";
 import { getPath } from "@utils/paths";
 import type { PublicCat } from "@lib/public/schemas";
@@ -21,17 +20,10 @@ const { cat } = Astro.props;
 
 const label = CAT_STATUS_LABELS[cat.status];
 const alt = catImageAlt(cat);
-const image = cat.mainImage ? cloudinaryImage(cat.mainImage.url, 900, 1125) : null;
+const image = cat.mainImage ? catImage(cat.mainImage.url, 900, 1125) : null;
 const srcset = cat.mainImage
-  ? cloudinarySrcSet(cat.mainImage.url, [360, 540, 720, 900], 4 / 5)
+  ? catSrcSet(cat.mainImage.url, [360, 540, 720, 900], 4 / 5)
   : undefined;
-
-const tono =
-  cat.status === "available"
-    ? "maroon"
-    : cat.status === "memory"
-      ? "dark"
-      : "cream";
 
 const meta = [cat.sex ? CAT_SEX_LABELS[cat.sex] : "", cat.age].filter(Boolean);
 
@@ -126,11 +118,17 @@ const cta = buildCta();
 ---
 
 <div
-  class="relative grid gap-0 lg:grid-cols-[minmax(0,1.16fr)_minmax(360px,0.84fr)] lg:items-end lg:gap-8"
+  class="relative grid gap-0 lg:grid-cols-[minmax(0,1.16fr)_minmax(360px,0.84fr)] lg:items-end"
 >
   <figure
-    class="relative isolate m-0 overflow-hidden rounded-card border border-line/75 bg-soft"
+    data-reveal
+    class="relative isolate m-0 overflow-hidden rounded-card border border-line/75 bg-[linear-gradient(155deg,#f8f1e6_0%,#efe5d6_58%,#f6eee2_100%)]"
   >
+    <span
+      class="absolute left-3.5 top-3.5 z-10 rounded-full bg-gold px-3 py-2 text-[8.5px] font-bold uppercase leading-none tracking-[0.12em] text-deep"
+    >
+      {label}
+    </span>
     {
       image ? (
         <img
@@ -142,7 +140,7 @@ const cta = buildCta();
           height="1125"
           fetchpriority="high"
           decoding="async"
-          class="aspect-[4/5] w-full object-cover object-[50%_40%]"
+          class="aspect-4/5 w-full object-cover object-[50%_40%] mix-blend-multiply [filter:saturate(.9)_contrast(1.03)]"
         />
       ) : (
         <div class="flex aspect-[4/5] w-full items-center justify-center text-sm font-semibold text-muted">
@@ -153,15 +151,14 @@ const cta = buildCta();
   </figure>
 
   <div
-    class="relative z-10 mt-4 rounded-card border border-line bg-paper p-6 shadow-card md:mx-7 md:mt-0 md:p-8 lg:mx-0 lg:mb-10 lg:p-9"
+    data-reveal
+    style="--delay:70ms"
+    class="relative z-10 mt-4 rounded-card border border-line bg-paper p-6 shadow-card md:mx-7 md:mt-0 md:p-8 lg:mx-0 lg:-ml-[72px] lg:mb-10 lg:p-9 xl:-ml-[92px] xl:px-9 xl:py-9"
   >
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <Eyebrow>Ficha de adopción</Eyebrow>
-      <Badge tone={tono}>{label}</Badge>
-    </div>
+    <Eyebrow>Ficha de adopción</Eyebrow>
     <h1
       id="ficha-nombre"
-      class="mt-2 text-4xl font-extrabold leading-none tracking-tight text-deep sm:text-5xl lg:text-[4.2rem]"
+      class="mt-2 text-[clamp(3rem,8vw,4.6rem)] font-extrabold leading-none tracking-[-0.04em] text-deep"
     >
       {cat.name}
     </h1>

@@ -25,7 +25,7 @@ const redes = [
 const pendientes = ["Teléfono", "Dirección", "Horario de atención"];
 ---
 
-<div class="flex min-w-0 flex-col gap-4">
+<div class="flex min-w-0 flex-col gap-4" data-stagger>
   <div class="flex items-center gap-4 rounded-card border border-line bg-paper p-5">
     <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold-light text-deep">
       <Mail size={22} stroke-width={1.8} aria-hidden="true" />
@@ -65,7 +65,7 @@ const pendientes = ["Teléfono", "Dirección", "Horario de atención"];
     </div>
   </div>
 
-  <div class="rounded-card border border-dashed border-line-strong bg-paper p-5">
+  <div class="rounded-card border border-soft-2 bg-soft p-5">
     <p class="text-[9px] font-bold uppercase tracking-[0.13em] text-maroon-500">
       Pendiente de CER
     </p>
@@ -74,8 +74,8 @@ const pendientes = ["Teléfono", "Dirección", "Horario de atención"];
         pendientes.map((item) => (
           <li class="flex flex-wrap items-center justify-between gap-2 border-t border-line py-2.5 text-sm text-ink first:border-t-0">
             <span>{item}</span>
-            <strong class="inline-flex items-center rounded-full border border-gold/55 bg-gold-light px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-deep">
-              Pendiente
+            <strong class="inline-flex items-center rounded-full border border-gold/55 bg-gold-light px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.07em] text-deep">
+              Pendiente de CER
             </strong>
           </li>
         ))

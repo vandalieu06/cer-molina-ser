@@ -3,7 +3,7 @@ import Container from "@components/ui/Container.astro";
 import Button from "@components/ui/Button.astro";
 import { getCats } from "@lib/public/load";
 import { catImageAlt, catsByStatus, CAT_STATUS_LABELS } from "@lib/public/select";
-import { cloudinaryImage, cloudinarySrcSet } from "@lib/public/images";
+import { catImage, catSrcSet } from "@lib/public/images";
 import { ADOPTION_FORM_URL } from "@data/links";
 import { getPath } from "@utils/paths";
 
@@ -28,8 +28,8 @@ const especial = enAdopcion.find((cat) => cat.note) ?? enAdopcion[0];
             <figure class="m-0 h-full">
               {especial.mainImage ? (
                 <img
-                  src={cloudinaryImage(especial.mainImage.url, 720, 720)}
-                  srcset={cloudinarySrcSet(
+                  src={catImage(especial.mainImage.url, 720, 720)}
+                  srcset={catSrcSet(
                     especial.mainImage.url,
                     [360, 540, 720],
                     1,
@@ -58,7 +58,7 @@ const especial = enAdopcion.find((cat) => cat.note) ?? enAdopcion[0];
         )
       }
 
-      <div class="p-6 md:p-12">
+      <div class="p-6 md:p-12" data-reveal>
         <p
           class="flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.17em] text-gold-light"
         >

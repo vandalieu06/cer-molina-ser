@@ -1,7 +1,6 @@
 ---
 import Container from "@components/ui/Container.astro";
 import SectionHead from "@components/ui/SectionHead.astro";
-import Rail from "@components/ui/Rail.astro";
 import CatCard from "@components/ui/CatCard.astro";
 import EmptyState from "@components/ui/EmptyState.astro";
 import { getCats } from "@lib/public/load";
@@ -10,6 +9,8 @@ import { getPath } from "@utils/paths";
 
 const available = catsByStatus(getCats(), "available");
 const total = available.length;
+const featured = available.filter((cat) => cat.featured);
+const cards = (featured.length > 0 ? featured : available).slice(0, 4);
 ---
 
 <section class="py-16 lg:py-26" aria-labelledby="gatos-title">
@@ -35,16 +36,19 @@ const total = available.length;
           linkLabel="Cómo adoptar"
         />
       ) : (
-        <div class="mt-7 md:mt-9" data-reveal style="--delay:60ms">
-          <Rail label="Gatos en adopción, lista desplazable">
-            {available.map((cat) => (
-              <CatCard
-                cat={cat}
-                class="w-[min(79vw,318px)]"
-                sizes="(min-width: 1024px) 318px, 79vw"
-              />
-            ))}
-          </Rail>
+        <div
+          class="mt-6 flex gap-3.5 overflow-x-auto pb-5 [scroll-snap-type:x_mandatory] [scrollbar-width:none] min-[900px]:mt-8 min-[900px]:gap-[22px] min-[900px]:overflow-visible min-[900px]:pb-0 min-[900px]:grid min-[900px]:grid-cols-4" data-stagger
+          role="region"
+          aria-label="Gatos en adopción, lista desplazable"
+          tabindex="0"
+        >
+          {cards.map((cat) => (
+            <CatCard
+              cat={cat}
+              class="w-[min(79vw,318px)] shrink-0 snap-start min-[900px]:w-auto min-[900px]:min-w-0 min-[900px]:shrink"
+              sizes="(min-width: 1024px) 25vw, 79vw"
+            />
+          ))}
         </div>
       )
     }

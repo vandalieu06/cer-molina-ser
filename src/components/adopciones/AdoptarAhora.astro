@@ -4,7 +4,7 @@ import Eyebrow from "@components/ui/Eyebrow.astro";
 import Button from "@components/ui/Button.astro";
 import { getCats } from "@lib/public/load";
 import { catImageAlt, catsByStatus } from "@lib/public/select";
-import { cloudinaryImage, cloudinarySrcSet } from "@lib/public/images";
+import { catImage, catSrcSet } from "@lib/public/images";
 import { getPath } from "@utils/paths";
 
 const enAdopcion = catsByStatus(getCats(), "available");
@@ -44,8 +44,8 @@ const seleccion = [...conNota, ...sinNota].slice(0, 3);
                 <span class="block overflow-hidden rounded-card-sm border border-line bg-soft">
                   {cat.mainImage ? (
                     <img
-                      src={cloudinaryImage(cat.mainImage.url, 320, 400)}
-                      srcset={cloudinarySrcSet(
+                      src={catImage(cat.mainImage.url, 320, 400)}
+                      srcset={catSrcSet(
                         cat.mainImage.url,
                         [200, 320, 400],
                         4 / 5,

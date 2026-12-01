@@ -3,7 +3,7 @@ import Container from "@components/ui/Container.astro";
 import Button from "@components/ui/Button.astro";
 import Eyebrow from "@components/ui/Eyebrow.astro";
 import { getCats } from "@lib/public/load";
-import { cloudinaryImage } from "@lib/public/images";
+import { catImage } from "@lib/public/images";
 import { MEMBERSHIP_FORM_URL } from "@data/links";
 import { getPath } from "@utils/paths";
 
@@ -28,24 +28,24 @@ const photo = bella?.mainImage;
     </nav>
 
     <div class="mt-1 grid items-center lg:grid-cols-2">
-      <figure class="relative order-1 overflow-hidden rounded-card border border-line/70 bg-soft shadow-soft lg:order-2">
+      <figure data-reveal class="relative order-1 overflow-hidden rounded-card border border-line/70 bg-[linear-gradient(155deg,#f8f1e6_0%,#efe5d6_58%,#f6eee2_100%)] shadow-soft lg:order-2">
         {
           photo ? (
             <img
-              src={cloudinaryImage(photo.url, 960, 1200)}
+              src={catImage(photo.url, 960, 720)}
               alt={bella?.alt || "Retrato de Bella, una gata que ya está en casa"}
               width="960"
-              height="1200"
+              height="720"
               loading="eager"
               fetchpriority="high"
               decoding="async"
-              class="aspect-4/5 max-h-[34rem] w-full object-cover lg:max-h-[42rem]"
+              class="aspect-4/3 max-h-[34rem] w-full object-cover mix-blend-multiply [filter:saturate(.94)_contrast(1.02)] md:max-h-[560px] lg:aspect-5/4 lg:max-h-[640px] xl:aspect-4/3 xl:max-h-[660px]"
             />
           ) : (
-            <div class="aspect-4/5 w-full bg-soft" aria-hidden="true" />
+            <div class="aspect-4/3 w-full bg-soft" aria-hidden="true" />
           )
         }
-        <figcaption class="absolute left-4 top-4 flex flex-col gap-0.5 rounded-2xl bg-gold px-3.5 py-2.5 text-deep shadow-soft">
+        <figcaption class="absolute left-4 top-4 lg:left-auto lg:right-4 flex flex-col gap-0.5 rounded-2xl bg-gold px-3.5 py-2.5 text-deep shadow-soft">
           <span class="text-[8.5px] font-bold uppercase tracking-[0.14em]">
             Ya en casa
           </span>
@@ -53,9 +53,9 @@ const photo = bella?.mainImage;
         </figcaption>
       </figure>
 
-      <div class="relative z-10 order-2 -mt-6 rounded-card border border-line/80 bg-paper p-6 shadow-card sm:p-8 lg:order-1 lg:-mr-16 lg:mt-0 lg:p-10">
+      <div data-reveal style="--delay:70ms" class="relative z-10 order-2 -mt-6 rounded-card border border-line/80 bg-paper p-6 shadow-card sm:p-8 lg:order-1 lg:-mr-[78px] lg:mt-0 lg:px-10 lg:pb-9 lg:pt-11 xl:px-[46px] xl:pb-10 xl:pt-12">
         <Eyebrow>Socios y socias</Eyebrow>
-        <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-deep sm:text-5xl lg:text-6xl">
+        <h1 class="mt-3 text-[clamp(2.6rem,5.4vw,4.45rem)] font-extrabold tracking-[-0.048em] text-deep">
           Hazte <span class="text-maroon-500">socio/a</span>.
         </h1>
         <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-muted">

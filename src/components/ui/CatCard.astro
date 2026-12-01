@@ -1,7 +1,12 @@
 ---
 import Badge from "./Badge.astro";
-import { catImageAlt, CAT_STATUS_LABELS } from "@lib/public/select";
-import { cloudinaryImage, cloudinarySrcSet } from "@lib/public/images";
+import { ArrowRight } from "@lucide/astro";
+import {
+  catImageAlt,
+  CAT_SEX_LABELS,
+  CAT_STATUS_LABELS,
+} from "@lib/public/select";
+import { catImage, catSrcSet } from "@lib/public/images";
 import { getPath } from "@utils/paths";
 import type { PublicCat } from "@lib/public/schemas";
 
@@ -20,19 +25,19 @@ const {
   href,
   showStatus = false,
   showCharacter = true,
-  reveal = false,
+  reveal = true,
   sizes = "(min-width: 1280px) 300px, (min-width: 768px) 45vw, 90vw",
   class: className = "",
 } = Astro.props;
 
 const link = href ?? getPath(`/adopciones/gatos/${cat.slug}`);
 const alt = catImageAlt(cat);
-const image = cat.mainImage
-  ? cloudinaryImage(cat.mainImage.url, 560, 700)
-  : null;
+const image = cat.mainImage ? catImage(cat.mainImage.url, 560, 700) : null;
 const srcset = cat.mainImage
-  ? cloudinarySrcSet(cat.mainImage.url, [320, 480, 640], 4 / 5)
+  ? catSrcSet(cat.mainImage.url, [320, 480, 640], 4 / 5)
   : undefined;
+const special = Boolean(cat.note);
+const meta = [CAT_SEX_LABELS[cat.sex], cat.age].filter(Boolean).join(" · ");
 
 const tone =
   cat.status === "available"
@@ -44,10 +49,19 @@ const tone =
 
 <a
   href={link}
-  class={`group block overflow-hidden rounded-card border border-line bg-paper shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card ${className}`}
+  class={`group block overflow-hidden rounded-[26px] border border-line bg-paper shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-card ${className}`}
   data-reveal={reveal ? true : undefined}
 >
-  <figure class="relative aspect-[4/5] overflow-hidden bg-soft">
+  <figure
+    class="relative m-0 aspect-4/5 overflow-hidden bg-[linear-gradient(155deg,#f8f1e6_0%,#efe5d6_58%,#f6eee2_100%)]"
+  >
+    {special && (
+      <span
+        class="absolute left-3 top-3 z-10 rounded-full bg-gold px-2.5 py-1.5 text-[8.5px] font-bold uppercase leading-none tracking-[0.1em] text-deep"
+      >
+        Caso especial
+      </span>
+    )}
     {
       image ? (
         <img
@@ -59,7 +73,7 @@ const tone =
           height="700"
           loading="lazy"
           decoding="async"
-          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          class="h-full w-full scale-[1.005] object-cover object-[50%_42%] mix-blend-multiply [filter:saturate(.9)_contrast(1.03)] transition-transform duration-500 ease-domestic group-hover:scale-[1.055]"
         />
       ) : (
         <div class="flex h-full items-center justify-center text-sm font-semibold text-muted">
@@ -68,21 +82,37 @@ const tone =
       )
     }
   </figure>
-  <div class="p-5">
-    <div class="flex items-start justify-between gap-3">
-      <h3 class="text-lg font-extrabold leading-tight text-deep">{cat.name}</h3>
-      {cat.age && <span class="shrink-0 text-xs font-semibold text-muted">{cat.age}</span>}
+  <div class="flex flex-1 flex-col gap-0.5 px-4 pb-[18px] pt-3.5">
+    <div class="flex items-center justify-between gap-2">
+      <h3
+        class="m-0 text-[clamp(1.25rem,1.6vw,1.7rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-deep"
+      >
+        {cat.name}
+      </h3>
+      <span
+        class="grid h-[30px] w-[30px] flex-none place-items-center rounded-full border border-line text-maroon-500 transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-maroon-500 group-hover:bg-maroon-500 group-hover:text-white"
+        aria-hidden="true"
+      >
+        <ArrowRight size={14} stroke-width={2} />
+      </span>
     </div>
     {
+      meta && (
+        <p class="text-[9.5px] font-bold uppercase leading-[1.3] tracking-[0.14em] text-muted">
+          {meta}
+        </p>
+      )
+    }
+    {
       showStatus && (
-        <span class="mt-2 inline-flex">
+        <span class="mt-1.5 inline-flex">
           <Badge tone={tone}>{CAT_STATUS_LABELS[cat.status]}</Badge>
         </span>
       )
     }
     {
       showCharacter && cat.character && (
-        <p class="mt-1.5 line-clamp-2 text-sm leading-snug text-muted">
+        <p class="mt-1.5 text-[15px] font-medium leading-[1.45] text-ink">
           {cat.character}
         </p>
       )

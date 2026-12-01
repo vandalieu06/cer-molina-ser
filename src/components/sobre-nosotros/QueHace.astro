@@ -19,7 +19,7 @@ const adoptados = cats.filter((cat) => cat.status === "adopted").length;
       id="que-hace-title"
     />
 
-    <div class="mt-8 grid gap-4 md:mt-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-8 grid gap-4 md:mt-10 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
       <article class="flex flex-col rounded-card border border-line bg-cream p-5 sm:p-6">
         <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gold-light text-deep">
           <PawPrint size={21} stroke-width={1.9} aria-hidden="true" />
@@ -51,7 +51,10 @@ const adoptados = cats.filter((cat) => cat.status === "adopted").length;
         </p>
         <div class="mt-4 flex gap-5 border-t border-line pt-3">
           <p>
-            <span class="block text-3xl font-black leading-none tracking-tight text-maroon-500">
+            <span
+              class="block text-3xl font-black leading-none tracking-tight text-maroon-500"
+              data-count={disponibles}
+            >
               {disponibles}
             </span>
             <span class="mt-1 block text-[9px] font-bold uppercase tracking-[0.1em] text-muted">
@@ -59,7 +62,10 @@ const adoptados = cats.filter((cat) => cat.status === "adopted").length;
             </span>
           </p>
           <p>
-            <span class="block text-3xl font-black leading-none tracking-tight text-maroon-500">
+            <span
+              class="block text-3xl font-black leading-none tracking-tight text-maroon-500"
+              data-count={adoptados}
+            >
               {adoptados}
             </span>
             <span class="mt-1 block text-[9px] font-bold uppercase tracking-[0.1em] text-muted">
