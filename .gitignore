@@ -33,9 +33,6 @@ backups/
 .idea/
 .agents/
 
-# agent tooling artifacts
-skills-lock.json
-
 # prototipo: artefactos regenerables (shoot.sh / make-netlify.sh)
 prototypes/web/captures/
 prototypes/no-escogido/captures/
