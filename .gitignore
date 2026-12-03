@@ -31,7 +31,10 @@ backups/
 
 # jetbrains setting folder
 .idea/
+
+# skills de agente (regenerables)
 .agents/
+.opencode/skills/
 
 # prototipo: artefactos regenerables (shoot.sh / make-netlify.sh)
 prototypes/web/captures/
