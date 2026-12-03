@@ -9,20 +9,6 @@ import { cloudinaryImage, cloudinarySrcSet } from "@lib/public/images";
 
 const equipo = getTeam();
 
-// Áreas reales del prototipo que todavía no tienen ficha publicada. No se
-// inventan nombres: solo se muestra el área y el aviso de pendiente.
-const areasPendientes = [
-  "Coordinación",
-  "Alimentación de colonias",
-  "Capturas y traslados",
-  "Adopciones",
-  "Casas de acogida",
-  "Carnets de alimentador/a",
-  "Redes sociales",
-  "Eventos y mercadillos",
-  "Documentación y censos",
-  "Formación de voluntariado",
-];
 ---
 
 <section class="py-16 md:py-24" aria-labelledby="equipo-title">
@@ -36,7 +22,7 @@ const areasPendientes = [
 
     <div class="mt-8 md:mt-10">
       {
-        equipo.length === 0 && areasPendientes.length === 0 ? (
+        equipo.length === 0 ? (
           <EmptyState
             title="Equipo pendiente de CER"
             text="La asociación todavía no ha publicado las fichas de su equipo. Cuando lo haga, aparecerán aquí con su nombre, su área y su foto."
@@ -88,25 +74,6 @@ const areasPendientes = [
                 </li>
               );
             })}
-
-            {areasPendientes.map((area) => (
-              <li class="overflow-hidden rounded-card-sm border border-line bg-paper p-2.5">
-                <div class="relative flex aspect-square items-center justify-center rounded-[14px] bg-soft">
-                  <span class="absolute left-2.5 top-2.5 rounded-full bg-gold-light px-2 py-1 text-[8px] font-bold uppercase leading-none tracking-[0.08em] text-deep">
-                    Foto de ejemplo
-                  </span>
-                  <UserRound size={44} stroke-width={1.1} class="text-line-strong" aria-hidden="true" />
-                </div>
-                <div class="px-0.5 pb-0.5 pt-3">
-                  <h3 class="text-[13px] font-extrabold leading-snug text-deep">
-                    {area}
-                  </h3>
-                  <span class="mt-2 inline-flex rounded-full bg-gold-light px-2 py-1 text-[8px] font-bold uppercase leading-none tracking-[0.08em] text-deep">
-                    Pendiente de CER
-                  </span>
-                </div>
-              </li>
-            ))}
           </ul>
         )
       }
