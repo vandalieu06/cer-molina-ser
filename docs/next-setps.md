@@ -19,8 +19,7 @@ web pública no ha cambiado.
 5. **Caché con tags y revalidación** al publicar contenido.
 6. **Hosting definitivo**: Vercel para la web y el admin, con `@astrojs/vercel`. El proyecto dev
    despliega `develop`; producción queda pendiente. GitHub Pages está descartado.
-7. **Decidir el futuro de Docker/Dokploy** una vez Vercel esté estable.
-8. **Conexión de la caché pública con Cloudinary** (`f_auto`, `q_auto`) y revisión de créditos.
+7. **Conexión de la caché pública con Cloudinary** (`f_auto`, `q_auto`) y revisión de créditos.
 
 ## Deudas y avisos
 

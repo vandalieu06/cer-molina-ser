@@ -174,13 +174,13 @@ cuando el dominio esté en Vercel.
   - Si en el futuro se pasa a Blaze, valorar exportaciones nativas de Firestore a Cloud Storage.
 - Nunca guardar copias con datos personales en Git.
 
-## 7. GitHub y Docker
+## 7. GitHub y despliegue
 
 - GitHub Pages se ha retirado por completo: no hay workflow, no hay `github.io` en la config y no
-  se mantiene el subpath `/cer-molina-ser`. La base es `/` en local, Vercel y Docker. CI se mantiene
-  solo para PRs a `main` y ejecución manual.
+  se mantiene el subpath `/cer-molina-ser`. La base es `/` en local y Vercel. CI se mantiene solo
+  para PRs a `main` y ejecución manual.
 - El workflow de CI (`ci.yml`) se mantiene solo para PRs a `main` y ejecución manual. No despliega.
-- Docker/Dokploy se puede retirar cuando Vercel esté estable. Hasta entonces queda como respaldo.
+- El despliegue es exclusivamente Vercel desde 0.3.0.
 
 ## 8. Contenido
 

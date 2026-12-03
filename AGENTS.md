@@ -38,7 +38,7 @@ behind Deployment Protection.
 
 ## Critical conventions & gotchas
 - **Always route internal links/assets through `getPath()`** from `@utils/paths`. The base is `/`
-  in every environment (Vercel, local, Docker); `BASE_PATH` is only an optional override. Use it for
+  in every environment (Vercel and local); `BASE_PATH` is only an optional override. Use it for
   `href`, `src`, and `import.meta.env.BASE_URL`-relative references.
 - **Pages are thin wrappers**: `src/pages/**/*.astro` compose section components from
   `src/components/<section>/*` (e.g. `home/`, `adopciones/`, `contacto/`).

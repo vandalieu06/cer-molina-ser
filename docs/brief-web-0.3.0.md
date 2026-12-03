@@ -77,8 +77,8 @@ descartado de forma definitiva: no habrá subpath ni despliegue en Pages.
 - La web pública es **estática**. El navegador no habla con Firestore.
 - Firestore sigue siendo la fuente de verdad; el backoffice escribe con el Admin SDK.
 - Cloudinary es la única media. No se usa Firebase Storage.
-- `getPath()` para enlaces y assets internos. La base es `/` en local, Vercel y Docker; `BASE_PATH`
-  queda solo como override opcional.
+- `getPath()` para enlaces y assets internos. La base es `/` en local y Vercel; `BASE_PATH` queda
+  solo como override opcional.
 - Copy en español, sin em dash. Un solo `h1` por página, alt en imágenes, foco visible.
 - No se rompe el backoffice ni sus tests.
 - Las URLs actuales que ya funcionan se conservan o se redirigen.

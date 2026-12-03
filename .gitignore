@@ -50,3 +50,4 @@ TODO.md
 
 # datos públicos generados en cada build (no se commitean)
 src/data/public/
+tmp/
